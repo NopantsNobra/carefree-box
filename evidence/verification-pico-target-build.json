@@ -1,45 +1,61 @@
 {
   "status": "pass",
   "evidence_level": "build_observed",
-  "scope": "Pico SDK 2.1.1 target cross-build only; safe LED_EN/MIC_OK/HEARTBEAT disabled; no physical flash, electrical or Windows device operation",
-  "commit": "66f68bb606e88cacdd3b3e8bae86124e8f842169",
-  "run_id": 52726587416,
-  "run_url": "https://github.com/NopantsNobra/carefree-box/actions/runs/52726587416",
+  "scope": "Pico SDK 2.1.1 target cross-build safe and opt-in LED bench; safe UF2 uploaded; no physical flash, electrical or Windows device operation",
+  "commit": "0c886070faef3823d5bd1942a1fab9d27fa15037",
+  "run_id": 52780385375,
+  "run_url": "https://github.com/NopantsNobra/carefree-box/actions/runs/52780385375",
   "jobs": [
     {
-      "id": 163185287713,
-      "name": "portable-firmware",
-      "status": "completed",
-      "conclusion": "success",
-      "active": []
-    },
-    {
-      "id": 163185288028,
-      "name": "pico-build",
-      "status": "completed",
-      "conclusion": "success",
-      "active": []
-    },
-    {
-      "id": 163185288147,
+      "id": 163367482318,
       "name": "host (windows-latest)",
       "status": "completed",
       "conclusion": "success",
       "active": []
     },
     {
-      "id": 163185288247,
+      "id": 163367482713,
+      "name": "portable-firmware",
+      "status": "completed",
+      "conclusion": "success",
+      "active": []
+    },
+    {
+      "id": 163367482890,
+      "name": "pico-build",
+      "status": "completed",
+      "conclusion": "success",
+      "active": []
+    },
+    {
+      "id": 163367482900,
       "name": "host (ubuntu-latest)",
+      "status": "completed",
+      "conclusion": "success",
+      "active": []
+    },
+    {
+      "id": 163367482965,
+      "name": "circuit-simulation",
       "status": "completed",
       "conclusion": "success",
       "active": []
     }
   ],
-  "artifact": {
-    "id": 18229773654,
-    "name": "carefree-box-safe-bench-uf2",
-    "size_in_bytes": 32063,
-    "digest": "sha256:50d8761b636da6c91b66699ad733ef37ea83603af4e1dd4ceff5ff20ef88c2e5",
-    "expires_at": "2027-03-30T10:01:28Z"
-  }
+  "artifacts": [
+    {
+      "id": 18253481619,
+      "name": "carefree-box-safe-bench-uf2",
+      "size_in_bytes": 32063,
+      "digest": "sha256:3ccd0e7e908b893170185e29830650937bdba92485586defc9e1aa6125b51ba5",
+      "expires_at": "2027-03-30T15:25:31Z"
+    },
+    {
+      "id": 18253252902,
+      "name": "carefree-box-circuit-simulation",
+      "size_in_bytes": 4165,
+      "digest": "sha256:5de8b162a2a39766c5c9aa3761e8abdb481e0ba4dc94d2f0bd3025ca1bce31ec",
+      "expires_at": "2027-03-30T15:25:31Z"
+    }
+  ]
 }
