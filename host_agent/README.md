@@ -57,9 +57,9 @@ py -m host_agent --port COM7 --device-id dbx-<Pico序列号>
 - 音频：Core Audio / pycaw 读取端点 ID 与静音状态，保存本次控制前状态，不在不同端点上覆盖原值；恢复前若已由用户解除静音则不覆盖。跨宿主重启的原状态不猜测。
 - 显示：系统消息返回只代表被接受，物理显示结果标记 unknown，复合动作只返回 partial。
 - 投影：DisplaySwitch 固定参数，不接受自由命令。新增 QueryDisplayConfig 可用目标、活动目标/源及数据库拓扑读取；无外屏拒绝扩展/复制，进程成功但未取得匹配拓扑仍标记 partial。真 Windows 拓扑和驱动兼容性待在环验收。
-- 重启：此台架版始终禁用真实重启；5秒取消 UI、主机新启动会话关联尚未实现，不能把请求回放写成重启测试通过。
+- 重启：真实重启始终禁用。显式添加 `--restart-preview`（与 `--execute-windows` 同时使用）可打开 5 秒可取消的 tkinter 安全预演；倒计时结束仅记录 dry_run，无系统重启动作。新系统启动会话关联仍未实现，不能把预演写成重启通过。
 - 语音、UAC、麦克风物理门控保持未实现/不支持，由硬件阶段验证。
-- 本机日志 `local-events.jsonl`、持久状态 `local-state.json` 默认不入 Git。测试时可由参数另指定路径。本版为单台架控制程序，不是正式托盘/安装包，日志轮转待 WP-A7。
+- 本机日志 `local-events.jsonl`、持久状态 `local-state.json` 默认不入 Git。测试时可由参数另指定路径。本版为单台架控制程序，不是正式托盘/安装包，JSONL 日志按 5MiB 轮转、保留五个历史文件，托盘与导出 UI 待 WP-A7。
 - 依赖尚未在目标 Windows 实装测试；本轮 backend double 测试全部标记软件模拟。
 
 回归：`python -m unittest discover -s . -t . -p 'test_*.py' -v`。

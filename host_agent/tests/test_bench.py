@@ -144,3 +144,18 @@ class DisplayTopologyTests(unittest.TestCase):
         r=e.execute("windows_projection","set_projection",{"mode":"extend"})
         self.assertEqual(r.status,"success")
         self.assertEqual(r.result_source,"software_simulation")
+
+class RestartPreviewTests(unittest.TestCase):
+    def test_countdown_and_cancellation(self):
+        from host_agent.capabilities.restart_preview import Countdown
+        countdown=Countdown(10)
+        self.assertEqual(countdown.outcome(14.999),"waiting")
+        self.assertEqual(countdown.outcome(15),"dry_run_completed")
+        countdown.cancel()
+        self.assertEqual(countdown.outcome(15),"cancelled")
+    def test_opt_in_preview_does_not_claim_restart(self):
+        ex=WindowsExecutor(Backend(),restart_preview=lambda:"dry_run_completed")
+        r=ex.execute("windows_restart","request_restart",{"mode":"confirmed_countdown"})
+        self.assertEqual(r.status,"partial")
+        self.assertFalse(r.observed["restart_executed"])
+        self.assertEqual(r.result_source,"software_simulation")

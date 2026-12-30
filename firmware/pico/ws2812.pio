@@ -4,8 +4,8 @@
 .wrap_target
 bitloop:
     out x, 1       side 0 [2]
-    jmp !x zero    side 1 [2]
+    jmp !x bit_zero    side 1 [2]
     jmp bitloop side 1 [3]
-zero:
+bit_zero:
     nop            side 0 [3]
 .wrap

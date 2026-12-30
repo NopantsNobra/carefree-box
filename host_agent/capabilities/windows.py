@@ -58,11 +58,12 @@ class WindowsBackend:
     # manual screen arrangement. A successful process is partial, not success.
 
 class WindowsExecutor:
-    def __init__(self, backend=None):
+    def __init__(self, backend=None, *, restart_preview=None):
         self.backend = backend if backend is not None else WindowsBackend()
         self.source = "host_observed" if type(self.backend) is WindowsBackend else "software_simulation"
         self.saved: tuple[str, bool] | None = None
         self.display_requested = False
+        self.restart_preview = restart_preview
 
     def _result(self, status, action, observed, *, definite=True):
         return CapabilityResult(status, action, observed, self.source if definite else "unknown")
@@ -160,6 +161,13 @@ class WindowsExecutor:
                                                         "observed_mode": "unknown",
                                                         **(asdict(observed) if observed else {})})
             if capability == "windows_restart":
+                if self.restart_preview is not None and payload.get("mode") == "confirmed_countdown":
+                    outcome = self.restart_preview()
+                    if outcome not in ("dry_run_completed","cancelled"):
+                        return None
+                    return CapabilityResult("partial" if outcome == "dry_run_completed" else "failure", action,
+                                            {"dry_run": True, "restart_executed": False, "outcome": outcome},
+                                            "software_simulation")
                 return self._result("unsupported_capability", action,
                                     {"reason": "restart_disabled_in_bench_build"}, definite=False)
             return UnsupportedExecutor().execute(capability, action, payload)

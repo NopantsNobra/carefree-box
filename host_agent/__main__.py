@@ -15,13 +15,20 @@ def main():
     parser.add_argument("--port", required=True, help="Explicit COM port")
     parser.add_argument("--device-id", required=True, help="Exact device ID from diagnostic build")
     parser.add_argument("--execute-windows", action="store_true", help="Opt in to audio, display and projection; reboot still disabled")
+    parser.add_argument("--restart-preview", action="store_true", help="Show cancellable five-second dry-run, never reboot")
     parser.add_argument("--state", type=Path, default=Path("local-state.json"))
     parser.add_argument("--log", type=Path, default=Path("local-events.jsonl"))
     args = parser.parse_args()
     executor = UnsupportedExecutor()
+    if args.restart_preview and not args.execute_windows:
+        parser.error("--restart-preview requires explicit --execute-windows")
     if args.execute_windows:
         from .capabilities.windows import WindowsExecutor
-        executor = WindowsExecutor()
+        if args.restart_preview:
+            from .capabilities.restart_preview import open_restart_preview
+            executor = WindowsExecutor(restart_preview=open_restart_preview)
+        else:
+            executor = WindowsExecutor()
     transport = SerialTransport(args.port)
     receiver = HostReceiver(transport, expected_device=args.device_id)
     orch = HostOrchestrator(transport, receiver=receiver, executor=executor)

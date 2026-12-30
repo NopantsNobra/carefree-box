@@ -126,7 +126,7 @@ int main(void){
         if(reported&&(ev.changed||now-last_snapshot>=1000u)){
             if(snapshot(now))last_snapshot=now;
         }
-        if(pending_capability && now-sent_at>=6000u)clear_pending(true);
+        if(pending_capability && now-sent_at>=(pending_action==DBX_RESTART?10000u:6000u))clear_pending(true);
         receive(now);
         if(ev.invalid||ev.busy)core.task_error=true;
         if(!core.logical_on&&pending_capability)clear_pending(true);
