@@ -9,7 +9,18 @@ static void boot(dbx_core *c){dbx_init(c);mids();assert(stable(c,0,true).ready);
 int main(void) {
     assert(dbx_decode(0,1)==DBX_UP); assert(dbx_decode(1,1)==DBX_MID);
     assert(dbx_decode(1,0)==DBX_DOWN);assert(dbx_decode(0,0)==DBX_INVALID);
-    dbx_core c; mids(); raw[4]=DBX_UP;raw[2]=DBX_DOWN;
+    const dbx_pos decoded[8]={DBX_INVALID,DBX_DOWN,DBX_MID,DBX_INVALID,DBX_UP,DBX_INVALID,DBX_INVALID,DBX_INVALID};
+    for(unsigned bits=0;bits<8;bits++)
+        assert(dbx_decode_onehot((bits&4)!=0,(bits&2)!=0,(bits&1)!=0)==decoded[bits]);
+    dbx_core c;
+    for(unsigned bits=0;bits<8;bits++){
+        boot(&c);raw[0]=decoded[bits];dbx_sample(&c,raw,50,true);
+        assert(c.mic_ok==(bits==2));
+        stable(&c,100,true);assert(c.mic_ok==(bits==2));
+        dbx_init(&c);mids();raw[0]=decoded[bits];stable(&c,0,true);
+        assert(c.mic_ok==(bits==2));
+    }
+    mids(); raw[4]=DBX_UP;raw[2]=DBX_DOWN;
     for (unsigned i=0;i<100;i++) {dbx_init(&c);dbx_event e=stable(&c,0,true);assert(e.ready && e.action==DBX_NONE && !c.restart_armed);}
     raw[4]=DBX_MID;assert(stable(&c,100,true).action==DBX_NONE && c.restart_armed);
     raw[4]=DBX_UP;assert(stable(&c,200,true).action==DBX_RESTART);

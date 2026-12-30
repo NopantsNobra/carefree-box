@@ -3,7 +3,7 @@
 有线桌面物理控制盒：5 个保持式三位开关、8 颗 RGB 光效、Windows 声音/屏幕/投影/重启及麦克风物理隐私目标。V3.1，当前为 **PCB 前工作台开发**，不是已验收产品。
 
 - [产品沟通手册](01-智能桌面控制盒-沟通手册-V3.1.md) · [开发手册](02-智能桌面控制盒-开发手册-V3.1.md) · [硬件提案](03-智能桌面控制盒-硬件设计提案-V3.1.md)
-- [PRD 工作包](05-智能桌面控制盒-PRD拆解书-V3.1.md) · [采购清单](06-智能桌面控制盒-M2台架采购清单-V3.1.md)
+- [PRD 工作包](05-智能桌面控制盒-PRD拆解书-V3.1.md) · **[最终台架 BOM 与接线（D-14）](hardware/BENCH_BOM_WIRING.md)** · [历史采购清单](06-智能桌面控制盒-M2台架采购清单-V3.1.md)
 - [离线交互原型](prototype/index.html) · [宿主程序](host_agent/README.md) · [Pico 固件](firmware/README.md)
 - **[PCB 前评审包](hardware/PRE_PCB.md)** · [台架验收单](hardware/BENCH_TESTS.md) · [证据门禁](hardware/gate.json)
 

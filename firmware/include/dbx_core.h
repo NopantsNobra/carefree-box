@@ -32,6 +32,8 @@ typedef struct {
 } dbx_event;
 
 dbx_pos dbx_decode(bool a_high, bool b_high);
+/* SW1: dedicated active-high contacts; only one asserted is valid. */
+dbx_pos dbx_decode_onehot(bool up, bool mid, bool down);
 void dbx_init(dbx_core *c);
 dbx_event dbx_sample(dbx_core *c, const dbx_pos raw[DBX_SWITCHES], uint32_t now,
                      bool host_ready);

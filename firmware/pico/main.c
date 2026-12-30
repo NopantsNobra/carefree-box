@@ -9,6 +9,10 @@
 #include "dbx_core.h"
 #include "dbx_wire.h"
 #include "ws2812.pio.h"
+#define SW1_UP 2u
+#define SW1_DOWN 3u
+#define SW1_MID 16u
+#define MIC_HEARTBEAT 17u
 #define LED_DATA 12u
 #define LED_EN 13u
 #define MIC_OK 14u
@@ -27,12 +31,15 @@ static unsigned sm;
 static uint32_t ms(void){return to_ms_since_boot(get_absolute_time());}
 static void pin_out(unsigned pin){gpio_init(pin);gpio_put(pin,0);gpio_set_dir(pin,GPIO_OUT);}
 static void read_inputs(dbx_pos raw[5]){
-    for(unsigned i=0;i<5;i++)raw[i]=dbx_decode(gpio_get(2+2*i),gpio_get(3+2*i));
+    raw[0]=dbx_decode_onehot(gpio_get(SW1_UP),gpio_get(SW1_MID),gpio_get(SW1_DOWN));
+    for(unsigned i=1;i<5;i++)raw[i]=dbx_decode(gpio_get(2+2*i),gpio_get(3+2*i));
 }
 static void led_init(void){
-    pin_out(LED_EN);pin_out(MIC_OK);pin_out(BOARD_LED);
+    pin_out(LED_EN);pin_out(MIC_OK);pin_out(MIC_HEARTBEAT);pin_out(BOARD_LED);
     gpio_init(MIC_SENSE);gpio_set_dir(MIC_SENSE,GPIO_IN);gpio_pull_down(MIC_SENSE);
-    for(unsigned i=2;i<=11;i++){gpio_init(i);gpio_set_dir(i,GPIO_IN);gpio_pull_up(i);}
+    const unsigned sw1[]={SW1_UP,SW1_MID,SW1_DOWN};
+    for(unsigned i=0;i<3;i++){gpio_init(sw1[i]);gpio_set_dir(sw1[i],GPIO_IN);gpio_pull_down(sw1[i]);}
+    for(unsigned i=4;i<=11;i++){gpio_init(i);gpio_set_dir(i,GPIO_IN);gpio_pull_up(i);}
     unsigned offset=pio_add_program(pio,&ws2812_program);
     sm=pio_claim_unused_sm(pio,true);
     pio_gpio_init(pio,LED_DATA);pio_sm_set_consecutive_pindirs(pio,sm,LED_DATA,1,true);
@@ -117,11 +124,11 @@ int main(void){
         dbx_event ev=dbx_sample(&core,raw,now,online&&reported&&!pending_capability);
         /* M2 build leaves microphone/audio capture physically disabled; M4
            must verify VDD and clock gates before enabling MIC_OK. */
-        gpio_put(MIC_OK,0);
+        gpio_put(MIC_OK,0);gpio_put(MIC_HEARTBEAT,0);
         gpio_put(BOARD_LED,core.initialized && online);
         if(core.initialized&&online&&!reported){
             char rid[40];snprintf(rid,sizeof rid,"%s-b%lu",boot_id,(unsigned long)(seq+1));
-            reported=send_frame(rid,1,"device.boot","device_power","{\"firmware\":\"3.1-bench\",\"board\":\"pico-rp2040\"}",now);
+            reported=send_frame(rid,1,"device.boot","device_power","{\"firmware\":\"3.1-d14-bench\",\"board\":\"pico-rp2040\"}",now);
         }
         if(reported&&(ev.changed||now-last_snapshot>=1000u)){
             if(snapshot(now))last_snapshot=now;

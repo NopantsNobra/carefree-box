@@ -4,6 +4,10 @@
 dbx_pos dbx_decode(bool a, bool b) {
     return a ? (b ? DBX_MID : DBX_DOWN) : (b ? DBX_UP : DBX_INVALID);
 }
+dbx_pos dbx_decode_onehot(bool up, bool mid, bool down) {
+    if ((unsigned)up+(unsigned)mid+(unsigned)down != 1u) return DBX_INVALID;
+    return up ? DBX_UP : mid ? DBX_MID : DBX_DOWN;
+}
 void dbx_init(dbx_core *c) { memset(c, 0, sizeof(*c)); }
 const char *dbx_pos_name(dbx_pos p) {
     switch(p) {
@@ -48,7 +52,7 @@ dbx_event dbx_sample(dbx_core *c, const dbx_pos r[DBX_SWITCHES], uint32_t now, b
         for (unsigned i=0;i<DBX_SWITCHES;i++) if (c->input[i].stable==DBX_UNKNOWN) return e;
         c->initialized=true; c->sync_required=true; e.ready=true;
         c->restart_armed=good(p5) && p5!=DBX_UP;
-        c->mic_ok=c->logical_on && p1==DBX_MID && r[0]==DBX_MID;
+        c->mic_ok=c->logical_on && p1==DBX_MID && r[0]==DBX_MID && good(r[4]) && r[4]!=DBX_DOWN;
         c->mic_blocked=!c->mic_ok;
         e.power_changed=c->logical_on;
         return e;  /* no host action on boot; D-02 and restart disarmed */
