@@ -34,11 +34,21 @@ def main():
         tmp.replace(args.state)
     def log_record(record):
         # no audio data; record direction, identity and payload for bench diagnostics
+        if args.log.exists() and args.log.stat().st_size >= 5*1024*1024:
+            # Bounded bench log on a 48-hour run; keep five historical files.
+            for n in range(5,0,-1):
+                dst = args.log.with_name(args.log.name + f".{n}")
+                src = args.log if n == 1 else args.log.with_name(args.log.name + f".{n-1}")
+                if src.exists():
+                    src.replace(dst)
         with args.log.open("a", encoding="utf-8") as f:
             f.write(json.dumps({"monotonic": time.monotonic(), **record}, ensure_ascii=False) + "\n")
     # Persist accepted request facts before any capability call; no replay on restart.
-    receiver.on_record(lambda rec: (log_record({"type":"inbound","outcome":rec.outcome,
-                                               "reason":rec.reason,"message":rec.message}), persist()))
+    def inbound(rec):
+        log_record({"type":"inbound","outcome":rec.outcome,"reason":rec.reason,"message":rec.message})
+        if rec.message is None or rec.message.get("kind") != "device.state.snapshot":
+            persist()
+    receiver.on_record(inbound)
     print("Safe bench mode: reboot disabled; physical boot snapshot must precede actions.")
     try:
         while True:

@@ -67,6 +67,10 @@ class HostReceiver:
             rec, deferred_accept = self._handle_frame(ev)
             if rec is not None:
                 self.inbound.append(rec)
+                # Physical long-running bench keeps a rolling in-memory diagnostic
+                # window; the CLI separately writes all observations to JSONL.
+                if self.expected_device is not None and len(self.inbound)>512:
+                    del self.inbound[:-512]
                 new.append(rec)
                 # 先记录入站事件（保证 submit 在 host 事件之前），再触发编排
                 for cb in self._on_record:

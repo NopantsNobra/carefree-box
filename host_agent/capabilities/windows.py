@@ -8,6 +8,8 @@ from __future__ import annotations
 import sys
 import ctypes
 import subprocess
+import time
+from dataclasses import asdict
 from pathlib import Path
 import os
 from .base import CapabilityResult, UnsupportedExecutor, is_whitelisted_action
@@ -41,11 +43,15 @@ class WindowsBackend:
                 0x0002, 1000, ctypes.byref(result))
         return bool(ok)
 
+    def topology(self):
+        from .displayconfig import DisplayConfig
+        return DisplayConfig().observe()
+
     def projection(self, mode):
         # DisplaySwitch exit is not sufficient to establish the physical topology.
         flag = {"extend": "/extend", "internal": "/internal", "clone": "/clone"}[mode]
         exe = Path(os.environ["SystemRoot"]) / "System32" / "DisplaySwitch.exe"
-        proc = subprocess.run([str(exe), flag], timeout=4, capture_output=True, check=False)
+        proc = subprocess.run([str(exe), flag], timeout=3, capture_output=True, check=False)
         return proc.returncode
 
     # Query topology not assumed on heterogenous drivers; bench records
@@ -125,9 +131,34 @@ class WindowsExecutor:
                 mode = payload.get("mode")
                 if mode not in ("internal", "extend", "clone"):
                     return self._result("failure", action, {"reason": "invalid_payload"}, definite=False)
+                observe = getattr(self.backend, "topology", None)
+                observed = None
+                if observe is not None:
+                    try:
+                        observed = observe()
+                    except (OSError, RuntimeError):
+                        pass
+                if mode in ("extend", "clone") and observed is not None and observed.available_targets < 2:
+                    return self._result("failure", action, {"reason": "no_external_display", **asdict(observed)})
                 rc = self.backend.projection(mode)
-                return self._result("partial" if rc == 0 else "failure", action,
-                                    {"requested_mode": mode, "exit_code": rc, "observed_mode": "unknown"})
+                if rc != 0:
+                    return self._result("failure", action, {"requested_mode": mode, "exit_code": rc, "observed_mode": "unknown"})
+                if observe is not None:
+                    deadline = time.monotonic() + 1.0
+                    while True:
+                        try:
+                            observed = observe()
+                            if observed.confirms(mode):
+                                return self._result("success", action, {"requested_mode": mode, "exit_code": rc,
+                                                                        **asdict(observed)})
+                        except (OSError, RuntimeError):
+                            observed = None
+                        if time.monotonic() >= deadline:
+                            break
+                        time.sleep(0.1)
+                return self._result("partial", action, {"requested_mode": mode, "exit_code": rc,
+                                                        "observed_mode": "unknown",
+                                                        **(asdict(observed) if observed else {})})
             if capability == "windows_restart":
                 return self._result("unsupported_capability", action,
                                     {"reason": "restart_disabled_in_bench_build"}, definite=False)

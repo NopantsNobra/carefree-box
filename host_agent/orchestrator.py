@@ -145,6 +145,10 @@ class HostOrchestrator:
             self.events.append(EventRecord("", "", 0, outcome, rec.reason))
             return
         m = rec.message
+        if m["kind"] == "device.state.snapshot":
+            # periodic telemetry is not a business event, recorded independently
+            # by HostReceiver; do not grow/persist the lifecycle journal at 1Hz.
+            return
         # reason 统一为证据口径：submit->submitted，applied->result_applied
         reason = rec.reason
         if m["kind"] == "device.task.submit" and reason == "device.task.submit":

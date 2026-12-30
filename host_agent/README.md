@@ -56,7 +56,7 @@ py -m host_agent --port COM7 --device-id dbx-<Pico序列号>
 
 - 音频：Core Audio / pycaw 读取端点 ID 与静音状态，保存本次控制前状态，不在不同端点上覆盖原值；恢复前若已由用户解除静音则不覆盖。跨宿主重启的原状态不猜测。
 - 显示：系统消息返回只代表被接受，物理显示结果标记 unknown，复合动作只返回 partial。
-- 投影：DisplaySwitch 固定参数，不接受自由命令。进程返回成功仍标记 partial，真实拓扑与无外屏分辨需要进一步实现和 Windows 在环验收。
+- 投影：DisplaySwitch 固定参数，不接受自由命令。新增 QueryDisplayConfig 可用目标、活动目标/源及数据库拓扑读取；无外屏拒绝扩展/复制，进程成功但未取得匹配拓扑仍标记 partial。真 Windows 拓扑和驱动兼容性待在环验收。
 - 重启：此台架版始终禁用真实重启；5秒取消 UI、主机新启动会话关联尚未实现，不能把请求回放写成重启测试通过。
 - 语音、UAC、麦克风物理门控保持未实现/不支持，由硬件阶段验证。
 - 本机日志 `local-events.jsonl`、持久状态 `local-state.json` 默认不入 Git。测试时可由参数另指定路径。本版为单台架控制程序，不是正式托盘/安装包，日志轮转待 WP-A7。

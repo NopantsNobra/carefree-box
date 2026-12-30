@@ -122,3 +122,25 @@ class SerialContracts(unittest.TestCase):
         from host_agent.transport.base import TransportError
         with self.assertRaises(TransportError):t.write(b"hi")
         self.assertFalse(t.connected)
+
+class DisplayTopologyTests(unittest.TestCase):
+    def test_abi_sizes_and_mode_evidence(self):
+        import ctypes
+        from host_agent.capabilities.displayconfig import PathInfo, ModeInfo, Topology
+        self.assertEqual(ctypes.sizeof(PathInfo),72)
+        self.assertEqual(ctypes.sizeof(ModeInfo),64)
+        self.assertTrue(Topology(2,2,1,"clone").confirms("clone"))
+        self.assertTrue(Topology(2,2,2,"extend").confirms("extend"))
+        self.assertFalse(Topology(1,1,1,"extend").confirms("extend"))
+        self.assertFalse(Topology(2,2,1,"extend").confirms("extend"))
+    def test_no_external_no_side_effect_and_readback_success(self):
+        from host_agent.capabilities.displayconfig import Topology
+        b=Backend();b.topology=lambda:Topology(1,1,1,"internal")
+        e=WindowsExecutor(b)
+        r=e.execute("windows_projection","set_projection",{"mode":"clone"})
+        self.assertEqual(r.observed["reason"],"no_external_display")
+        self.assertFalse(b.proj)
+        b.topology=lambda:Topology(2,2,2,"extend")
+        r=e.execute("windows_projection","set_projection",{"mode":"extend"})
+        self.assertEqual(r.status,"success")
+        self.assertEqual(r.result_source,"software_simulation")

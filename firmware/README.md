@@ -12,7 +12,7 @@ C11 核心覆盖去抖、INVALID、上电状态、一次性重启武装、逻辑
 
 ## Pico SDK 目标构建（待交叉编译验证）
 
-准备 Pico SDK **2.1.1**（递归初始化 TinyUSB 子模块）、CMake、Ninja、ARM GCC/newlib。仓库 CI 使用这些依赖。
+准备 Pico SDK **2.1.1**（递归初始化 TinyUSB 子模块）、CMake、Ninja、ARM GCC/newlib。仓库 CI 使用这些依赖。SDK 2.1.1 的 host pioasm 在 Ubuntu 26.04 / GCC 15 出现缺失 stdint 头文件编译错误；CI 固定 Ubuntu 24.04（不改变目标固件）。
 
 ```sh
 cmake -S firmware -B firmware/build -G Ninja -DPICO_SDK_PATH=/path/to/pico-sdk -DDBX_BENCH_LED_ENABLE=OFF

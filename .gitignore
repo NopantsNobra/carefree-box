@@ -12,3 +12,4 @@ local-state.json
 local-state.tmp
 local-events.jsonl
 firmware/build*/
+local-events.jsonl.*
