@@ -1,0 +1,41 @@
+name: pre-PCB software checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  host:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s . -t . -p 'test_*.py' -v
+  portable-firmware:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sh scripts/test_firmware.sh
+  pico-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ARM build tools
+        run: sudo apt-get update && sudo apt-get install -y gcc-arm-none-eabi libnewlib-arm-none-eabi libstdc++-arm-none-eabi-newlib cmake ninja-build
+      - name: Fetch pinned Pico SDK
+        run: git clone --branch 2.1.1 --depth 1 --recurse-submodules --shallow-submodules https://github.com/raspberrypi/pico-sdk.git "$RUNNER_TEMP/pico-sdk"
+      - name: Build safe GPIO/CDC firmware (LED power and microphone disabled)
+        run: |
+          cmake -S firmware -B firmware/build -G Ninja -DPICO_SDK_PATH="$RUNNER_TEMP/pico-sdk" -DDBX_BENCH_LED_ENABLE=OFF
+          cmake --build firmware/build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: carefree-box-safe-bench-uf2
+          path: firmware/build/carefree_box.uf2
+          if-no-files-found: error

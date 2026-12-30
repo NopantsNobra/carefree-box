@@ -6,3 +6,9 @@ __pycache__/
 .venv/
 venv/
 *.egg-info/
+
+# Bench runtime and native builds
+local-state.json
+local-state.tmp
+local-events.jsonl
+firmware/build*/

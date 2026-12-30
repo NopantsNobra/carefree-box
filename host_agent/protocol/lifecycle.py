@@ -110,10 +110,14 @@ class LifecycleManager:
                 rec.rejections.append({"event_id": message["event_id"], "reason": "stale_boot"})
             return LifecycleDecision("reject", "stale_boot", rec)
 
+        # Telemetry is a fresh observation, not a business request. It has no
+        # side effects and is deliberately excluded from persistent request history.
+        if kind in ("device.state.snapshot", "device.power.state"):
+            return LifecycleDecision("accept", kind)
         # 事件级幂等
         existing = self._events.get(key)
         if existing is not None:
-            if payload_hash(existing["payload"]) == payload_hash(message["payload"]):
+            if existing["kind"] == kind and (existing.get("request_id") is None or existing["request_id"] == message["request_id"]) and payload_hash(existing["payload"]) == payload_hash(message["payload"]):
                 return LifecycleDecision("duplicate_ignored", "same_event_id_and_payload",
                                          self._requests.get(message["request_id"]))
             rec = self._requests.get(message["request_id"])
@@ -122,7 +126,7 @@ class LifecycleManager:
             return LifecycleDecision("identity_conflict", "identity_conflict", rec)
 
         # 记录事件（accepted/completed 为宿主事实，先记再判）
-        self._events[key] = {"kind": kind, "payload": dict(message["payload"])}
+        self._events[key] = {"kind": kind, "request_id": message["request_id"], "payload": dict(message["payload"])}
 
         request_id = message["request_id"]
         rec = self._requests.get(request_id)
@@ -141,7 +145,7 @@ class LifecycleManager:
             self._requests[request_id] = rec
 
         # 设备重启后，旧 boot_id 的送达/应用拒绝（新增倒数第二层防护）
-        if rec.boot_id != boot_id and kind in ("host.result.deliver", "device.result.applied"):
+        if rec.boot_id != boot_id or rec.capability != message["capability"]:
             rec.rejections.append({"event_id": message["event_id"], "reason": "boot_mismatch"})
             return LifecycleDecision("reject", "boot_mismatch", rec)
 
@@ -150,13 +154,22 @@ class LifecycleManager:
         if rev < rec.revision:
             rec.rejections.append({"event_id": message["event_id"], "reason": "stale_revision"})
             return LifecycleDecision("reject", "stale_revision", rec)
-        rec.revision = max(rec.revision, rev)
 
         # 生命周期推进（只在未处于终态时推进）
         if rec.status in ("timeout_result_unknown", "completed_delivery_unknown"):
             rec.rejections.append({"event_id": message["event_id"], "reason": "expired"})
             return LifecycleDecision("reject", "expired", rec)
 
+        required = {"device.task.submit": "created", "host.task.accepted": "submitted",
+                    "host.task.completed": "accepted", "host.result.deliver": "completed",
+                    "device.result.applied": "delivered"}
+        if kind in required and rec.status != required[kind]:
+            reason = "request_already_submitted" if kind == "device.task.submit" else "invalid_transition"
+            rec.rejections.append({"event_id": message["event_id"], "reason": reason})
+            return LifecycleDecision("reject", reason, rec)
+        if kind in required and rec.revision and rev == rec.revision:
+            return LifecycleDecision("reject", "stale_revision", rec)
+        rec.revision = max(rec.revision, rev)
         if kind == "device.task.submit":
             rec.submitted = True
             rec.submitted_hash = payload_hash(message["payload"])
@@ -225,4 +238,4 @@ class LifecycleManager:
             )
         for ev in state.get("events", []):
             key = (ev["device_id"], ev["boot_id"], ev["event_id"])
-            self._events[key] = {"kind": ev["kind"], "payload": ev["payload"]}
+            self._events[key] = {"kind": ev["kind"], "request_id": ev.get("request_id"), "payload": ev["payload"]}

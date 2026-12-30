@@ -1,0 +1,63 @@
+{
+  "scope": "PCB layout readiness, not schematic review approval",
+  "items": [
+    {
+      "id": "G01",
+      "requirement": "portable firmware and host software regressions reproducible",
+      "requires": "software_simulation",
+      "status": "pass",
+      "evidence_level": "software_simulation",
+      "evidence": [
+        "evidence/verification-pre-pcb-software.json"
+      ]
+    },
+    {
+      "id": "G02",
+      "requirement": "Pico SDK target build and UF2 produced",
+      "requires": "build_observed",
+      "status": "pending"
+    },
+    {
+      "id": "G03",
+      "requirement": "purchased parts exact identification and arrival validation",
+      "requires": "hardware_verified",
+      "status": "pending"
+    },
+    {
+      "id": "G04",
+      "requirement": "15 positions, debounce, boot safety and CDC reconnect observed on Pico",
+      "requires": "hardware_verified",
+      "status": "pending"
+    },
+    {
+      "id": "G05",
+      "requirement": "LED protected power, transient/current/logic waveforms measured; PCB-R01..03 resolved",
+      "requires": "hardware_verified",
+      "status": "pending"
+    },
+    {
+      "id": "G06",
+      "requirement": "Windows target results and error handling observed",
+      "requires": "host_observed",
+      "status": "pending"
+    },
+    {
+      "id": "G07",
+      "requirement": "SW1 center authorization fault policy and mic VDD/clock/data gate verified; PCB-R04..05 resolved",
+      "requires": "hardware_verified",
+      "status": "pending"
+    },
+    {
+      "id": "G08",
+      "requirement": "final USB-C architecture, component/footprint, protected power and structural interface review",
+      "requires": "review_approved",
+      "status": "pending"
+    },
+    {
+      "id": "G09",
+      "requirement": "schematic and current budget approved; no outstanding unsafe power/privacy issues",
+      "requires": "review_approved",
+      "status": "pending"
+    }
+  ]
+}

@@ -39,3 +39,27 @@ python -m unittest discover -s . -t . -p 'test_*.py' -v
 ## 证据纪律
 
 本目录的测试只验证协议与传输行为，**不验证 Windows 能力执行结果，不构成实机验收**。任何测试通过都不得写成 `host_observed` 或 `hardware_verified`。实机验收须按开发手册第 8.1 节记录板卡型号、固件版本、Windows 版本、操作步骤与原始日志。
+
+## 2026-12-30 台架工作线
+
+新增 `transport/serial.py`、`capabilities/windows.py` 和 `python -m host_agent`。历史 WP-A1~A3 说明保留为初始交付记录；以下为当前边界。
+
+```powershell
+py -m pip install -r host_agent/requirements-windows.txt
+py -m serial.tools.list_ports -v
+py -m host_agent --port COM7 --device-id dbx-<Pico序列号>
+```
+
+将占位符替换为实际 Pico 枚举的序列号/端口。默认为**不执行系统动作**的安全调试入口：真实端口仅接受指定 device_id、DBX-JSONL-1 V3 project ID、当前 boot 会话和设备方向帧。重新连接要求新的 boot 报文；启动快照只记录，操作者自行拨动确认。三个周期未收到有效消息时重连，不回放系统动作。
+
+在保存工作、准备好 Windows 测试环境后，可显式传入 `--execute-windows` 启用静音、显示、投影试验：
+
+- 音频：Core Audio / pycaw 读取端点 ID 与静音状态，保存本次控制前状态，不在不同端点上覆盖原值；恢复前若已由用户解除静音则不覆盖。跨宿主重启的原状态不猜测。
+- 显示：系统消息返回只代表被接受，物理显示结果标记 unknown，复合动作只返回 partial。
+- 投影：DisplaySwitch 固定参数，不接受自由命令。进程返回成功仍标记 partial，真实拓扑与无外屏分辨需要进一步实现和 Windows 在环验收。
+- 重启：此台架版始终禁用真实重启；5秒取消 UI、主机新启动会话关联尚未实现，不能把请求回放写成重启测试通过。
+- 语音、UAC、麦克风物理门控保持未实现/不支持，由硬件阶段验证。
+- 本机日志 `local-events.jsonl`、持久状态 `local-state.json` 默认不入 Git。测试时可由参数另指定路径。本版为单台架控制程序，不是正式托盘/安装包，日志轮转待 WP-A7。
+- 依赖尚未在目标 Windows 实装测试；本轮 backend double 测试全部标记软件模拟。
+
+回归：`python -m unittest discover -s . -t . -p 'test_*.py' -v`。

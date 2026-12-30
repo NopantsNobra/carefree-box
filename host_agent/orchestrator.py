@@ -25,7 +25,7 @@ from .agent import HostReceiver, InboundRecord
 from .capabilities.base import CapabilityExecutor, CapabilityResult, UnsupportedExecutor, is_whitelisted_action
 from .protocol import envelope, spec
 from .protocol.lifecycle import LifecycleDecision, LifecycleManager
-from .transport.base import Transport
+from .transport.base import Transport, TransportError
 
 COMPLETE_TIMEOUT_MS = 5000
 DELIVER_TIMEOUT_MS = 1000
@@ -65,6 +65,7 @@ class HostOrchestrator:
         self._host_seq = 0
         self._event_seq = 0
         self.last_error: str = ""
+        self._delivery_deadline: float | None = None
         # hold_complete=True：提交后只发 accepted，能力完成由 release_completion() 显式触发。
         # 用于回放"宿主接受后、完成前设备离线"的时序（offline 剧本）。
         self.hold_complete = False
@@ -87,6 +88,13 @@ class HostOrchestrator:
 
     def pump(self) -> list[EventRecord]:
         before = len(self.events)
+        if self._busy_request_id and self._delivery_deadline is not None and (
+            not self.transport.connected or time.monotonic() >= self._delivery_deadline):
+            self.lifecycle.expire(self._busy_request_id, "completed_delivery_unknown")
+            self.events.append(EventRecord("", "host.result.deliver", 0, "rejected",
+                                           "delivery_ack_unknown", self._busy_request_id))
+            self._busy_request_id = None
+            self._delivery_deadline = None
         self.receiver.pump()
         return self.events[before:]
 
@@ -108,7 +116,13 @@ class HostOrchestrator:
     def import_state(self, state: dict[str, Any]) -> None:
         self.lifecycle.import_state(state)
         o = state.get("orchestrator", {})
-        self._busy_request_id = o.get("busy_request_id")
+        previous_busy = o.get("busy_request_id")
+        if previous_busy:
+            rec = self.lifecycle.get(previous_busy)
+            if rec and not rec.applied:
+                self.lifecycle.expire(previous_busy, "completed_delivery_unknown" if rec.completed else "timeout_result_unknown")
+        self._busy_request_id = None
+        self._delivery_deadline = None
         self._host_seq = o.get("host_seq", 0)
         self._event_seq = o.get("event_seq", 0)
         self.events = [EventRecord(**e) for e in o.get("events", [])]
@@ -142,6 +156,12 @@ class HostOrchestrator:
         ))
 
     def _on_accepted(self, msg: dict[str, Any], decision: LifecycleDecision) -> None:
+        if msg["kind"] == "device.boot" and self._busy_request_id:
+            rec = self.lifecycle.get(self._busy_request_id)
+            if rec and rec.boot_id != msg["boot_id"]:
+                self.lifecycle.expire(rec.request_id, "completed_delivery_unknown" if rec.completed else "timeout_result_unknown")
+                self._busy_request_id = None
+                self._delivery_deadline = None
         if msg["kind"] == "device.task.submit":
             self._handle_submit(msg)
         elif msg["kind"] == "device.result.applied":
@@ -176,7 +196,11 @@ class HostOrchestrator:
         self._complete_one(rid, capability, action, dict(msg["payload"]))
 
     def _complete_one(self, rid: str, capability: str, action: str, payload: dict[str, Any]) -> None:
-        result: CapabilityResult | None = self.executor.execute(capability, action, payload)
+        try:
+            result: CapabilityResult | None = self.executor.execute(capability, action, payload)
+        except Exception:
+            # An adapter may have changed state before throwing. Never assert failure.
+            result = None
         if result is None:
             # 结果迟到：置不确定终态，记录 expired，不推进为失败/成功
             self.lifecycle.expire(rid, "timeout_result_unknown")
@@ -198,14 +222,23 @@ class HostOrchestrator:
             self._busy_request_id = None
             return
 
-        self._emit_host(capability, rid, "host.result.deliver",
-                        result.to_payload(), "result_delivered", result.result_source,
-                        to_device=True)
+        try:
+            delivered = self._emit_host(capability, rid, "host.result.deliver",
+                                        result.to_payload(), "result_delivered", result.result_source,
+                                        to_device=True)
+        except (OSError, ConnectionError, TransportError):
+            delivered = None
+        if delivered is None:
+            self.lifecycle.expire(rid, "completed_delivery_unknown")
+            self._busy_request_id = None
+        else:
+            self._delivery_deadline = time.monotonic() + DELIVER_TIMEOUT_MS / 1000
 
     def _handle_applied(self, msg: dict[str, Any]) -> None:
         rid = msg["request_id"]
         if self._busy_request_id == rid:
             self._busy_request_id = None
+            self._delivery_deadline = None
 
     # ---- 宿主消息生成 ----
     def _emit_host(self, capability: str, rid: str, kind: str, payload: dict[str, Any],
@@ -224,7 +257,7 @@ class HostOrchestrator:
             "boot_id": rec.boot_id,          # 关联请求的设备启动会话，避免 boot_mismatch
             "event_id": f"evt-host-{self._host_seq:05d}",
             "request_id": rid,
-            "revision": self._event_seq,
+            "revision": rec.revision + 1,
             "kind": kind,
             "capability": capability,
             "payload": payload,
@@ -235,16 +268,17 @@ class HostOrchestrator:
         if not result.ok:
             self.last_error = f"host emit rejected: {result.reason} {result.detail}"
             return None
+        # Writes only the already-validated result for this completed request.
+        if to_device:
+            if rec.status != "completed" or not self.transport.connected:
+                return None
+            wire = envelope.encode(msg)
+            if self.transport.write(wire) != len(wire):
+                raise TransportError("partial write")
         decision = self.lifecycle.process(msg)
         if decision.action != "accept":
             self.last_error = f"host emit lifecycle: {decision.reason}"
             return None
-        # host.task.accepted / host.task.completed 是宿主内部事件（事实），
-        # 只有 host.result.deliver 才需要设备在线并实际送达。
-        if to_device:
-            if not self.transport.connected:
-                return None
-            self.transport.write(envelope.encode(msg))
         self.host_messages.append(dict(msg))
         self.events.append(EventRecord(
             msg["event_id"], kind, msg["revision"], "accepted", reason, rid,

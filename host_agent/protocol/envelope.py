@@ -106,10 +106,12 @@ def validate(message: dict[str, Any]) -> ValidationResult:
 
     # payload.action 白名单（若消息带 action）
     payload = message["payload"]
+    if message["kind"] == "device.task.submit" and "action" not in payload:
+        return ValidationResult(False, reason=spec.REASON_FIELD_MISSING, bad_fields=["payload.action"])
     if "action" in payload:
         action = payload["action"]
         allowed = spec.ACTION_WHITELIST.get(message["capability"], frozenset())
-        if action not in allowed:
+        if not isinstance(action, str) or action not in allowed:
             return ValidationResult(False, reason=spec.REASON_BAD_ACTION,
                                     detail=f"{message['capability']}.{action}", bad_fields=["payload.action"])
 

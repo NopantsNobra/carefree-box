@@ -8,6 +8,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+import time
 from typing import Any, Callable
 
 from .protocol import envelope, spec
@@ -25,10 +26,14 @@ class InboundRecord:
 
 
 class HostReceiver:
-    def __init__(self, transport: Transport, lifecycle: LifecycleManager | None = None) -> None:
+    def __init__(self, transport: Transport, lifecycle: LifecycleManager | None = None, *, expected_device: str | None = None) -> None:
         self.transport = transport
         self.lifecycle = lifecycle or LifecycleManager()
         self.framer = LineFramer()
+        self.expected_device = expected_device
+        self.session_boot: str | None = None
+        self.last_valid_at: float | None = None
+        self.transport.on_event(self._connection_event)
         self.inbound: list[InboundRecord] = []
         self._on_accept: list[Callable[[dict[str, Any], LifecycleDecision], None]] = []
         self._on_record: list[Callable[[InboundRecord], None]] = []
@@ -40,6 +45,12 @@ class HostReceiver:
     def on_record(self, callback: Callable[[InboundRecord], None]) -> None:
         """注册全部入站记录的观察者（含拒绝/重复/冲突），供编排器记录事件序列。"""
         self._on_record.append(callback)
+
+    def _connection_event(self, event: str, detail: str) -> None:
+        if event in ("connected", "disconnected", "error"):
+            self.reset_framer()
+            self.session_boot = None
+            self.last_valid_at = time.monotonic() if event == "connected" else None
 
     def reset_framer(self) -> None:
         """重连后调用：丢弃残帧，防止跨会话粘连。"""
@@ -78,7 +89,23 @@ class HostReceiver:
                                      bad_fields=result.bad_fields), None
             msg = result.message
             assert msg is not None
+            if msg["kind"] not in spec.DEVICE_TO_HOST_KINDS:
+                return InboundRecord(ev.data, "reject", "wrong_direction", msg), None
+            if self.expected_device is not None:
+                # Physical mode: exact new protocol, explicit device, explicit boot
+                # on every connection. Historical replay mode remains isolated.
+                if (msg["device_id"] != self.expected_device or
+                    msg["project_id"] != spec.PROJECT_ID or
+                    msg["capability"] == "custom_text" or msg["result_source"] != "unknown"):
+                    return InboundRecord(ev.data, "reject", "untrusted_device_message", msg), None
+                if msg["kind"] != "device.boot" and msg["boot_id"] != self.session_boot:
+                    return InboundRecord(ev.data, "reject", "boot_required", msg), None
             decision = self.lifecycle.process(msg)
+            if decision.action == "accept" and msg["kind"] == "device.boot":
+                self.lifecycle.observe_boot(msg["boot_id"])
+                self.session_boot = msg["boot_id"]
+            if decision.action == "accept":
+                self.last_valid_at = time.monotonic()
             deferred = (msg, decision) if decision.action == "accept" else None
             return InboundRecord(ev.data, decision.action, decision.reason, msg), deferred
         if ev.kind == "error":

@@ -1,0 +1,67 @@
+"""Explicit, opt-in bench host; default has zero Windows side effects."""
+from __future__ import annotations
+import argparse
+import json
+import time
+from pathlib import Path
+from .agent import HostReceiver
+from .orchestrator import HostOrchestrator
+from .transport.serial import SerialTransport
+from .transport.base import TransportError
+from .capabilities.base import UnsupportedExecutor
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--port", required=True, help="Explicit COM port")
+    parser.add_argument("--device-id", required=True, help="Exact device ID from diagnostic build")
+    parser.add_argument("--execute-windows", action="store_true", help="Opt in to audio, display and projection; reboot still disabled")
+    parser.add_argument("--state", type=Path, default=Path("local-state.json"))
+    parser.add_argument("--log", type=Path, default=Path("local-events.jsonl"))
+    args = parser.parse_args()
+    executor = UnsupportedExecutor()
+    if args.execute_windows:
+        from .capabilities.windows import WindowsExecutor
+        executor = WindowsExecutor()
+    transport = SerialTransport(args.port)
+    receiver = HostReceiver(transport, expected_device=args.device_id)
+    orch = HostOrchestrator(transport, receiver=receiver, executor=executor)
+    if args.state.exists():
+        orch.load_state(args.state)
+    last_attempt = 0.0
+    def persist():
+        tmp = args.state.with_suffix(".tmp")
+        orch.save_state(tmp)
+        tmp.replace(args.state)
+    def log_record(record):
+        # no audio data; record direction, identity and payload for bench diagnostics
+        with args.log.open("a", encoding="utf-8") as f:
+            f.write(json.dumps({"monotonic": time.monotonic(), **record}, ensure_ascii=False) + "\n")
+    # Persist accepted request facts before any capability call; no replay on restart.
+    receiver.on_record(lambda rec: (log_record({"type":"inbound","outcome":rec.outcome,
+                                               "reason":rec.reason,"message":rec.message}), persist()))
+    print("Safe bench mode: reboot disabled; physical boot snapshot must precede actions.")
+    try:
+        while True:
+            if not transport.connected and time.monotonic() - last_attempt >= 1:
+                last_attempt = time.monotonic()
+                try:
+                    transport.connect()
+                except TransportError:
+                    pass
+            if transport.connected and receiver.last_valid_at is not None and time.monotonic() - receiver.last_valid_at > 3:
+                # Three missed one-second snapshots: drop DTR and demand a fresh boot.
+                transport.disconnect()
+            for event in orch.pump():
+                record = event.as_dict()
+                log_record({"type":"event", **record})
+                print(record, flush=True)
+                persist()
+            time.sleep(0.01)
+    except KeyboardInterrupt:
+        pass
+    finally:
+        transport.disconnect()
+        persist()
+
+if __name__ == "__main__":
+    main()
