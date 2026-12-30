@@ -19,7 +19,7 @@ cmake -S firmware -B firmware/build -G Ninja -DPICO_SDK_PATH=/path/to/pico-sdk -
 cmake --build firmware/build
 ```
 
-输出 `carefree_box.uf2`。首次烧录只允许 **安全版**（LED_EN 低、MIC_OK 低）；用 Pico 板载 Micro-USB 在 BOOTSEL 模式烧录，然后从 Windows 设备管理器查看 COM 口和 USB iSerial。协议 device_id 为 `dbx-<Pico iSerial>`（大小写按固件报告）。首次先连主机默认不执行模式；见 host_agent/README.md。
+输出 `carefree_box.uf2`。D-14 已通过 [CI 52726587416](https://github.com/NopantsNobra/carefree-box/actions/runs/52726587416)，下载其 Artifacts 中 `carefree-box-safe-bench-uf2`（按保留期有效，可重新运行 workflow 生成）。证据：[verification-pico-target-build.json](../evidence/verification-pico-target-build.json)。首次烧录只允许 **安全版**（LED_EN 低、MIC_OK 低）；用 Pico 板载 Micro-USB 在 BOOTSEL 模式烧录，然后从 Windows 设备管理器查看 COM 口和 USB iSerial。协议 device_id 为 `dbx-<Pico iSerial>`（大小写按固件报告）。首次先连主机默认不执行模式；见 host_agent/README.md。
 
 - SW1 按 D-14 三路高有效：GP2 U、GP16 M、GP3 D（均板端下拉，NKK 公共端 3V3），全低或多高 INVALID；SW2–5 GP4/5 … GP10/11 接地 COM，两掷独立上拉。GP17 MIC_HEARTBEAT 固定低。GP12 PIO WS2812，GP13 LED_EN（**非反相、默认关闭的负载开关使能**，绝不可接 5V PMOS 裸栅），GP14 MIC_OK，GP15 MIC_EN_SENSE。
 - CDC DBX-JSONL-1：USB 枚举后 DTR 连通，发送 boot + snapshot，快照 1Hz 即心跳；不自动执行上电差异。用户拨动发送任务，接收与当前 boot/request/capability/revision 匹配的 result.deliver 后才发 result.applied；未知/部分/失败点亮错误，6s 未收到结果为未知。断连不重放。

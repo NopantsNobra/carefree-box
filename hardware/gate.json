@@ -15,7 +15,11 @@
       "id": "G02",
       "requirement": "Pico SDK target build and UF2 produced",
       "requires": "build_observed",
-      "status": "pending"
+      "status": "pass",
+      "evidence_level": "build_observed",
+      "evidence": [
+        "evidence/verification-pico-target-build.json"
+      ]
     },
     {
       "id": "G03",

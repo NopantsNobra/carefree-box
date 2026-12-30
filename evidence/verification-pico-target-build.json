@@ -1,0 +1,45 @@
+{
+  "status": "pass",
+  "evidence_level": "build_observed",
+  "scope": "Pico SDK 2.1.1 target cross-build only; safe LED_EN/MIC_OK/HEARTBEAT disabled; no physical flash, electrical or Windows device operation",
+  "commit": "66f68bb606e88cacdd3b3e8bae86124e8f842169",
+  "run_id": 52726587416,
+  "run_url": "https://github.com/NopantsNobra/carefree-box/actions/runs/52726587416",
+  "jobs": [
+    {
+      "id": 163185287713,
+      "name": "portable-firmware",
+      "status": "completed",
+      "conclusion": "success",
+      "active": []
+    },
+    {
+      "id": 163185288028,
+      "name": "pico-build",
+      "status": "completed",
+      "conclusion": "success",
+      "active": []
+    },
+    {
+      "id": 163185288147,
+      "name": "host (windows-latest)",
+      "status": "completed",
+      "conclusion": "success",
+      "active": []
+    },
+    {
+      "id": 163185288247,
+      "name": "host (ubuntu-latest)",
+      "status": "completed",
+      "conclusion": "success",
+      "active": []
+    }
+  ],
+  "artifact": {
+    "id": 18229773654,
+    "name": "carefree-box-safe-bench-uf2",
+    "size_in_bytes": 32063,
+    "digest": "sha256:50d8761b636da6c91b66699ad733ef37ea83603af4e1dd4ceff5ff20ef88c2e5",
+    "expires_at": "2027-03-30T10:01:28Z"
+  }
+}
