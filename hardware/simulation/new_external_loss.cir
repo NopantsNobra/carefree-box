@@ -1,0 +1,13 @@
+LED power branch model
+Vdc supply 0 PWL(0 4.85 0.081 4.85 0.081001 0)
+Vcmd command 0 PWL(0 0 0.001 0 0.003540000 4.85 0.081 4.85 0.081001 0)
+Von en 0 PWL(0 0 0.000999 0 0.001 1 0.29 1)
+Vpwm pwm 0 PULSE(0 1 0.021 1u 1u 0.0015000000 0.0025000000)
+Bfeed supply out I=min(0.65,max(0,(min(v(supply),v(command))-v(out))/0.25))*u(v(en)-0.5)
+Cload out 0 58u
+Rbleed out 0 1000
+Bqod out 0 I=v(out)/30*u(0.5-v(en))*u(v(supply)-1.0)
+Bload out 0 I=(0.6*v(pwm)*u(v(en)-0.5)+0.008)*min(1,max(0,v(out)/3.5))*u(v(supply)-1.0)
+Ileak 0 out 10u
+.tran 5u 0.29 0 5u
+.end

@@ -1,0 +1,3377 @@
+{
+  "evidence_level": "circuit_behavioral_simulation",
+  "simulator": "stdout ** ngspice-44.2 shared library",
+  "status": "pass",
+  "model_scope": "ngspice DC/linear behavioral transient models + discrete timing model; not vendor macromodel, hardware or UAC",
+  "case_count": 398,
+  "expected_counterexamples": 15,
+  "unresolved_counterexamples": [
+    "SW1 mechanical stuck-to-mid cannot be distinguished from actual MID",
+    "valid-width false heartbeat pulse may briefly authorize; not a frequency-window detector",
+    "vendor semiconductor power-off transients and actual acoustic capture not modeled"
+  ],
+  "cases": [
+    {
+      "case": "sw_U_normal_3.0_9900",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 2.96951,
+        "M": 0.0099,
+        "D": 0.0099,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_U_normal_3.0_10100",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 2.97011,
+        "M": 0.0101,
+        "D": 0.0101,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_U_normal_3.6_9900",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 3.56339,
+        "M": 0.0099,
+        "D": 0.0099,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_U_normal_3.6_10100",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 3.56411,
+        "M": 0.0101,
+        "D": 0.0101,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_U_open_COM_3.0_9900",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 0.0099,
+        "M": 0.0099,
+        "D": 0.0099,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_U_open_COM_3.0_10100",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 0.0101,
+        "M": 0.0101,
+        "D": 0.0101,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_U_open_COM_3.6_9900",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 0.0099,
+        "M": 0.0099,
+        "D": 0.0099,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_U_open_COM_3.6_10100",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 0.0101,
+        "M": 0.0101,
+        "D": 0.0101,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_U_open_BRIDGE_3.0_9900",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 2.96951,
+        "M": 0.0099,
+        "D": 0.0099,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_U_open_BRIDGE_3.0_10100",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 2.97011,
+        "M": 0.0101,
+        "D": 0.0101,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_U_open_BRIDGE_3.6_9900",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 3.56339,
+        "M": 0.0099,
+        "D": 0.0099,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_U_open_BRIDGE_3.6_10100",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 3.56411,
+        "M": 0.0101,
+        "D": 0.0101,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_U_open_U_3.0_9900",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 0.0099,
+        "M": 0.0099,
+        "D": 0.0099,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_U_open_U_3.0_10100",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 0.0101,
+        "M": 0.0101,
+        "D": 0.0101,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_U_open_U_3.6_9900",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 0.0099,
+        "M": 0.0099,
+        "D": 0.0099,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_U_open_U_3.6_10100",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 0.0101,
+        "M": 0.0101,
+        "D": 0.0101,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_U_open_M_3.0_9900",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 2.96951,
+        "M": 0.0099,
+        "D": 0.0099,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_U_open_M_3.0_10100",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 2.97011,
+        "M": 0.0101,
+        "D": 0.0101,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_U_open_M_3.6_9900",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 3.56339,
+        "M": 0.0099,
+        "D": 0.0099,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_U_open_M_3.6_10100",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 3.56411,
+        "M": 0.0101,
+        "D": 0.0101,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_U_open_D_3.0_9900",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 2.96951,
+        "M": 0.0099,
+        "D": 0.0099,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_U_open_D_3.0_10100",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 2.97011,
+        "M": 0.0101,
+        "D": 0.0101,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_U_open_D_3.6_9900",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 3.56339,
+        "M": 0.0099,
+        "D": 0.0099,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_U_open_D_3.6_10100",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 3.56411,
+        "M": 0.0101,
+        "D": 0.0101,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_U_short_U_3.0_9900",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 2.9997,
+        "M": 0.0099,
+        "D": 0.0099,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_U_short_U_3.0_10100",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 2.99971,
+        "M": 0.0101,
+        "D": 0.0101,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_U_short_U_3.6_9900",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 3.59964,
+        "M": 0.0099,
+        "D": 0.0099,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_U_short_U_3.6_10100",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 3.59965,
+        "M": 0.0101,
+        "D": 0.0101,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_U_short_M_3.0_9900",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 2.96951,
+        "M": 2.9997,
+        "D": 0.0099,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_U_short_M_3.0_10100",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 2.97011,
+        "M": 2.9997,
+        "D": 0.0101,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_U_short_M_3.6_9900",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 3.56339,
+        "M": 3.59964,
+        "D": 0.0099,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_U_short_M_3.6_10100",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 3.56411,
+        "M": 3.59964,
+        "D": 0.0101,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_U_short_D_3.0_9900",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 2.96951,
+        "M": 0.0099,
+        "D": 2.9997,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_U_short_D_3.0_10100",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 2.97011,
+        "M": 0.0101,
+        "D": 2.9997,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_U_short_D_3.6_9900",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 3.56339,
+        "M": 0.0099,
+        "D": 3.59964,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_U_short_D_3.6_10100",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 3.56411,
+        "M": 0.0101,
+        "D": 3.59964,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_U_weld_to_mid_3.0_9900",
+      "result": "pass",
+      "expected_failure_demonstrated": true,
+      "values": {
+        "U": 0.009900029599046895,
+        "M": 2.9399197958013867,
+        "D": 0.009900029303114895
+      }
+    },
+    {
+      "case": "sw_U_weld_to_mid_3.0_10100",
+      "result": "pass",
+      "expected_failure_demonstrated": true,
+      "values": {
+        "U": 0.010100030195049365,
+        "M": 2.941090002612862,
+        "D": 0.010100029899019375
+      }
+    },
+    {
+      "case": "sw_U_weld_to_mid_3.6_9900",
+      "result": "pass",
+      "expected_failure_demonstrated": true,
+      "values": {
+        "U": 0.009900035538458892,
+        "M": 3.527863970738959,
+        "D": 0.00990003518314453
+      }
+    },
+    {
+      "case": "sw_U_weld_to_mid_3.6_10100",
+      "result": "pass",
+      "expected_failure_demonstrated": true,
+      "values": {
+        "U": 0.010100036254461124,
+        "M": 3.5292682030769984,
+        "D": 0.010100035899025136
+      }
+    },
+    {
+      "case": "sw_M_normal_3.0_9900",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 0.0099,
+        "M": 2.93992,
+        "D": 0.0099,
+        "authorize": true
+      }
+    },
+    {
+      "case": "sw_M_normal_3.0_10100",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 0.0101,
+        "M": 2.94109,
+        "D": 0.0101,
+        "authorize": true
+      }
+    },
+    {
+      "case": "sw_M_normal_3.6_9900",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 0.0099,
+        "M": 3.52786,
+        "D": 0.0099,
+        "authorize": true
+      }
+    },
+    {
+      "case": "sw_M_normal_3.6_10100",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 0.0101,
+        "M": 3.52927,
+        "D": 0.0101,
+        "authorize": true
+      }
+    },
+    {
+      "case": "sw_M_open_COM_3.0_9900",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 0.0099,
+        "M": 0.0099,
+        "D": 0.0099,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_M_open_COM_3.0_10100",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 0.0101,
+        "M": 0.0101,
+        "D": 0.0101,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_M_open_COM_3.6_9900",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 0.0099,
+        "M": 0.0099,
+        "D": 0.0099,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_M_open_COM_3.6_10100",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 0.0101,
+        "M": 0.0101,
+        "D": 0.0101,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_M_open_BRIDGE_3.0_9900",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 0.0099,
+        "M": 0.0099,
+        "D": 0.0099,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_M_open_BRIDGE_3.0_10100",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 0.0101,
+        "M": 0.0101,
+        "D": 0.0101,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_M_open_BRIDGE_3.6_9900",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 0.0099,
+        "M": 0.0099,
+        "D": 0.0099,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_M_open_BRIDGE_3.6_10100",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 0.0101,
+        "M": 0.0101,
+        "D": 0.0101,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_M_open_U_3.0_9900",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 0.0099,
+        "M": 2.93992,
+        "D": 0.0099,
+        "authorize": true
+      }
+    },
+    {
+      "case": "sw_M_open_U_3.0_10100",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 0.0101,
+        "M": 2.94109,
+        "D": 0.0101,
+        "authorize": true
+      }
+    },
+    {
+      "case": "sw_M_open_U_3.6_9900",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 0.0099,
+        "M": 3.52786,
+        "D": 0.0099,
+        "authorize": true
+      }
+    },
+    {
+      "case": "sw_M_open_U_3.6_10100",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 0.0101,
+        "M": 3.52927,
+        "D": 0.0101,
+        "authorize": true
+      }
+    },
+    {
+      "case": "sw_M_open_M_3.0_9900",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 0.0099,
+        "M": 0.0099,
+        "D": 0.0099,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_M_open_M_3.0_10100",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 0.0101,
+        "M": 0.0101,
+        "D": 0.0101,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_M_open_M_3.6_9900",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 0.0099,
+        "M": 0.0099,
+        "D": 0.0099,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_M_open_M_3.6_10100",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 0.0101,
+        "M": 0.0101,
+        "D": 0.0101,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_M_open_D_3.0_9900",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 0.0099,
+        "M": 2.93992,
+        "D": 0.0099,
+        "authorize": true
+      }
+    },
+    {
+      "case": "sw_M_open_D_3.0_10100",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 0.0101,
+        "M": 2.94109,
+        "D": 0.0101,
+        "authorize": true
+      }
+    },
+    {
+      "case": "sw_M_open_D_3.6_9900",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 0.0099,
+        "M": 3.52786,
+        "D": 0.0099,
+        "authorize": true
+      }
+    },
+    {
+      "case": "sw_M_open_D_3.6_10100",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 0.0101,
+        "M": 3.52927,
+        "D": 0.0101,
+        "authorize": true
+      }
+    },
+    {
+      "case": "sw_M_short_U_3.0_9900",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 2.9997,
+        "M": 2.93992,
+        "D": 0.0099,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_M_short_U_3.0_10100",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 2.9997,
+        "M": 2.94109,
+        "D": 0.0101,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_M_short_U_3.6_9900",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 3.59964,
+        "M": 3.52786,
+        "D": 0.0099,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_M_short_U_3.6_10100",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 3.59964,
+        "M": 3.52927,
+        "D": 0.0101,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_M_short_M_3.0_9900",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 0.0099,
+        "M": 2.9997,
+        "D": 0.0099,
+        "authorize": true
+      }
+    },
+    {
+      "case": "sw_M_short_M_3.0_10100",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 0.0101,
+        "M": 2.99971,
+        "D": 0.0101,
+        "authorize": true
+      }
+    },
+    {
+      "case": "sw_M_short_M_3.6_9900",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 0.0099,
+        "M": 3.59964,
+        "D": 0.0099,
+        "authorize": true
+      }
+    },
+    {
+      "case": "sw_M_short_M_3.6_10100",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 0.0101,
+        "M": 3.59965,
+        "D": 0.0101,
+        "authorize": true
+      }
+    },
+    {
+      "case": "sw_M_short_D_3.0_9900",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 0.0099,
+        "M": 2.93992,
+        "D": 2.9997,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_M_short_D_3.0_10100",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 0.0101,
+        "M": 2.94109,
+        "D": 2.9997,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_M_short_D_3.6_9900",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 0.0099,
+        "M": 3.52786,
+        "D": 3.59964,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_M_short_D_3.6_10100",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 0.0101,
+        "M": 3.52927,
+        "D": 3.59964,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_M_weld_to_mid_3.0_9900",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 0.0099,
+        "M": 2.93992,
+        "D": 0.0099,
+        "authorize": true
+      }
+    },
+    {
+      "case": "sw_M_weld_to_mid_3.0_10100",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 0.0101,
+        "M": 2.94109,
+        "D": 0.0101,
+        "authorize": true
+      }
+    },
+    {
+      "case": "sw_M_weld_to_mid_3.6_9900",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 0.0099,
+        "M": 3.52786,
+        "D": 0.0099,
+        "authorize": true
+      }
+    },
+    {
+      "case": "sw_M_weld_to_mid_3.6_10100",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 0.0101,
+        "M": 3.52927,
+        "D": 0.0101,
+        "authorize": true
+      }
+    },
+    {
+      "case": "sw_D_normal_3.0_9900",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 0.0099,
+        "M": 0.0099,
+        "D": 2.93992,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_D_normal_3.0_10100",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 0.0101,
+        "M": 0.0101,
+        "D": 2.94109,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_D_normal_3.6_9900",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 0.0099,
+        "M": 0.0099,
+        "D": 3.52786,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_D_normal_3.6_10100",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 0.0101,
+        "M": 0.0101,
+        "D": 3.52927,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_D_open_COM_3.0_9900",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 0.0099,
+        "M": 0.0099,
+        "D": 0.0099,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_D_open_COM_3.0_10100",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 0.0101,
+        "M": 0.0101,
+        "D": 0.0101,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_D_open_COM_3.6_9900",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 0.0099,
+        "M": 0.0099,
+        "D": 0.0099,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_D_open_COM_3.6_10100",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 0.0101,
+        "M": 0.0101,
+        "D": 0.0101,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_D_open_BRIDGE_3.0_9900",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 0.0099,
+        "M": 0.0099,
+        "D": 0.0099,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_D_open_BRIDGE_3.0_10100",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 0.0101,
+        "M": 0.0101,
+        "D": 0.0101,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_D_open_BRIDGE_3.6_9900",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 0.0099,
+        "M": 0.0099,
+        "D": 0.0099,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_D_open_BRIDGE_3.6_10100",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 0.0101,
+        "M": 0.0101,
+        "D": 0.0101,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_D_open_U_3.0_9900",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 0.0099,
+        "M": 0.0099,
+        "D": 2.93992,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_D_open_U_3.0_10100",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 0.0101,
+        "M": 0.0101,
+        "D": 2.94109,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_D_open_U_3.6_9900",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 0.0099,
+        "M": 0.0099,
+        "D": 3.52786,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_D_open_U_3.6_10100",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 0.0101,
+        "M": 0.0101,
+        "D": 3.52927,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_D_open_M_3.0_9900",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 0.0099,
+        "M": 0.0099,
+        "D": 2.93992,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_D_open_M_3.0_10100",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 0.0101,
+        "M": 0.0101,
+        "D": 2.94109,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_D_open_M_3.6_9900",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 0.0099,
+        "M": 0.0099,
+        "D": 3.52786,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_D_open_M_3.6_10100",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 0.0101,
+        "M": 0.0101,
+        "D": 3.52927,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_D_open_D_3.0_9900",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 0.0099,
+        "M": 0.0099,
+        "D": 0.0099,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_D_open_D_3.0_10100",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 0.0101,
+        "M": 0.0101,
+        "D": 0.0101,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_D_open_D_3.6_9900",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 0.0099,
+        "M": 0.0099,
+        "D": 0.0099,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_D_open_D_3.6_10100",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 0.0101,
+        "M": 0.0101,
+        "D": 0.0101,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_D_short_U_3.0_9900",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 2.9997,
+        "M": 0.0099,
+        "D": 2.93992,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_D_short_U_3.0_10100",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 2.9997,
+        "M": 0.0101,
+        "D": 2.94109,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_D_short_U_3.6_9900",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 3.59964,
+        "M": 0.0099,
+        "D": 3.52786,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_D_short_U_3.6_10100",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 3.59964,
+        "M": 0.0101,
+        "D": 3.52927,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_D_short_M_3.0_9900",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 0.0099,
+        "M": 2.9997,
+        "D": 2.93992,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_D_short_M_3.0_10100",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 0.0101,
+        "M": 2.9997,
+        "D": 2.94109,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_D_short_M_3.6_9900",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 0.0099,
+        "M": 3.59964,
+        "D": 3.52786,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_D_short_M_3.6_10100",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 0.0101,
+        "M": 3.59964,
+        "D": 3.52927,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_D_short_D_3.0_9900",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 0.0099,
+        "M": 0.0099,
+        "D": 2.9997,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_D_short_D_3.0_10100",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 0.0101,
+        "M": 0.0101,
+        "D": 2.99971,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_D_short_D_3.6_9900",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 0.0099,
+        "M": 0.0099,
+        "D": 3.59964,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_D_short_D_3.6_10100",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "U": 0.0101,
+        "M": 0.0101,
+        "D": 3.59965,
+        "authorize": false
+      }
+    },
+    {
+      "case": "sw_D_weld_to_mid_3.0_9900",
+      "result": "pass",
+      "expected_failure_demonstrated": true,
+      "values": {
+        "U": 0.009900029599046895,
+        "M": 2.9399197958013867,
+        "D": 0.009900029303114895
+      }
+    },
+    {
+      "case": "sw_D_weld_to_mid_3.0_10100",
+      "result": "pass",
+      "expected_failure_demonstrated": true,
+      "values": {
+        "U": 0.010100030195049365,
+        "M": 2.941090002612862,
+        "D": 0.010100029899019375
+      }
+    },
+    {
+      "case": "sw_D_weld_to_mid_3.6_9900",
+      "result": "pass",
+      "expected_failure_demonstrated": true,
+      "values": {
+        "U": 0.009900035538458892,
+        "M": 3.527863970738959,
+        "D": 0.00990003518314453
+      }
+    },
+    {
+      "case": "sw_D_weld_to_mid_3.6_10100",
+      "result": "pass",
+      "expected_failure_demonstrated": true,
+      "values": {
+        "U": 0.010100036254461124,
+        "M": 3.5292682030769984,
+        "D": 0.010100035899025136
+      }
+    },
+    {
+      "case": "old_400mA_47uF",
+      "result": "pass",
+      "expected_failure_demonstrated": true,
+      "values": {
+        "min_on_V": 2.91657,
+        "peak_input_mA": 400.0,
+        "off_V": 0.0,
+        "capacitance_uF": 47,
+        "current_limit_mA": 400.0,
+        "startup_peak_mA": 86.9916,
+        "qod_cap_limit_ok": true
+      }
+    },
+    {
+      "case": "old_400mA_47uF_2kHz",
+      "result": "pass",
+      "expected_failure_demonstrated": true,
+      "values": {
+        "min_on_V": 4.36918,
+        "peak_input_mA": 400.0,
+        "off_V": 0.0,
+        "capacitance_uF": 47,
+        "current_limit_mA": 400.0,
+        "startup_peak_mA": 86.9916,
+        "qod_cap_limit_ok": true
+      }
+    },
+    {
+      "case": "new_nominal_400Hz",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "min_on_V": 4.92606,
+        "peak_input_mA": 492.9261,
+        "off_V": 0.0,
+        "capacitance_uF": 47,
+        "current_limit_mA": 650.0,
+        "startup_peak_mA": 86.9916,
+        "qod_cap_limit_ok": true
+      }
+    },
+    {
+      "case": "new_nominal_2kHz",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "min_on_V": 4.92606,
+        "peak_input_mA": 492.9261,
+        "off_V": 0.0,
+        "capacitance_uF": 47,
+        "current_limit_mA": 650.0,
+        "startup_peak_mA": 86.9916,
+        "qod_cap_limit_ok": true
+      }
+    },
+    {
+      "case": "new_corner_400Hz",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "min_on_V": 4.69683,
+        "peak_input_mA": 612.6968,
+        "off_V": 2e-05,
+        "capacitance_uF": 58,
+        "current_limit_mA": 650.0,
+        "startup_peak_mA": 123.5395,
+        "qod_cap_limit_ok": true
+      }
+    },
+    {
+      "case": "new_corner_2kHz",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "min_on_V": 4.69683,
+        "peak_input_mA": 612.6968,
+        "off_V": 0.0,
+        "capacitance_uF": 38,
+        "current_limit_mA": 650.0,
+        "startup_peak_mA": 61.1953,
+        "qod_cap_limit_ok": true
+      }
+    },
+    {
+      "case": "production_budget_candidate_V5W",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "min_on_V": 4.75681,
+        "peak_input_mA": 372.7568,
+        "off_V": 2e-05,
+        "capacitance_uF": 58,
+        "current_limit_mA": 408.0,
+        "startup_peak_mA": 123.5395,
+        "qod_cap_limit_ok": true
+      }
+    },
+    {
+      "case": "new_external_loss",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "min_on_V": 4.69683,
+        "peak_input_mA": 612.6868,
+        "off_V": 0.16364,
+        "capacitance_uF": 58,
+        "current_limit_mA": 650.0,
+        "startup_peak_mA": 123.5295,
+        "qod_cap_limit_ok": true
+      }
+    },
+    {
+      "case": "single_pixel_100mA",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "min_on_V": 4.82804,
+        "peak_input_mA": 87.828,
+        "off_V": 0.0,
+        "capacitance_uF": 11,
+        "current_limit_mA": 100.0,
+        "startup_peak_mA": 33.8402,
+        "qod_cap_limit_ok": true
+      }
+    },
+    {
+      "case": "old_470uF_QOD",
+      "result": "pass",
+      "expected_failure_demonstrated": true,
+      "values": {
+        "min_on_V": 4.92606,
+        "peak_input_mA": 650.0,
+        "off_V": 1.05586,
+        "capacitance_uF": 470,
+        "current_limit_mA": 650.0,
+        "startup_peak_mA": 650.0,
+        "qod_cap_limit_ok": false
+      }
+    },
+    {
+      "case": "old_PIO_V5W_T1L",
+      "result": "pass",
+      "expected_failure_demonstrated": true,
+      "values": {
+        "T1L_min_ns": 371.931
+      }
+    },
+    {
+      "case": "din_0_0.99_78_15",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "high_min_ns": 315.057,
+        "high_max_ns": 315.057,
+        "low_min_ns": 944.332,
+        "low_max_ns": 944.332
+      }
+    },
+    {
+      "case": "din_0_0.99_78_100",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "high_min_ns": 311.157,
+        "high_max_ns": 311.157,
+        "low_min_ns": 933.07,
+        "low_max_ns": 933.07
+      }
+    },
+    {
+      "case": "din_0_0.99_98_15",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "high_min_ns": 314.907,
+        "high_max_ns": 314.907,
+        "low_min_ns": 943.847,
+        "low_max_ns": 943.847
+      }
+    },
+    {
+      "case": "din_0_0.99_98_100",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "high_min_ns": 310.157,
+        "high_max_ns": 310.157,
+        "low_min_ns": 929.97,
+        "low_max_ns": 929.97
+      }
+    },
+    {
+      "case": "din_0_1_78_15",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "high_min_ns": 311.9,
+        "high_max_ns": 311.9,
+        "low_min_ns": 934.932,
+        "low_max_ns": 934.932
+      }
+    },
+    {
+      "case": "din_0_1_78_100",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "high_min_ns": 308.0,
+        "high_max_ns": 308.0,
+        "low_min_ns": 923.6,
+        "low_max_ns": 923.6
+      }
+    },
+    {
+      "case": "din_0_1_98_15",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "high_min_ns": 311.75,
+        "high_max_ns": 311.75,
+        "low_min_ns": 934.431,
+        "low_max_ns": 934.431
+      }
+    },
+    {
+      "case": "din_0_1_98_100",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "high_min_ns": 307.0,
+        "high_max_ns": 307.0,
+        "low_min_ns": 920.5,
+        "low_max_ns": 920.5
+      }
+    },
+    {
+      "case": "din_0_1.01_78_15",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "high_min_ns": 308.806,
+        "high_max_ns": 308.806,
+        "low_min_ns": 925.567,
+        "low_max_ns": 925.567
+      }
+    },
+    {
+      "case": "din_0_1.01_78_100",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "high_min_ns": 304.906,
+        "high_max_ns": 304.906,
+        "low_min_ns": 914.318,
+        "low_max_ns": 914.318
+      }
+    },
+    {
+      "case": "din_0_1.01_98_15",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "high_min_ns": 308.656,
+        "high_max_ns": 308.656,
+        "low_min_ns": 925.065,
+        "low_max_ns": 925.065
+      }
+    },
+    {
+      "case": "din_0_1.01_98_100",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "high_min_ns": 303.906,
+        "high_max_ns": 303.906,
+        "low_min_ns": 911.218,
+        "low_max_ns": 911.218
+      }
+    },
+    {
+      "case": "din_1_0.99_78_15",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "high_min_ns": 630.713,
+        "high_max_ns": 630.713,
+        "low_min_ns": 628.872,
+        "low_max_ns": 628.872
+      }
+    },
+    {
+      "case": "din_1_0.99_78_100",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "high_min_ns": 626.813,
+        "high_max_ns": 626.813,
+        "low_min_ns": 617.413,
+        "low_max_ns": 617.413
+      }
+    },
+    {
+      "case": "din_1_0.99_98_15",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "high_min_ns": 630.563,
+        "high_max_ns": 630.563,
+        "low_min_ns": 628.372,
+        "low_max_ns": 628.372
+      }
+    },
+    {
+      "case": "din_1_0.99_98_100",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "high_min_ns": 625.813,
+        "high_max_ns": 625.813,
+        "low_min_ns": 614.313,
+        "low_max_ns": 614.313
+      }
+    },
+    {
+      "case": "din_1_1_78_15",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "high_min_ns": 624.4,
+        "high_max_ns": 624.4,
+        "low_min_ns": 622.432,
+        "low_max_ns": 622.432
+      }
+    },
+    {
+      "case": "din_1_1_78_100",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "high_min_ns": 620.5,
+        "high_max_ns": 620.5,
+        "low_min_ns": 611.1,
+        "low_max_ns": 611.1
+      }
+    },
+    {
+      "case": "din_1_1_98_15",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "high_min_ns": 624.25,
+        "high_max_ns": 624.25,
+        "low_min_ns": 621.931,
+        "low_max_ns": 621.931
+      }
+    },
+    {
+      "case": "din_1_1_98_100",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "high_min_ns": 619.5,
+        "high_max_ns": 619.5,
+        "low_min_ns": 608.0,
+        "low_max_ns": 608.0
+      }
+    },
+    {
+      "case": "din_1_1.01_78_15",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "high_min_ns": 618.212,
+        "high_max_ns": 618.212,
+        "low_min_ns": 616.362,
+        "low_max_ns": 616.362
+      }
+    },
+    {
+      "case": "din_1_1.01_78_100",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "high_min_ns": 614.312,
+        "high_max_ns": 614.312,
+        "low_min_ns": 604.912,
+        "low_max_ns": 604.912
+      }
+    },
+    {
+      "case": "din_1_1.01_98_15",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "high_min_ns": 618.062,
+        "high_max_ns": 618.062,
+        "low_min_ns": 615.862,
+        "low_max_ns": 615.862
+      }
+    },
+    {
+      "case": "din_1_1.01_98_100",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "high_min_ns": 613.312,
+        "high_max_ns": 613.312,
+        "low_min_ns": 601.812,
+        "low_max_ns": 601.812
+      }
+    },
+    {
+      "case": "pio_frame_reset",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "frame_us": 242.42424242424246,
+        "reset_min_us": 19757.575757575756
+      }
+    },
+    {
+      "case": "mic_1uF_lossFalse_0uA",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "min_on_V": 3.29951,
+        "peak_input_mA": 4.8705,
+        "off_V": 0.0,
+        "capacitance_uF": 1
+      }
+    },
+    {
+      "case": "mic_1uF_lossFalse_30uA",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "min_on_V": 3.29951,
+        "peak_input_mA": 4.8405,
+        "off_V": 0.00101,
+        "capacitance_uF": 1
+      }
+    },
+    {
+      "case": "mic_1uF_lossFalse_100uA",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "min_on_V": 3.29952,
+        "peak_input_mA": 4.7705,
+        "off_V": 0.00338,
+        "capacitance_uF": 1
+      }
+    },
+    {
+      "case": "mic_1uF_lossTrue_0uA",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "min_on_V": 3.29951,
+        "peak_input_mA": 4.8705,
+        "off_V": 0.0,
+        "capacitance_uF": 1
+      }
+    },
+    {
+      "case": "mic_1uF_lossTrue_30uA",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "min_on_V": 3.29951,
+        "peak_input_mA": 4.8405,
+        "off_V": 0.03,
+        "capacitance_uF": 1
+      }
+    },
+    {
+      "case": "mic_1uF_lossTrue_100uA",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "min_on_V": 3.29952,
+        "peak_input_mA": 4.7705,
+        "off_V": 0.1,
+        "capacitance_uF": 1
+      }
+    },
+    {
+      "case": "mic_10uF_lossFalse_0uA",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "min_on_V": 3.29951,
+        "peak_input_mA": 19.0091,
+        "off_V": 0.0,
+        "capacitance_uF": 10
+      }
+    },
+    {
+      "case": "mic_10uF_lossFalse_30uA",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "min_on_V": 3.29951,
+        "peak_input_mA": 18.9791,
+        "off_V": 0.00102,
+        "capacitance_uF": 10
+      }
+    },
+    {
+      "case": "mic_10uF_lossFalse_100uA",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "min_on_V": 3.29952,
+        "peak_input_mA": 18.9091,
+        "off_V": 0.00338,
+        "capacitance_uF": 10
+      }
+    },
+    {
+      "case": "mic_10uF_lossTrue_0uA",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "min_on_V": 3.29951,
+        "peak_input_mA": 19.0091,
+        "off_V": 0.06043,
+        "capacitance_uF": 10
+      }
+    },
+    {
+      "case": "mic_10uF_lossTrue_30uA",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "min_on_V": 3.29951,
+        "peak_input_mA": 18.9791,
+        "off_V": 0.08988,
+        "capacitance_uF": 10
+      }
+    },
+    {
+      "case": "mic_10uF_lossTrue_100uA",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "min_on_V": 3.29952,
+        "peak_input_mA": 18.9091,
+        "off_V": 0.1586,
+        "capacitance_uF": 10
+      }
+    },
+    {
+      "case": "mic_12uF_lossFalse_0uA",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "min_on_V": 3.29951,
+        "peak_input_mA": 22.151,
+        "off_V": 1e-05,
+        "capacitance_uF": 12
+      }
+    },
+    {
+      "case": "mic_12uF_lossFalse_30uA",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "min_on_V": 3.29951,
+        "peak_input_mA": 22.121,
+        "off_V": 0.00103,
+        "capacitance_uF": 12
+      }
+    },
+    {
+      "case": "mic_12uF_lossFalse_100uA",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "min_on_V": 3.29952,
+        "peak_input_mA": 22.051,
+        "off_V": 0.0034,
+        "capacitance_uF": 12
+      }
+    },
+    {
+      "case": "mic_12uF_lossTrue_0uA",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "min_on_V": 3.29951,
+        "peak_input_mA": 22.151,
+        "off_V": 0.1177,
+        "capacitance_uF": 12
+      }
+    },
+    {
+      "case": "mic_12uF_lossTrue_30uA",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "min_on_V": 3.29951,
+        "peak_input_mA": 22.121,
+        "off_V": 0.14663,
+        "capacitance_uF": 12
+      }
+    },
+    {
+      "case": "mic_12uF_lossTrue_100uA",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "min_on_V": 3.29952,
+        "peak_input_mA": 22.051,
+        "off_V": 0.21413,
+        "capacitance_uF": 12
+      }
+    },
+    {
+      "case": "wd_stuck_high_30_12_180",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_stuck_low_30_12_180",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_freezeFalse_30_12_180",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_freezeTrue_30_12_180",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_switch_30_12_180",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_mcu_reset_30_12_180",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_brownout_30_12_180",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_stuck_high_30_12_300",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_stuck_low_30_12_300",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_freezeFalse_30_12_300",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_freezeTrue_30_12_300",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_switch_30_12_300",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_mcu_reset_30_12_300",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_brownout_30_12_300",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_stuck_high_30_12_420",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_stuck_low_30_12_420",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_freezeFalse_30_12_420",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_freezeTrue_30_12_420",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_switch_30_12_420",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_mcu_reset_30_12_420",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_brownout_30_12_420",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_stuck_high_30_20_180",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_stuck_low_30_20_180",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_freezeFalse_30_20_180",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_freezeTrue_30_20_180",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_switch_30_20_180",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_mcu_reset_30_20_180",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_brownout_30_20_180",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_stuck_high_30_20_300",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_stuck_low_30_20_300",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_freezeFalse_30_20_300",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_freezeTrue_30_20_300",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_switch_30_20_300",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_mcu_reset_30_20_300",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_brownout_30_20_300",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_stuck_high_30_20_420",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_stuck_low_30_20_420",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_freezeFalse_30_20_420",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_freezeTrue_30_20_420",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_switch_30_20_420",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_mcu_reset_30_20_420",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_brownout_30_20_420",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_stuck_high_30_28_180",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_stuck_low_30_28_180",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_freezeFalse_30_28_180",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_freezeTrue_30_28_180",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_switch_30_28_180",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_mcu_reset_30_28_180",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_brownout_30_28_180",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_stuck_high_30_28_300",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_stuck_low_30_28_300",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_freezeFalse_30_28_300",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_freezeTrue_30_28_300",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_switch_30_28_300",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_mcu_reset_30_28_300",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_brownout_30_28_300",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_stuck_high_30_28_420",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_stuck_low_30_28_420",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_freezeFalse_30_28_420",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_freezeTrue_30_28_420",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_switch_30_28_420",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_mcu_reset_30_28_420",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_brownout_30_28_420",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_stuck_high_47_12_180",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_stuck_low_47_12_180",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_freezeFalse_47_12_180",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_freezeTrue_47_12_180",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_switch_47_12_180",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_mcu_reset_47_12_180",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_brownout_47_12_180",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_stuck_high_47_12_300",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_stuck_low_47_12_300",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_freezeFalse_47_12_300",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_freezeTrue_47_12_300",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_switch_47_12_300",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_mcu_reset_47_12_300",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_brownout_47_12_300",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_stuck_high_47_12_420",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_stuck_low_47_12_420",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_freezeFalse_47_12_420",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_freezeTrue_47_12_420",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_switch_47_12_420",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_mcu_reset_47_12_420",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_brownout_47_12_420",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_stuck_high_47_20_180",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_stuck_low_47_20_180",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_freezeFalse_47_20_180",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_freezeTrue_47_20_180",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_switch_47_20_180",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_mcu_reset_47_20_180",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_brownout_47_20_180",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_stuck_high_47_20_300",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_stuck_low_47_20_300",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_freezeFalse_47_20_300",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_freezeTrue_47_20_300",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_switch_47_20_300",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_mcu_reset_47_20_300",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_brownout_47_20_300",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_stuck_high_47_20_420",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_stuck_low_47_20_420",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_freezeFalse_47_20_420",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_freezeTrue_47_20_420",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_switch_47_20_420",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_mcu_reset_47_20_420",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_brownout_47_20_420",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_stuck_high_47_28_180",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_stuck_low_47_28_180",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_freezeFalse_47_28_180",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_freezeTrue_47_28_180",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_switch_47_28_180",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_mcu_reset_47_28_180",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_brownout_47_28_180",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_stuck_high_47_28_300",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_stuck_low_47_28_300",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_freezeFalse_47_28_300",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_freezeTrue_47_28_300",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_switch_47_28_300",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_mcu_reset_47_28_300",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_brownout_47_28_300",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_stuck_high_47_28_420",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_stuck_low_47_28_420",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_freezeFalse_47_28_420",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_freezeTrue_47_28_420",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_switch_47_28_420",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_mcu_reset_47_28_420",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_brownout_47_28_420",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_stuck_high_70_12_180",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_stuck_low_70_12_180",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_freezeFalse_70_12_180",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_freezeTrue_70_12_180",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_switch_70_12_180",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_mcu_reset_70_12_180",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_brownout_70_12_180",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_stuck_high_70_12_300",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_stuck_low_70_12_300",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_freezeFalse_70_12_300",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_freezeTrue_70_12_300",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_switch_70_12_300",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_mcu_reset_70_12_300",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_brownout_70_12_300",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_stuck_high_70_12_420",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_stuck_low_70_12_420",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_freezeFalse_70_12_420",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_freezeTrue_70_12_420",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_switch_70_12_420",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_mcu_reset_70_12_420",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_brownout_70_12_420",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_stuck_high_70_20_180",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_stuck_low_70_20_180",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_freezeFalse_70_20_180",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_freezeTrue_70_20_180",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_switch_70_20_180",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_mcu_reset_70_20_180",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_brownout_70_20_180",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_stuck_high_70_20_300",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_stuck_low_70_20_300",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_freezeFalse_70_20_300",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_freezeTrue_70_20_300",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_switch_70_20_300",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_mcu_reset_70_20_300",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_brownout_70_20_300",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_stuck_high_70_20_420",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_stuck_low_70_20_420",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_freezeFalse_70_20_420",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_freezeTrue_70_20_420",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_switch_70_20_420",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_mcu_reset_70_20_420",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_brownout_70_20_420",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_stuck_high_70_28_180",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_stuck_low_70_28_180",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_freezeFalse_70_28_180",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_freezeTrue_70_28_180",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_switch_70_28_180",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_mcu_reset_70_28_180",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_brownout_70_28_180",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_stuck_high_70_28_300",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_stuck_low_70_28_300",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_freezeFalse_70_28_300",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_freezeTrue_70_28_300",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_switch_70_28_300",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_mcu_reset_70_28_300",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_brownout_70_28_300",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_stuck_high_70_28_420",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_stuck_low_70_28_420",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_freezeFalse_70_28_420",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_freezeTrue_70_28_420",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_switch_70_28_420",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_mcu_reset_70_28_420",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "wd_brownout_70_28_420",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {}
+    },
+    {
+      "case": "old_watchdog_CLR_release_static_high",
+      "result": "pass",
+      "expected_failure_demonstrated": true,
+      "values": {
+        "first_authorized_ms": 20
+      }
+    },
+    {
+      "case": "dual_edge_unfiltered_short_glitch",
+      "result": "pass",
+      "expected_failure_demonstrated": true,
+      "values": {
+        "first_authorized_ms": 601
+      }
+    },
+    {
+      "case": "hb_glitch_3.0_2.6_-5_(1.48, 1.2)",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "peak_V": 0.7936,
+        "threshold_V": 1.48
+      }
+    },
+    {
+      "case": "hb_valid_3.0_2.6_-5_(1.48, 1.2)",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "filtered_rising_edges": 40
+      }
+    },
+    {
+      "case": "hb_glitch_3.0_2.6_-5_(2.4, 0.89)",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "peak_V": 0.7936,
+        "threshold_V": 2.4
+      }
+    },
+    {
+      "case": "hb_valid_3.0_2.6_-5_(2.4, 0.89)",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "filtered_rising_edges": 40
+      }
+    },
+    {
+      "case": "hb_glitch_3.0_2.6_5_(1.48, 1.2)",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "peak_V": 1.1236,
+        "threshold_V": 1.48
+      }
+    },
+    {
+      "case": "hb_valid_3.0_2.6_5_(1.48, 1.2)",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "filtered_rising_edges": 40
+      }
+    },
+    {
+      "case": "hb_glitch_3.0_2.6_5_(2.4, 0.89)",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "peak_V": 1.1236,
+        "threshold_V": 2.4
+      }
+    },
+    {
+      "case": "hb_valid_3.0_2.6_5_(2.4, 0.89)",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "filtered_rising_edges": 40
+      }
+    },
+    {
+      "case": "hb_glitch_3.0_4.4_-5_(1.48, 1.2)",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "peak_V": 0.44539,
+        "threshold_V": 1.48
+      }
+    },
+    {
+      "case": "hb_valid_3.0_4.4_-5_(1.48, 1.2)",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "filtered_rising_edges": 40
+      }
+    },
+    {
+      "case": "hb_glitch_3.0_4.4_-5_(2.4, 0.89)",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "peak_V": 0.44539,
+        "threshold_V": 2.4
+      }
+    },
+    {
+      "case": "hb_valid_3.0_4.4_-5_(2.4, 0.89)",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "filtered_rising_edges": 40
+      }
+    },
+    {
+      "case": "hb_glitch_3.0_4.4_5_(1.48, 1.2)",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "peak_V": 0.77539,
+        "threshold_V": 1.48
+      }
+    },
+    {
+      "case": "hb_valid_3.0_4.4_5_(1.48, 1.2)",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "filtered_rising_edges": 40
+      }
+    },
+    {
+      "case": "hb_glitch_3.0_4.4_5_(2.4, 0.89)",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "peak_V": 0.77539,
+        "threshold_V": 2.4
+      }
+    },
+    {
+      "case": "hb_valid_3.0_4.4_5_(2.4, 0.89)",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "filtered_rising_edges": 40
+      }
+    },
+    {
+      "case": "hb_glitch_3.6_2.6_-5_(1.48, 1.2)",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "peak_V": 0.98533,
+        "threshold_V": 1.48
+      }
+    },
+    {
+      "case": "hb_valid_3.6_2.6_-5_(1.48, 1.2)",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "filtered_rising_edges": 40
+      }
+    },
+    {
+      "case": "hb_glitch_3.6_2.6_-5_(2.4, 0.89)",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "peak_V": 0.98533,
+        "threshold_V": 2.4
+      }
+    },
+    {
+      "case": "hb_valid_3.6_2.6_-5_(2.4, 0.89)",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "filtered_rising_edges": 40
+      }
+    },
+    {
+      "case": "hb_glitch_3.6_2.6_5_(1.48, 1.2)",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "peak_V": 1.31533,
+        "threshold_V": 1.48
+      }
+    },
+    {
+      "case": "hb_valid_3.6_2.6_5_(1.48, 1.2)",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "filtered_rising_edges": 40
+      }
+    },
+    {
+      "case": "hb_glitch_3.6_2.6_5_(2.4, 0.89)",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "peak_V": 1.31533,
+        "threshold_V": 2.4
+      }
+    },
+    {
+      "case": "hb_valid_3.6_2.6_5_(2.4, 0.89)",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "filtered_rising_edges": 40
+      }
+    },
+    {
+      "case": "hb_glitch_3.6_4.4_-5_(1.48, 1.2)",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "peak_V": 0.56747,
+        "threshold_V": 1.48
+      }
+    },
+    {
+      "case": "hb_valid_3.6_4.4_-5_(1.48, 1.2)",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "filtered_rising_edges": 40
+      }
+    },
+    {
+      "case": "hb_glitch_3.6_4.4_-5_(2.4, 0.89)",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "peak_V": 0.56747,
+        "threshold_V": 2.4
+      }
+    },
+    {
+      "case": "hb_valid_3.6_4.4_-5_(2.4, 0.89)",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "filtered_rising_edges": 40
+      }
+    },
+    {
+      "case": "hb_glitch_3.6_4.4_5_(1.48, 1.2)",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "peak_V": 0.89747,
+        "threshold_V": 1.48
+      }
+    },
+    {
+      "case": "hb_valid_3.6_4.4_5_(1.48, 1.2)",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "filtered_rising_edges": 40
+      }
+    },
+    {
+      "case": "hb_glitch_3.6_4.4_5_(2.4, 0.89)",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "peak_V": 0.89747,
+        "threshold_V": 2.4
+      }
+    },
+    {
+      "case": "hb_valid_3.6_4.4_5_(2.4, 0.89)",
+      "result": "pass",
+      "expected_failure_demonstrated": false,
+      "values": {
+        "filtered_rising_edges": 40
+      }
+    },
+    {
+      "case": "watchdog_valid_width_spurious_pulse_boundary",
+      "result": "pass",
+      "expected_failure_demonstrated": true,
+      "values": {
+        "first_authorized_ms": 610,
+        "latest_permitted_ms": 646
+      }
+    }
+  ]
+}

@@ -47,7 +47,7 @@ static void led_init(void){
     sm_config_set_sideset_pins(&conf,LED_DATA);
     sm_config_set_out_shift(&conf,false,true,24);
     sm_config_set_fifo_join(&conf,PIO_FIFO_JOIN_TX);
-    sm_config_set_clkdiv(&conf,(float)clock_get_hz(clk_sys)/8000000.0f);
+    sm_config_set_clkdiv(&conf,(float)clock_get_hz(clk_sys)/16000000.0f);
     pio_sm_init(pio,sm,offset,&conf);pio_sm_set_enabled(pio,sm,true);
 }
 static void light_tick(uint32_t now){

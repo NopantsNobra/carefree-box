@@ -5,13 +5,14 @@
 - [产品沟通手册](01-智能桌面控制盒-沟通手册-V3.1.md) · [开发手册](02-智能桌面控制盒-开发手册-V3.1.md) · [硬件提案](03-智能桌面控制盒-硬件设计提案-V3.1.md)
 - [PRD 工作包](05-智能桌面控制盒-PRD拆解书-V3.1.md) · **[最终台架 BOM 与接线（D-14）](hardware/BENCH_BOM_WIRING.md)** · [历史采购清单](06-智能桌面控制盒-M2台架采购清单-V3.1.md)
 - [离线交互原型](prototype/index.html) · [宿主程序](host_agent/README.md) · [Pico 固件](firmware/README.md)
-- **[PCB 前评审包](hardware/PRE_PCB.md)** · [台架验收单](hardware/BENCH_TESTS.md) · [证据门禁](hardware/gate.json)
+- **[电路仿真报告](hardware/simulation/README.md)** · **[PCB 前评审包](hardware/PRE_PCB.md)** · [台架验收单](hardware/BENCH_TESTS.md) · [证据门禁](hardware/gate.json)
 
 ## 验证入口
 
 ```sh
 python -m unittest discover -s . -t . -p 'test_*.py' -v
 sh scripts/test_firmware.sh
+python scripts/simulate_bench.py # 需要 libngspice0
 python scripts/check_pcb_gate.py
 ```
 

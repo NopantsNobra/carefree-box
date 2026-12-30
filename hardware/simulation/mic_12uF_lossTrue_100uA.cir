@@ -1,0 +1,11 @@
+MIC rail model - no actual microphone
+Vdc supply 0 PWL(0 3.3 0.030 3.3 0.030001 0)
+Von en 0 PWL(0 0 0.000999 0 0.001 1 0.030 1 0.030001 0)
+Vcmd command 0 PWL(0 0 0.001 0 0.0031 3.3 0.030 3.3 0.030001 0)
+Bfeed supply out I=min(0.1,max(0,(min(v(supply),v(command))-v(out))/0.15))*u(v(en)-0.5)
+Cload out 0 12u
+Rbleed out 0 1000
+Bqod out 0 I=v(out)/35*u(0.5-v(en))*u(v(supply)-1.0)
+Ileak 0 out 100u
+.tran 5u 0.075 0 5u
+.end

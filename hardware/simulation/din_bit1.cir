@@ -1,0 +1,7 @@
+WS2812B-V5/W DIN RC equivalent
+Vdriver source 0 PULSE(0 4.7 100n 2n 2n 6.23e-07 1.25e-06)
+Rserial source din 98
+Cline din 0 100p
+Rpull din 0 100k
+.tran 0.5n 5.1e-06 0 0.5n
+.end

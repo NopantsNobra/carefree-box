@@ -27,6 +27,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: sh scripts/test_firmware.sh
+  circuit-simulation:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ngspice shared library
+        run: sudo apt-get update && sudo apt-get install -y libngspice0
+      - name: Simulate and preserve explicit counterexamples
+        run: python scripts/simulate_bench.py --out "$RUNNER_TEMP/bench-sim.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: carefree-box-circuit-simulation
+          path: ${{ runner.temp }}/bench-sim.json
+          if-no-files-found: error
   pico-build:
     # SDK 2.1.1 host pioasm predates GCC 15 stdint-header changes.
     runs-on: ubuntu-24.04
@@ -40,6 +53,10 @@ jobs:
         run: |
           cmake -S firmware -B firmware/build -G Ninja -DPICO_SDK_PATH="$RUNNER_TEMP/pico-sdk" -DDBX_BENCH_LED_ENABLE=OFF
           cmake --build firmware/build
+      - name: Compile opt-in LED bench variant (not distributed)
+        run: |
+          cmake -S firmware -B firmware/build-led -G Ninja -DPICO_SDK_PATH="$RUNNER_TEMP/pico-sdk" -DDBX_BENCH_LED_ENABLE=ON
+          cmake --build firmware/build-led
       - uses: actions/upload-artifact@v4
         with:
           name: carefree-box-safe-bench-uf2

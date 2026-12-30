@@ -15,10 +15,16 @@
       "id": "G02",
       "requirement": "Pico SDK target build and UF2 produced",
       "requires": "build_observed",
+      "status": "pending"
+    },
+    {
+      "id": "S01",
+      "requirement": "behavioral SPICE and timing simulation regressions, including known counterexamples",
+      "requires": "circuit_behavioral_simulation",
       "status": "pass",
-      "evidence_level": "build_observed",
+      "evidence_level": "circuit_behavioral_simulation",
       "evidence": [
-        "evidence/verification-pico-target-build.json"
+        "evidence/verification-bench-simulation.json"
       ]
     },
     {
