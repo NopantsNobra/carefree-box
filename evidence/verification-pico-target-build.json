@@ -2,41 +2,48 @@
   "status": "pass",
   "evidence_level": "build_observed",
   "scope": "Pico SDK 2.1.1 target cross-build safe and opt-in LED bench; safe UF2 uploaded; no physical flash, electrical or Windows device operation",
-  "commit": "0c886070faef3823d5bd1942a1fab9d27fa15037",
-  "run_id": 52780385375,
-  "run_url": "https://github.com/NopantsNobra/carefree-box/actions/runs/52780385375",
+  "commit": "478231deab868a25de449729bd1a9cd9720cbeeb",
+  "run_id": 52886667271,
+  "run_url": "https://github.com/NopantsNobra/carefree-box/actions/runs/52886667271",
   "jobs": [
     {
-      "id": 163367482318,
-      "name": "host (windows-latest)",
+      "id": 163728457770,
+      "name": "circuit-simulation",
       "status": "completed",
       "conclusion": "success",
       "active": []
     },
     {
-      "id": 163367482713,
-      "name": "portable-firmware",
-      "status": "completed",
-      "conclusion": "success",
-      "active": []
-    },
-    {
-      "id": 163367482890,
-      "name": "pico-build",
-      "status": "completed",
-      "conclusion": "success",
-      "active": []
-    },
-    {
-      "id": 163367482900,
+      "id": 163728457979,
       "name": "host (ubuntu-latest)",
       "status": "completed",
       "conclusion": "success",
       "active": []
     },
     {
-      "id": 163367482965,
-      "name": "circuit-simulation",
+      "id": 163728458006,
+      "name": "virtual-bench",
+      "status": "completed",
+      "conclusion": "success",
+      "active": []
+    },
+    {
+      "id": 163728458082,
+      "name": "pico-build",
+      "status": "completed",
+      "conclusion": "success",
+      "active": []
+    },
+    {
+      "id": 163728458102,
+      "name": "portable-firmware",
+      "status": "completed",
+      "conclusion": "success",
+      "active": []
+    },
+    {
+      "id": 163728458179,
+      "name": "host (windows-latest)",
       "status": "completed",
       "conclusion": "success",
       "active": []
@@ -44,18 +51,25 @@
   ],
   "artifacts": [
     {
-      "id": 18253481619,
-      "name": "carefree-box-safe-bench-uf2",
-      "size_in_bytes": 32063,
-      "digest": "sha256:3ccd0e7e908b893170185e29830650937bdba92485586defc9e1aa6125b51ba5",
-      "expires_at": "2027-03-30T15:25:31Z"
+      "id": 18298035197,
+      "name": "carefree-box-virtual-bench",
+      "size_in_bytes": 1584,
+      "digest": "sha256:8aad9b9c8055a08b5edf3e536f95167e23ee7987ee1efd58763e3e38972dc690",
+      "expires_at": "2027-03-31T02:29:37Z"
     },
     {
-      "id": 18253252902,
+      "id": 18297378734,
+      "name": "carefree-box-safe-bench-uf2",
+      "size_in_bytes": 32065,
+      "digest": "sha256:00620d3dce3e1ed993ac097e601a90dfc1400b970fe41fb0b5e1d186da938708",
+      "expires_at": "2027-03-31T02:29:37Z"
+    },
+    {
+      "id": 18296982650,
       "name": "carefree-box-circuit-simulation",
       "size_in_bytes": 4165,
-      "digest": "sha256:5de8b162a2a39766c5c9aa3761e8abdb481e0ba4dc94d2f0bd3025ca1bce31ec",
-      "expires_at": "2027-03-30T15:25:31Z"
+      "digest": "sha256:8f5759c6911aa4229c9879de49ff51f473e56d89462fb505fafe8ddd3756dfd3",
+      "expires_at": "2027-03-31T02:29:37Z"
     }
   ]
 }
