@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>随盒 · 三种桌面形态</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ee;color:#1c302e;font:15px/1.6 system-ui,"PingFang SC","Microsoft Yahei",sans-serif}main{width:min(1190px,94%);margin:auto}
+header,.line,nav,.toolbar,.swatch{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header{justify-content:space-between;padding:19px 0;border-bottom:1px solid #bec8be;margin-bottom:22px}
+.logo{font-size:20px;display:flex;align-items:center;gap:12px}.logo:before{content:"";width:5px;height:20px;background:#e3622d;box-shadow:9px 0 #e3622d;margin-right:10px}
+small,.mono{font:12px/1.45 ui-monospace,monospace;letter-spacing:.08em}
+.grid{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(310px,1fr);align-items:center;gap:36px}
+figure{margin:0;position:relative;aspect-ratio:4/3;border-radius:18px;overflow:hidden;isolation:isolate;background:radial-gradient(#f2f3ef,#c3c8c4)}
+figure:before{content:"";position:absolute;inset:68% 15% 7%;background:radial-gradient(ellipse,#34423b38,transparent 66%)}
+canvas,#shot{position:absolute;inset:0;width:100%;height:100%}canvas{touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+figure span{position:absolute;left:16px;top:14px;color:white;background:#1f312fc9;border-radius:7px;padding:5px 10px;font-size:12px;pointer-events:none}
+button{font:inherit;background:#fffef9;color:inherit;border:1px solid #d2d9ce;border-radius:9px;cursor:pointer;padding:7px 13px;transition:background .16s}
+button:hover{border-color:#76928c}button.on{color:white;background:#184b43;border-color:#184b43}button:disabled{opacity:.45;cursor:default}
+.toolbar{margin:12px 0 8px;gap:6px}.toolbar button{font-size:14px;padding:7px 12px}#hint{margin:0;color:#465c53;font-size:13px}
+h1{font-size:clamp(25px,3vw,38px);letter-spacing:-.02em;line-height:1.2;margin:10px 0}
+#kicker{color:#936045}p{margin:10px 0}.num{font-size:19px;font-weight:600;font-variant-numeric:tabular-nums}
+dl{margin:20px 0;border-bottom:1px solid #ccd2c9}dl div{display:grid;grid-template-columns:88px 1fr;align-items:baseline;border-top:1px solid #ccd2c9;padding:10px 0}
+dt{color:#66796f;font-size:13px}dd{margin:0}
+#risk{background:#ece9df;padding:14px;border-radius:10px;font-size:14px}#risk strong{display:block;color:#784326;margin-bottom:3px}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}
+nav button{display:flex;align-items:center;gap:16px;font-weight:650;text-align:left;padding:7px;border-radius:12px}
+nav img{width:32%;border-radius:7px;display:block}nav small{display:block;font-weight:400;margin-top:4px}
+.swatch{margin:14px 0;font-size:13px;gap:7px}.swatch button{display:inline-flex;align-items:center;gap:6px;padding:5px 9px}
+i{width:13px;height:13px;display:inline-block;border-radius:50%;background:var(--col);border:1px solid #c1c6bf}
+footer{margin:25px 0 30px;color:#57675f;font-size:13px;border-top:1px solid #c7cfc5;padding-top:16px}
+@media(max-width:840px){.grid{display:flex;flex-direction:column;gap:16px;align-items:stretch}nav{order:-1;margin:0 0 12px;gap:6px}nav button{font-size:13px;display:block;text-align:center;padding:4px}nav img{width:100%;margin-bottom:5px}nav small{display:none}header{padding:12px 0;margin-bottom:10px}.logo small{display:none}.toolbar button{font-size:13px;padding:6px 9px}main{display:flex;flex-direction:column}header{order:-2}dl{margin:13px 0}#hint{font-size:12px}}
+</style>
+<main>
+<header><b class="logo">随盒 <small>CAREFREE BOX &nbsp; / &nbsp; FORM STUDIES</small></b><small>外观研究　01　·　离线版</small></header>
+<div class="grid">
+<section>
+<figure><img id="shot" alt="外观渲染"><canvas id="orbit" hidden aria-label="拖动三维模型以旋转视角"></canvas><span id="mode">材质效果</span></figure>
+<div class="toolbar" id="views">
+<button data-v="photo" class="on">效果图</button><button data-v="home">3D 旋转</button><button data-v="up">顶</button><button data-v="front">前</button><button data-v="back">后</button><button data-v="side">侧</button><button data-v="under">底</button>
+<button data-v="scale" aria-pressed="false">同尺度</button></div>
+<p id="hint">拖动看背面和底部，滚轮缩放。开启同尺度后切换款式，比较实际大小。</p>
+</section>
+<aside>
+<small id="kicker"></small><h1 id="title"></h1>
+<p id="summary"></p>
+<dl><div><dt>宽 × 深 × 高</dt><dd class="num" id="size"></dd></div>
+<div><dt>含出线深度</dt><dd id="depth"></dd></div>
+<div><dt>操控布局</dt><dd id="layout"></dd></div>
+<div><dt>间距</dt><dd id="gaps"></dd></div></dl>
+<div class="swatch" id="paints">试色
+<button data-p="auto" class="on">原色</button><button data-p="ivory"><i style="--col:#e6e2d7"></i>米白</button><button data-p="pine"><i style="--col:#234846"></i>松绿</button><button data-p="ink"><i style="--col:#393b41"></i>石墨</button></div>
+<p id="risk"><strong>纸样先试</strong><span id="test"></span></p>
+</aside>
+</div>
+<nav aria-label="选择外形">
+<button data-id="A"><img alt=""><span>A　五拨杆<small>148 × 88 × 58 mm</small></span></button>
+<button data-id="B"><img alt=""><span>B　三键<small>102 × 76 × 28.5 mm</small></span></button>
+<button data-id="C"><img alt=""><span>C　双键旋钮<small>102 × 76 × 38 mm</small></span></button>
+</nav>
+<footer>每款均以同一份 CAD 几何生成。效果图呈现材质意向，3D 视图使用简化光照。出线预留 20 mm，弯折需另留空间。外形研究未选定器件，不能直接加工。图标、光环和配色不代表实际状态或物理断麦。页面不访问硬件。</footer>
+</main>
+<script>
+const data=/*DATA*/;
+const info={
+ A:['05   /   SWITCHES','五拨杆 · 原型','保留老方案的机械感。正面五根拨杆各占一个位置，顶面留出独立光环。','五根前向拨杆，橙色标记第一位。中位向前伸出 22 mm。','中心距 26 mm，顶环外径约 52 mm。','放在键盘前缘以外，检查手腕会不会碰到拨杆。再从坐姿看，能否分清每一位。'],
+ B:['03   /   KEYS','三键 · 直达','最适合作为盲操基准。三个动作排成一行，中间键有一条可以摸到的凸棱。','从左到右为离席、会议静音、恢复。左侧预留模块空间，短线仅为装饰。','18 mm 键帽，中心距 23 mm，净距 5 mm。','闭眼摸到中键，分别按两侧。试着记下误按次数，比较这一排键和手边的键盘。'],
+ C:['02 + 01   /   DIAL','双键旋钮 · 调节','把连续调音量交给右手，左侧保留两个独立按键。与三键款共用相同底座，换上盖即可比较布局。','上键会议静音，下键离席。旋转调音量，按下播放或暂停。恢复入口待试。','旋钮直径 38 mm，旋钮与键帽最近约 5.7 mm。','捏住旋钮左侧快转，再按橙色键。若碰键或必须看着才能操作，记录方向，先改布局。']
+};
+const $=id=>document.getElementById(id), canvas=$('orbit'), gl=canvas.getContext('webgl2',{alpha:true,antialias:true});
+let choice='C',paint='auto',view='photo',az=-.42,el=.75,zoom=1,locked=false,drag,program,meshes={};
+const angles={home:[-.42,.75],up:[0,Math.PI/2],front:[0,0],back:[Math.PI,0],side:[Math.PI/2,0],under:[0,-Math.PI/2]};
+function shader(type,src){
+ const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);
+ if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));
+ gl.attachShader(program,s)
+}
+function init(){
+ program=gl.createProgram();
+ shader(gl.VERTEX_SHADER,`#version 300 es
+ layout(location=0) in vec3 p;layout(location=1) in vec3 n;
+ uniform mat3 rot;uniform vec2 factor;uniform vec3 centre;
+ out vec3 normal;out vec3 pos;
+ void main(){pos=p;vec3 a=rot*(p-centre);gl_Position=vec4(a.xy*factor,-a.z*6.,1.);normal=rot*n;}`);
+ shader(gl.FRAGMENT_SHADER,`#version 300 es
+ precision highp float;
+ in vec3 normal;in vec3 pos;uniform vec3 base;uniform float metal;out vec4 outc;
+ void main(){
+ vec3 N=normalize(normal);if(N.z<0.)N=-N;
+ vec3 L=normalize(vec3(-.48,.8,.7));vec3 R=reflect(vec3(0.,0.,-1.),N);
+ float key=max(0.,dot(N,L)),r=max(0.,dot(N,normalize(vec3(.85,.45,-.5))));
+ vec3 c=base*(.42+.67*key+.24*r)+vec3(.04*pow(1.-N.z,3.));
+ float s=pow(max(dot(R,L),0.),24.);
+ float b=pow(max(0.,1.-abs(R.x-.44)),12.);
+ c+=vec3(.10*s+metal*(.32*s+.25*b+.11*max(R.y,0.)));
+ c*=.81+.19*smoothstep(0.,.015,pos.y);
+ outc=vec4(pow(max(c,vec3(.0001)),vec3(.4545)),1.);}`);
+ gl.linkProgram(program);
+ if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
+ gl.useProgram(program);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL)
+}
+// Single primitive group per finish, interleaved positions/normals from studio.py.
+function load(id){
+ const raw=Uint8Array.from(atob(data[id].glb),c=>c.charCodeAt(0)),v=new DataView(raw.buffer);
+ const len=v.getUint32(12,true),doc=JSON.parse(new TextDecoder().decode(raw.subarray(20,20+len)));
+ const buf=gl.createBuffer();
+ gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,raw.subarray(28+len),gl.STATIC_DRAW);
+ const vao=gl.createVertexArray();gl.bindVertexArray(vao);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,raw.subarray(28+len),gl.STATIC_DRAW);
+ gl.enableVertexAttribArray(0);gl.enableVertexAttribArray(1);
+ return {vao,buf,batches:doc.meshes[0].primitives.map(p=>{
+   const a=doc.accessors[p.attributes.POSITION],i=doc.accessors[p.indices],mat=doc.materials[p.material],m=mat.pbrMetallicRoughness;
+   return [doc.bufferViews[a.bufferView].byteOffset,doc.bufferViews[i.bufferView].byteOffset,i.count,mat.name,m.baseColorFactor.slice(0,3),m.metallicFactor]})}
+}
+const palette={pine:[.017,.065,.061],ivory:[.792,.762,.68],ink:[.04,.044,.052]};
+function draw(){
+ if(view==='photo'||!gl)return;
+ const dpr=Math.min(2,devicePixelRatio||1),w=Math.round(canvas.clientWidth*dpr),h=Math.round(canvas.clientHeight*dpr);
+ if(!w||!h)return;
+ if(w!==canvas.width||h!==canvas.height){canvas.width=w;canvas.height=h}
+ const m=meshes[choice]??=load(choice);
+ gl.bindVertexArray(m.vao);gl.bindBuffer(gl.ARRAY_BUFFER,m.buf);
+ gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ const u=s=>gl.getUniformLocation(program,s),a=Math.cos(az),b=Math.sin(az),c=Math.cos(el),d=Math.sin(el);
+ gl.uniformMatrix3fv(u('rot'),false,[a,-b*d,b*c,0,c,d,-b,-a*d,a*c]);
+ const z=zoom*2/(locked||choice==='A'?.225:.174);
+ gl.uniform2f(u('factor'),z,z*w/h);
+ gl.uniform3f(u('centre'),0,choice==='A'?.029:choice==='C'?.019:.014,choice==='A'?.011:0);
+ for(const [at,offset,count,name,col,metal] of m.batches){
+   let tone=col;
+   if(paint!=='auto'&&(name==='teal'||name==='shell'))tone=palette[paint];
+   gl.vertexAttribPointer(0,3,gl.FLOAT,false,24,at);
+   gl.vertexAttribPointer(1,3,gl.FLOAT,false,24,at+12);
+   gl.uniform3fv(u('base'),tone);gl.uniform1f(u('metal'),metal);
+   gl.drawElements(gl.TRIANGLES,count,gl.UNSIGNED_INT,offset)
+ }
+}
+function mark(attr,key){
+ for(const btn of document.querySelectorAll('[data-'+attr+']')){
+   const yes=btn.dataset[attr]===key||(btn.dataset.v==='scale'&&locked);
+   btn.classList.toggle('on',yes);btn.setAttribute('aria-pressed',yes)
+ }
+}
+function show(next,reset=true){
+ if(!gl)next='photo';
+ view=next;
+ if(view==='photo'){locked=false;paint='auto'}
+ else if(reset){[az,el]=angles[view];zoom=1}
+ canvas.hidden=view==='photo';$('shot').hidden=!canvas.hidden;
+ $('mode').textContent=canvas.hidden?'材质效果':locked?'3D　·　同尺度':'3D　·　可拖动';
+ mark('v',view);mark('p',paint);draw()
+}
+function choose(id){
+ choice=id;
+ const row=info[id],dim=data[id].dim;
+ ['kicker','title','summary','layout','gaps','test'].forEach((k,i)=>$(k).textContent=row[i]);
+ $('size').textContent=dim.join(' × ')+' mm';$('depth').textContent=(dim[1]+20)+' mm';
+ $('shot').src=data[id].photo;$('shot').alt=row[1];mark('id',id);show(view,false)
+}
+for(const b of document.querySelectorAll('[data-id]')){
+ b.querySelector('img').src=data[b.dataset.id].photo;b.onclick=()=>choose(b.dataset.id)
+}
+for(const b of document.querySelectorAll('[data-v]'))b.onclick=()=>{
+ const v=b.dataset.v;
+ if(v==='scale'){locked=!locked;zoom=1;show(view==='photo'?'home':view,view==='photo')}
+ else show(v)
+};
+for(const b of document.querySelectorAll('[data-p]'))b.onclick=()=>{
+ paint=b.dataset.p;show(view==='photo'?'home':view,view==='photo')
+};
+if(gl){
+ init();
+ const f=document.querySelector('figure');f.style.touchAction='none';
+ f.onpointerdown=e=>{if(e.button!==0)return;drag=[e.clientX,e.clientY,az,el];f.setPointerCapture(e.pointerId)};
+ f.onpointermove=e=>{
+   if(!drag)return;
+   const [x,y,a,b]=drag;
+   if(view==='photo'&&Math.hypot(x-e.clientX,y-e.clientY)<4)return;
+   az=a+(x-e.clientX)*.012;el=Math.max(-1.57,Math.min(1.57,b+(e.clientY-y)*.012));show('home',false)
+ };
+ f.onlostpointercapture=f.onpointercancel=f.onpointerup=()=>{drag=null};
+ f.onwheel=e=>{if(view==='photo')return;e.preventDefault();zoom=Math.min(2.8,Math.max(.68,zoom*Math.exp(-e.deltaY*.001)));draw()};
+ window.onresize=draw
+}else{
+ $('views').hidden=true;$('views').style.display=$('paints').style.display='none';
+ $('hint').textContent='当前浏览器未开启 WebGL 2，可切换三张效果图。请在支持 WebGL 2 的浏览器中打开，或用模型包里的 GLB。'
+}
+choose(choice)
+</script>
+</html>

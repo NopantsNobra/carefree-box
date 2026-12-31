@@ -1,0 +1,41 @@
+name: Enclosure studies
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'form/**'
+      - '.github/workflows/form.yml'
+permissions:
+  contents: read
+jobs:
+  form:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends blender imagemagick fonts-open-sans fonts-noto-cjk
+      - run: python -m pip install cadquery==2.7.0 playwright
+      - name: Check exterior solids and re-import STEP
+        run: python form/model.py "$RUNNER_TEMP/forms"
+      - name: Make lightweight previews and GLBs
+        run: |
+          for model in A B C; do
+            blender -b --python-exit-code 1 -P form/studio.py -- "$RUNNER_TEMP/forms" "$model" 800 8
+          done
+          python form/pack.py "$RUNNER_TEMP/forms"
+      - name: Exercise the offline viewer with and without WebGL
+        run: python form/test_viewer.py "$RUNNER_TEMP/forms"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: carefree-form-study
+          path: |
+            ${{ runner.temp }}/forms/forms.html
+            ${{ runner.temp }}/forms/models.zip
+            ${{ runner.temp }}/forms/checks.json
+            ${{ runner.temp }}/forms/orbit*.png
+            ${{ runner.temp }}/forms/photo*.png
+          retention-days: 14

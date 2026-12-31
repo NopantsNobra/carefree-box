@@ -6,6 +6,8 @@
 
 下载仓库后直接打开 `rethink/index.html`，也可从 [试用版构建](https://github.com/NopantsNobra/carefree-box/actions/workflows/zero-buy.yml) 下载试用台与带预算试算的离线评估报告。
 
+**[三种桌面外形与 3D 模型](form/README.md)** · [外观预览构建](https://github.com/NopantsNobra/carefree-box/actions/workflows/form.yml) · 仅供比较，不用于开孔或制板。
+
 真实需求手记与练习分别统计。优先试已有键盘，盲操或物理断麦确有必要时再单独论证。任何模拟结果均不会自动批准采购。
 
 ## V3.1 历史基线
