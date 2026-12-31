@@ -32,6 +32,16 @@
       ]
     },
     {
+      "id": "S02",
+      "requirement": "actual C firmware main loop and Python host virtual round-trip and fault regressions",
+      "requires": "software_simulation",
+      "status": "pass",
+      "evidence_level": "software_simulation",
+      "evidence": [
+        "evidence/verification-virtual-bench.json"
+      ]
+    },
+    {
       "id": "G03",
       "requirement": "purchased parts exact identification and arrival validation",
       "requires": "hardware_verified",

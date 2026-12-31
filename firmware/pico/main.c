@@ -19,7 +19,7 @@
 #define MIC_SENSE 15u
 #define BOARD_LED 25u
 static dbx_core core;
-static char device[32],boot_id[32],request[40],rx[DBX_MAX_FRAME+1];
+static char device[32],boot_id[19],request[40],rx[DBX_MAX_FRAME+1];
 static const char *pending_capability;
 static dbx_action pending_action;
 static unsigned seq,rxlen;

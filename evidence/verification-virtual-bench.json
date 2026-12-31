@@ -1,0 +1,44 @@
+{
+  "evidence_level": "software_simulation",
+  "limitations": "native C loop, mocked Pico SDK/TinyUSB and scripted host capabilities; no electrical, USB enumeration or Windows evidence",
+  "checks": [
+    {
+      "scenario": "all_cold_boot_positions_no_host_action",
+      "combinations": 243
+    },
+    {
+      "scenario": "switch_to_real_host_to_firmware_five_stage_roundtrip",
+      "actions": 11,
+      "applied": 11
+    },
+    {
+      "scenario": "held_restart_no_repeat"
+    },
+    {
+      "scenario": "contact_bounce_fragmented_oversized_and_duplicate_result"
+    },
+    {
+      "scenario": "restart_invalid_or_off_does_not_arm_direct_restart"
+    },
+    {
+      "scenario": "disconnect_reconnect_no_replay_and_stale_request_rejected"
+    },
+    {
+      "scenario": "busy_rejection_and_missing_result_timeout_recovery"
+    },
+    {
+      "scenario": "cdc_backpressure_no_unintended_replay"
+    },
+    {
+      "scenario": "non_success_result_red_feedback",
+      "status": "partial"
+    },
+    {
+      "scenario": "non_success_result_red_feedback",
+      "status": "unsupported_capability"
+    },
+    {
+      "scenario": "led_power_gate_grb_limit_fifo_suspend_and_switch_off"
+    }
+  ]
+}

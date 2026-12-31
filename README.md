@@ -7,11 +7,15 @@
 - [离线交互原型](prototype/index.html) · [宿主程序](host_agent/README.md) · [Pico 固件](firmware/README.md)
 - **[电路仿真报告](hardware/simulation/README.md)** · **[PCB 前评审包](hardware/PRE_PCB.md)** · [台架验收单](hardware/BENCH_TESTS.md) · [证据门禁](hardware/gate.json)
 
+- **[个人 DIY 低返工 / 零采购路线](hardware/DIY_PREBUY.md)**
+
 ## 验证入口
 
 ```sh
 python -m unittest discover -s . -t . -p 'test_*.py' -v
 sh scripts/test_firmware.sh
+python scripts/virtual_bench.py # 真实 C 固件 + Python 宿主，需 cc
+python scripts/prebuy_models.py # 结构包络与音频时钟模型
 python scripts/simulate_bench.py # 需要 libngspice0
 python scripts/check_pcb_gate.py
 ```

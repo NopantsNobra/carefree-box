@@ -27,6 +27,20 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: sh scripts/test_firmware.sh
+  virtual-bench:
+    timeout-minutes: 5
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python scripts/virtual_bench.py --out "$RUNNER_TEMP/virtual-bench.json"
+      - run: python scripts/prebuy_models.py --out "$RUNNER_TEMP/prebuy-models.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: carefree-box-virtual-bench
+          path: |
+            ${{ runner.temp }}/virtual-bench.json
+            ${{ runner.temp }}/prebuy-models.json
+          if-no-files-found: error
   circuit-simulation:
     runs-on: ubuntu-24.04
     steps:

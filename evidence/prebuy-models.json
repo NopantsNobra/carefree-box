@@ -1,0 +1,181 @@
+{
+  "evidence_level": "analytical_screening_not_hardware_evidence",
+  "mechanical": {
+    "assumptions_mm": {
+      "case_outer": [
+        150,
+        90,
+        60
+      ],
+      "wall": 2,
+      "pitch": 24,
+      "switch_tool_envelope": [
+        20,
+        22,
+        32
+      ],
+      "minimum_clearance": 3,
+      "rear_plug_reserve": 24,
+      "floor_stack": 14,
+      "top_stack": 12,
+      "led_module_circumscribed_diameter": 12,
+      "led_ring_radius": 20
+    },
+    "48mm_diffuser": {
+      "interior_mm": [
+        146,
+        86,
+        56
+      ],
+      "margin_mm": {
+        "row_width": 24,
+        "adjacent_pitch": 1,
+        "front_rear_depth": 27,
+        "stack_height": 2,
+        "diffuser_width": 32,
+        "led_center_chord": 0.31,
+        "led_radial_envelope": -4
+      },
+      "screen_pass": false
+    },
+    "56mm_diffuser_candidate": {
+      "interior_mm": [
+        146,
+        86,
+        56
+      ],
+      "margin_mm": {
+        "row_width": 24,
+        "adjacent_pitch": 1,
+        "front_rear_depth": 27,
+        "stack_height": 2,
+        "diffuser_width": 24,
+        "led_center_chord": 0.31,
+        "led_radial_envelope": 4
+      },
+      "screen_pass": true
+    },
+    "24mm_switch_tool_envelope_counterexample": {
+      "interior_mm": [
+        146,
+        86,
+        56
+      ],
+      "margin_mm": {
+        "row_width": 20,
+        "adjacent_pitch": -3,
+        "front_rear_depth": 27,
+        "stack_height": 2,
+        "diffuser_width": 24,
+        "led_center_chord": 0.31,
+        "led_radial_envelope": 4
+      },
+      "screen_pass": false
+    },
+    "unmodeled": [
+      "exact parts",
+      "swept lever/nut tools",
+      "wire bend radii",
+      "PCB and connector positioning",
+      "mounts",
+      "mic sound path",
+      "light uniformity"
+    ]
+  },
+  "audio": {
+    "candidate_rate_hz": 48000,
+    "channels": 1,
+    "pcm_bits": 16,
+    "payload_bytes_per_ms": 96,
+    "candidate_max_packet_bytes": 98,
+    "i2s_bclk_hz_for_two_32bit_slots": 3072000,
+    "10ms_raw_stereo_buffer_bytes": 3840,
+    "10ms_pcm_buffer_bytes": 960,
+    "clock_drift_120s_model": [
+      {
+        "clock_offset_ppm": -100,
+        "adaptive": false,
+        "underflow_samples": 336,
+        "overflow_samples": 0,
+        "buffer_range_samples": [
+          0,
+          240
+        ],
+        "packet_samples": [
+          48,
+          48
+        ]
+      },
+      {
+        "clock_offset_ppm": -100,
+        "adaptive": true,
+        "underflow_samples": 0,
+        "overflow_samples": 0,
+        "buffer_range_samples": [
+          240,
+          240
+        ],
+        "packet_samples": [
+          47,
+          48
+        ]
+      },
+      {
+        "clock_offset_ppm": 0,
+        "adaptive": false,
+        "underflow_samples": 0,
+        "overflow_samples": 0,
+        "buffer_range_samples": [
+          240,
+          240
+        ],
+        "packet_samples": [
+          48,
+          48
+        ]
+      },
+      {
+        "clock_offset_ppm": 0,
+        "adaptive": true,
+        "underflow_samples": 0,
+        "overflow_samples": 0,
+        "buffer_range_samples": [
+          240,
+          240
+        ],
+        "packet_samples": [
+          48,
+          48
+        ]
+      },
+      {
+        "clock_offset_ppm": 100,
+        "adaptive": false,
+        "underflow_samples": 0,
+        "overflow_samples": 384,
+        "buffer_range_samples": [
+          240,
+          432
+        ],
+        "packet_samples": [
+          48,
+          48
+        ]
+      },
+      {
+        "clock_offset_ppm": 100,
+        "adaptive": true,
+        "underflow_samples": 0,
+        "overflow_samples": 0,
+        "buffer_range_samples": [
+          240,
+          240
+        ],
+        "packet_samples": [
+          48,
+          49
+        ]
+      }
+    ]
+  }
+}
