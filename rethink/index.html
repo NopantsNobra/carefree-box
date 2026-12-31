@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>随盒 · 零采购试用台</title>
+<link rel="stylesheet" href="style.css"></head>
+<body><div class="wrap">
+<header><div class="brand"><b class="mark" aria-hidden="true">⏻</b><b>随盒</b><span>CAREFREE BOX</span></div>
+<div class="stamp">纯模拟 · 不操作电脑或麦克风</div></header>
+<nav id="tabs" aria-label="工作区">
+<button data-tab="desk" aria-pressed="true">试用台</button><button data-tab="journal">使用记录</button>
+<button data-tab="bench">故障与配置</button><button data-tab="plan">评估与决策</button></nav>
+<main>
+<div id="desk">
+<div class="intro"><div><h1>同一件事，试三种操作</h1><p>先选一种输入方式，再试离席、会议、投影或媒体控制。</p></div>
+<div class="modes" id="profiles"><button data-profile="keyboard">快捷键</button><button data-profile="keys">三键直达</button><button data-profile="dial">旋钮菜单</button></div></div>
+<div class="layout">
+<section class="panel station">
+<div class="product" id="product">
+<div class="engrave"><span>SUÍ HÉ　/　<span id="serial">01</span></span><span id="led">●　已连接</span></div>
+<div class="lcd" aria-live="polite"><div class="lcdtop"><span id="hint"></span><span id="readout"></span></div>
+<div id="display"></div><div id="caption"></div></div>
+<div id="controls"></div>
+<div class="strip" id="strip"><button id="menu">菜单　M</button><button id="prev" aria-label="上一项">◀</button><button id="next" aria-label="下一项">▶</button><button id="go">确认 ↵</button></div>
+</div>
+<p id="instructions"></p>
+<div class="row cut"><span>独立麦克风触点 <small>仅模型</small></span><select id="cut" aria-label="模拟麦克风触点"><option value="unknown">状态未知</option><option value="off">触点断开</option><option value="on">触点接通</option><option value="fault">反馈异常</option></select></div>
+<small>仅代表假设的盒内麦克风。不能切断笔记本、耳机或其他输入。</small>
+</section>
+<aside class="panel pc">
+<div class="row"><h2>模拟电脑</h2><button id="sync" class="link">读回状态</button></div>
+<div id="facts"></div>
+<div id="feedback" role="status"></div>
+<div class="row tools"><button id="connect">断开连接</button><button id="reboot">重启盒子</button><button data-tab="bench">注入故障 ↗</button></div>
+</aside></div>
+<section class="panel trial"><div class="row"><div><h2>计时对照</h2><small>同一任务切换三种方案。计时从开始到选对动作，不含主机等待。</small></div>
+<div class="tools"><select id="target" aria-label="试用任务"></select><button id="start" class="accent">开始一轮</button></div></div>
+<div id="trialStatus" role="status"></div></section>
+</div>
+<div id="journal" hidden>
+<h1>哪些动作真的常用？</h1><p>练习和真实需求分开保存。只有你主动记下的实际场景才计入需求。</p>
+<section class="panel"><h2>记下刚刚发生的一次需求</h2>
+<div class="formgrid"><label>实际动作<select id="need"></select></label><label>现在怎么做<select id="method"><option>键盘快捷键</option><option>鼠标或菜单</option><option>现有硬件</option><option>没有完成</option></select></label>
+<label>希望改善什么<select id="friction"><option>现有方式够用</option><option>步骤太多</option><option>想盲操</option><option>不确定是否生效</option><option>必须物理断开</option></select></label></div>
+<div class="tools"><button class="accent" id="record">记录一次</button><button id="undo">撤销上一条需求</button></div><p id="note" role="status"></p>
+<div id="needs"></div></section>
+<section class="panel"><h2>计时试用结果</h2><p>只比较相同任务。表内时间为命中目标的中位数，部分完成、失败和取消单独计数。页面按键不能代表实体手感。</p><div id="stats"></div></section>
+<div class="tools"><button id="export">导出记录 JSON</button><button id="clear">清除本机记录</button></div>
+</div>
+<div id="bench" hidden>
+<h1>故障与配置</h1><p>设置会随输入方式保存。断线、待执行的请求和模拟电脑状态不跨页面恢复。</p>
+<div class="layout">
+<section class="panel"><h2>设备配置</h2>
+<label>传输与缓冲<select id="speed"><option value="normal">标准　130 ms / 2048 B</option><option value="slow">慢速　850 ms / 512 B</option><option value="tiny">小缓冲　320 ms / 192 B</option><option value="stalled">阻塞　1800 ms / 2048 B</option></select></label>
+<div class="formgrid"><label>直达键 1<select id="first"></select></label><label>直达键 2<select id="second"></select></label></div>
+<label class="check"><input type="checkbox" id="external">已连接外接屏</label>
+<div class="tools"><button class="accent" id="save">应用配置</button><button id="defaults">恢复默认配置</button></div>
+<p id="saved" role="status"></p><small>第三键固定恢复。超时预算 1200 ms。小缓冲会拒绝过长帧。以上是测试条件。</small>
+</section>
+<section class="panel"><h2>异常与恢复</h2>
+<label>下一次提交<select id="fault"><option value="none">正常发送</option><option value="timeout">回执超时</option><option value="lost">执行后断线</option><option value="duplicate">重复发送</option><option value="reject">主机拒绝</option></select></label>
+<div class="tools"><button data-tab="desk" class="accent">回试用台操作</button><button id="externalMute">电脑手动切换静音</button><button id="swap">更换输出设备</button></div>
+<hr><h3>模拟固件版本 <span id="version"></span></h3><p>只演练切换和回退逻辑，不刷写任何设备。</p>
+<div class="tools"><button id="upgrade">模拟升级</button><button id="fail">升级时中断</button></div>
+<p id="faultMsg" role="status"></p>
+</section>
+</div>
+<section class="panel"><div class="row"><h2>最近通信</h2><small>最近 40 条 · 仅本次页面</small></div><div id="trace"></div></section>
+</div>
+<div id="plan" hidden>
+<h1>先验证，再决定要不要做盒子</h1>
+<div class="panel"><h2>当前支出　¥0</h2><p>需求评估、交互试用、软硬件模拟和逐件采购论证没有完成前，暂停全部采购。电脑端反馈保留在屏幕上，暂不预定实体显示屏。</p>
+<ol><li>遇到实际需求时，在「使用记录」记一次。模拟点击不算日常需求。</li>
+<li>用同一项任务各试快捷键、三键、旋钮。换个顺序再试，记录误选和等待。</li>
+<li>试一次无外屏、一次回执超时、一次执行后掉线。重连后先读回。</li>
+<li>如果现有输入已够用，就保留软件。若确有盲操或独立物理断麦需求，再单独判断是否值得买一件样品。</li></ol></div>
+<div class="panel"><h2>能力边界</h2><p>设备显示区可以放在电脑上。三键方案的菜单是电脑端后备入口。旋钮方案的菜单可用滚轮或方向键浏览。键盘仅在当前页面有焦点时响应。</p><p>离席会模拟静音和发送熄屏请求，无法确认物理屏幕，也不等于锁屏。恢复尊重之前的静音状态。会议、媒体与独立触点是交互实验，尚未接入真实主机协议。</p>
+<p>本页完全离线。导出的 JSON 只含配置、手记和试用数据。浏览器可能限制本地文件存储，换电脑或移动文件前请导出。</p></div>
+</div>
+</main>
+<footer><span id="storage"></span><span>模拟证据　/　禁止据此投板</span></footer>
+</div>
+<script src="model.js"></script><script src="app.js"></script>
+</body></html>
