@@ -1,0 +1,98 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<title>随盒 · 独立评估与开发路线</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:20px}
+body{margin:0;background:#f4f4ee;color:#253436;font:16px/1.8 system-ui,"Microsoft YaHei",sans-serif}
+main{margin:0 auto;max-width:1030px;padding:38px 5% 70px}
+header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;color:#146251;letter-spacing:1.5px;font:600 14px/1.6 monospace;border-bottom:2px solid #125544;padding:0 0 16px}
+header b{background:#fce3cf;color:#963b12;font-size:13px;border-radius:5px;padding:4px 10px}
+h1,h2,h3{line-height:1.35}h1{font-size:clamp(28px,4vw,43px);letter-spacing:-1.2px;margin:34px 0 10px}
+h2{font-size:clamp(21px,3vw,28px);margin:46px 0 16px;color:#0c5849;border-top:1px solid #b9c9bf;padding-top:24px}
+h3{font-size:20px;margin:26px 0 12px}strong{color:#1b544a}p{margin:10px 0 16px}
+a{color:#0b695a;text-underline-offset:4px;overflow-wrap:anywhere}li{margin:10px 0}ol{padding-left:1.6em}
+details{background:#e6ece4;padding:12px 18px;margin:20px 0;border-radius:12px}
+summary{cursor:pointer;font-weight:600}nav{display:grid;grid-template-columns:1fr 1fr;gap:8px 22px;padding-top:14px}
+nav a{font-size:14px;text-decoration:none}nav a:hover{text-decoration:underline}
+.table{max-width:100%;overflow:auto;margin:18px 0;border:1px solid #d4ded6;border-radius:12px}
+table{background:#fffefa;border-collapse:collapse;width:100%;font-size:14px;line-height:1.7;min-width:650px}
+td,th{padding:12px 15px;border-bottom:1px solid #dde3dc;text-align:left;vertical-align:top}
+th{background:#21433e;color:#fff}td:first-child{width:20%;font-weight:600;color:#17574b}tr:last-child td{border:0}
+tr:nth-child(even){background:#f5f8f2}
+pre{font-size:13px;max-width:100%;padding:20px;border-radius:12px;background:#193835;color:#ddf3db;overflow:auto}
+code{overflow-wrap:anywhere}section{padding:22px;background:#e2ece4;border-radius:16px;margin:20px 0}
+section h3{margin-top:0}section p,section small{color:#425c53;font-size:14px}
+.fieldset,.numbers{display:grid;grid-template-columns:repeat(auto-fit,minmax(166px,1fr));gap:12px;margin-bottom:17px}
+label{font-size:13px;font-weight:600}input,button{font:inherit;display:block;padding:10px;border-radius:7px;border:1px solid #b8cbbc;background:white;color:inherit;width:100%;min-width:0}
+button{width:auto;background:#155e50;color:#fff;cursor:pointer;font-size:14px}
+.numbers span{padding:13px;background:#fafdf9;border-radius:10px;font-size:14px}.numbers b{display:block;color:#145646;font-size:24px}
+#digest{white-space:pre-wrap;font-size:14px;line-height:1.8}
+@media(max-width:660px){main{padding:20px 4% 36px}body{font-size:15px}nav{grid-template-columns:1fr}section{padding:15px}.fieldset,.numbers{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.numbers b{font-size:19px}.numbers span{padding:10px}table{min-width:580px}.table:before{content:'横向滑动查看完整表格';display:block;font-size:12px;padding:5px 10px;color:#50605a}}
+@media print{body{background:white;color:black;font-size:11pt}main{padding:0}details,button,.table:before,#file{display:none}.table{overflow:visible;border:0}table{min-width:0;font-size:9pt}tr,section{break-inside:avoid}h2,h3,th{break-after:avoid}th{color:#142a23}pre{white-space:pre-wrap;color:#142a23}}
+</style></head>
+<body><main><header>随盒　/　CAREFREE BOX　　产品研究 <b>暂停采购　¥0</b></header>
+<details><summary>跳转到各章节</summary><nav><!-- NAV --></nav></details>
+<!-- BODY -->
+</main></body></html>
+<!-- INSERT -->
+<section>
+<h3>试算首年投入</h3><p>按个人情况改数值。只计算可量化的时间收益，忽略隐私价值和制作乐趣。输入仅在本次页面生效。</p>
+<div class="fieldset" id="cost">
+<label>到手支出 / 元<input id="cash" type="number" min="0" step="any" value="60" required></label>
+<label>开发与调试 / 小时<input id="build" type="number" min="0" step="any" value="4" required></label>
+<label>维护 / 分钟每月<input id="maintain" type="number" min="0" step="any" value="10" required></label>
+<label>时间折价 / 元每小时<input id="rate" type="number" min="0.01" step="any" value="50" required></label>
+<label>年使用天数<input id="days" type="number" min="1" max="366" value="220" required></label>
+<label>日均有效操作次数<input id="times" type="number" min="0" step="any" value="20" required></label>
+<label>单次净节省 / 秒<input id="sec" type="number" step="any" value="3" required></label>
+</div>
+<div class="numbers" aria-live="polite"><span>首年折合成本<b id="total"></b></span><span>全年操作省时¹<b id="hours"></b></span><span>每次需节省<b id="threshold"></b></span><span>首年折合净收益<b id="benefit"></b></span></div>
+<small>¹全年操作省时按单次净节省乘以操作次数计算，开发与维护已计入折合成本。出现负收益时先考虑复用或保留软件。</small>
+<button id="resetBudget">恢复示例</button>
+</section>
+<section>
+<h3>用自己的手记复核</h3>
+<p>可选取试用台导出的 carefree-trials.json。仅在本页本地读取，按实际场景列出困难次数，练习不计作日常使用。没有完整观察周期时，请勿将记录数直接填作日均值。</p>
+<input type="file" id="file" accept=".json,application/json" aria-label="读取试用记录">
+<p id="digest" role="status">尚无导入记录，以上成本均为示例。</p>
+</section>
+<script>
+(()=>{
+const $=k=>document.getElementById(k);
+const fields=Array.from($('cost').querySelectorAll('input'));
+function refresh(){
+  const valid=fields.every(x=>x.validity.valid && Number.isFinite(x.valueAsNumber));
+  const [cash,build,monthly,rate,days,times,sec]=fields.map(x=>x.valueAsNumber);
+  const cost=cash+(build+monthly*12/60)*rate, n=days*times, saved=n*sec/3600;
+  const values=[cost,saved,n?3600*cost/rate/n:0,saved*rate-cost];
+  const outputs=['total','hours','threshold','benefit'];
+  outputs.forEach((name,i)=>{
+    const unit=[' 元',' 小时',' 秒',' 元'][i];
+    $(name).textContent=(!valid||!Number.isFinite(values[i]))?'检查输入':i===2&&!n?'无使用量':values[i].toFixed(2)+unit;
+  });
+}
+$('cost').oninput=refresh;
+$('resetBudget').onclick=()=>{fields.forEach(x=>x.value=x.defaultValue);refresh()};refresh();
+const names={away:'离席',restore:'恢复',mute:'扬声器静音',mic:'会议静音',softer:'音量 −',louder:'音量 +',play:'播放 / 暂停',extend:'扩展',clone:'复制',internal:'仅电脑'};
+$('file').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{
+  if(f.size>4000000)throw Error();
+  const j=JSON.parse(await f.text());
+  if(j.version!==1||j.scope!=='manual_needs_and_simulated_trials'||!Array.isArray(j.needs)||!Array.isArray(j.trials))throw Error();
+  const tally=new Map();
+  for(const row of j.needs){
+    if(!row||!Object.hasOwn(names,row.action)||typeof row.friction!=='string')throw Error();
+    const counts=tally.get(row.action)||[0,0,0];
+    counts[0]++;if(row.friction!=='现有方式够用')counts[1]++;
+    if(row.friction==='必须物理断开')counts[2]++;
+    tally.set(row.action,counts);
+  }
+  const summary=Array.from(tally).sort((a,b)=>b[1][1]-a[1][1]).map(([key,[all,pain,physical]])=>
+    names[key]+'　'+all+' 次，遇到困难 '+pain+' 次，其中要求物理断开 '+physical+' 次');
+  $('digest').textContent=['真实需求 '+j.needs.length+' 条，另有计时记录 '+j.trials.length+' 条。',...summary,
+    '不根据记录自动批准采购。'].join('\n');
+ }catch{$('digest').textContent='无法读取。请使用试用台导出的原始 JSON，文件须小于 4 MB。'}
+};
+})();
+</script>

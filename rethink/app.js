@@ -29,7 +29,7 @@ try {
 } catch {memory=true;}
 if(initial.note==='migrated') save('cfg',rig.cfg);
 if(initial.note==='recovered') $('saved').textContent='配置不兼容或损坏，已使用默认值。应用配置后才覆盖旧值。';
-let tab='desk', index=0, menu=false, trial=null, finished=null;
+let tab='desk', index=0, menu=false, volume=false, trial=null, finished=null;
 const selected=()=>keys[index], mode=()=>rig.cfg.profile;
 const statuses={ready:'就绪',success:'模拟成功',partial:'部分完成',failure:'失败',pending:'已提交',offline:'离线',unknown:'结果未知'};
 const cutNames={unknown:'未验证',off:'假设断开',on:'假设接通',fault:'异常 · 未知'};
@@ -43,6 +43,7 @@ function form(){
 }
 function controls(){
   const root=$('controls');root.className=mode();root.replaceChildren();
+  volume=false;$('direct').hidden=mode()!=='dial';
   menu=mode()==='dial';index=0;
   if(menu){
     root.innerHTML='<button id="ccw" aria-label="逆时针">−</button><button id="knob" aria-label="按下旋钮确认">按下确认</button><button id="cw" aria-label="顺时针">+</button>';
@@ -63,7 +64,7 @@ function controls(){
   $('instructions').textContent={
     keyboard:'按 1 至 9 或 0 直达，也可点击。快捷键只在当前页面生效。',
     keys:'按 1、2、3 或点击按键。其余动作用电脑端菜单，M 打开，方向键选择，Enter 确认。',
-    dial:'在旋钮上滚动，或用加减键、方向键选择。按旋钮或 Enter 确认。'
+    dial:'滚轮或方向键选择，按下确认。M 切换音量直调，直调时按下切换播放。'
   }[mode()];
   all('[data-profile]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.profile===mode()));
 }
@@ -82,7 +83,17 @@ function render(){
     !known?'状态待确认':p.muted?'扬声器已静音':p.meeting?'会议已静音':'桌面就绪';
   $('caption').textContent=menu?'◀ '+actions[keys[(index+keys.length-1)%keys.length]]+'　 /　'+actions[keys[(index+1)%keys.length]]+' ▶':
     '会议 '+shown(p.meeting?'静音':'未静音')+'　·　触点 '+cutNames[rig.cut];
-  if($('knob')) $('knob').style.setProperty('--angle',(index*360/keys.length)+'deg');
+  if($('knob')){
+    $('direct').textContent=volume?'回到菜单　M':'直调音量　M';
+    $('knob').textContent=volume?'播放 / 暂停':'按下确认';
+    $('knob').setAttribute('aria-label',$('knob').textContent);
+    $('knob').style.setProperty('--angle',(volume?p.vol*2.7-135:index*360/keys.length)+'deg');
+    if(volume && rig.online){
+      $('hint').textContent='音量直调';
+      $('display').textContent=rig.pending?'等待回执…':shown('音量 '+p.vol+'%');
+      $('caption').textContent=shown((p.playing?'播放中':'已暂停')+(p.muted?' · 扬声器仍静音':' · 按下切换播放'));
+    }
+  }
   const facts=$('facts');facts.replaceChildren();
   line(facts,'扬声器',shown((p.muted?'静音':'有声')+'　'+p.vol+'%'));
   line(facts,'会议软件',shown(p.meeting?'静音':'未静音'));
@@ -115,10 +126,16 @@ function trace(){
 }
 function turn(n){
   if(rig.pending||!rig.online)return;
+  if(volume){submit(n>0?'louder':'softer');return;}
   menu=true;index=(index+n+keys.length)%keys.length;render();
 }
-function go(){if(menu) submit(selected());}
-function toggleMenu(){if(mode()!=='dial')menu=!menu;render();}
+function go(){if(volume)submit('play');else if(menu)submit(selected());}
+function toggleMenu(){
+  if(rig.pending)return;
+  if(mode()==='dial'){volume=!volume;menu=!volume;}else menu=!menu;
+  render();
+}
+$('direct').onclick=toggleMenu;
 $('menu').onclick=toggleMenu;$('go').onclick=go;
 $('prev').onclick=()=>turn(-1);$('next').onclick=()=>turn(1);
 function history(){save('history',archive);}
@@ -136,8 +153,10 @@ function cancel(){
 $('start').onclick=()=>{
   if(trial) cancel();
   else{
+    if(window.innerWidth>860)document.querySelector('.station').scrollIntoView({block:'start'});
+    if(window.innerWidth<=860)document.querySelector('.trial').scrollIntoView({block:'start'});
     trial={date:new Date().toISOString(),action:$('target').value,profile:mode(),begin:performance.now(),errors:0,speed:rig.cfg.speed,
-      layout:[rig.cfg.first,rig.cfg.second],startAt:selected()};
+      layout:[rig.cfg.first,rig.cfg.second],startAt:volume?'volume':selected(),fault:$('fault').value,external:rig.cfg.external};
     $('trialStatus').textContent='现在请执行「'+actions[trial.action]+'」，选错只计次。';
   }
   $('start').blur();render();
@@ -151,7 +170,7 @@ function submit(action){
     finished={...trial,ms:Math.round(performance.now()-trial.begin)};delete finished.begin;trial=null;
   }
   const token=rig.begin(action,$('fault').value,performance.now());$('fault').value='none';
-  menu=mode()==='dial'; render();
+  menu=mode()==='dial'&&!volume; render();
   if(typeof token==='string'){finishTrial(token);return;}
   setTimeout(()=>{
     const result=rig.finish(token);if(result==='stale')return;
@@ -160,7 +179,7 @@ function submit(action){
 }
 function link(on,reboot=false){
   cancel();if(rig.connect(on,reboot))finishTrial('unknown');
-  menu=mode()==='dial';index=0;render();
+  volume=false;menu=mode()==='dial';index=0;render();
 }
 $('connect').onclick=()=>link(!rig.online);
 $('reboot').onclick=()=>link(true,true);
@@ -169,11 +188,11 @@ $('cut').onchange=()=>{rig.cut=$('cut').value;render();};
 document.addEventListener('keydown',e=>{
   if(tab!=='desk'||e.repeat||e.altKey||e.ctrlKey||e.metaKey||e.target.matches('select,input,textarea'))return;
   const k=e.key;
-  if(k==='Escape'){cancel();menu=mode()==='dial';render();}
+  if(k==='Escape'){cancel();volume=false;menu=mode()==='dial';render();}
   else if(['ArrowRight','ArrowDown','+','='].includes(k))turn(1);
   else if(['ArrowLeft','ArrowUp','-'].includes(k))turn(-1);
   else if(k.toLowerCase()==='m')toggleMenu();
-  else if(k==='Enter'&&menu)go();
+  else if(k==='Enter'&&(menu||volume))go();
   else if(/^\d$/.test(k)&&mode()!=='dial'){
     const list=mode()==='keyboard'?keys:[rig.cfg.first,rig.cfg.second,'restore'];
     const a=list[(Number(k)+9)%10];if(a)submit(a);
@@ -234,7 +253,8 @@ function journal(){
     for(const t of archive.trials.filter(t=>t.action===a)){
       const label=[profiles[t.profile],t.speed,
         t.profile==='keys'&&Array.isArray(t.layout)?t.layout.map(x=>actions[x]).join(' / '):'',
-        t.profile==='dial'?'起点 '+actions[t.startAt]:''].filter(Boolean).join(' · ');
+        t.profile==='dial'?(t.startAt==='volume'?'音量直调':'起点 '+actions[t.startAt]):'',
+        t.fault && t.fault!=='none'?'故障 '+t.fault:'',t.external===false?'无外屏':''].filter(Boolean).join(' · ');
       if(!groups.has(label))groups.set(label,[]);
       groups.get(label).push(t);
     }

@@ -1,6 +1,7 @@
 """Exercise the actual distribution HTML on a real Chrome engine in CI."""
 from pathlib import Path
 from build import build
+from report import build_report
 import json
 import shutil
 import sys
@@ -9,6 +10,7 @@ from playwright.sync_api import sync_playwright
 
 def test(out):
     file = build(out/'carefree-study.html')
+    report = build_report(out/'study-report.html')
     with sync_playwright() as p:
         binary = shutil.which('google-chrome')
         browser = p.chromium.launch(executable_path=binary, headless=True)
@@ -32,6 +34,7 @@ def test(out):
             check()
             page.screenshot(path=out/f'desk-{w}.png',full_page=True)
             click('#start')
+            assert page.evaluate("document.getElementById('controls').getBoundingClientRect().bottom <= innerHeight")
             page.keyboard.press('2')
             assert '误选 1' in text('#trialStatus')
             page.keyboard.press('1')
@@ -51,6 +54,16 @@ def test(out):
             page.mouse.wheel(0,100)
             page.wait_for_function("document.getElementById('display').textContent==='扬声器静音'")
             page.screenshot(path=out/f'dial-{w}.png', full_page=True)
+            click('#direct')
+            click('#cw')
+            settled()
+            assert '47%' in text('#display')
+            click('#knob')
+            settled()
+            assert '播放中' in text('#facts')
+            click('#ccw')
+            settled()
+            assert '42%' in text('#display')
             click('[data-profile=keyboard]')
             page.keyboard.press('4')
             settled()
@@ -107,6 +120,26 @@ def test(out):
             switch('bench')
             page.locator('#trace details').first.locator('summary').click()
             check()
+            page.goto(report.as_uri())
+            check()
+            assert page.locator('h2').count()==10 and page.locator('table').count()>=6
+            assert text('#total')=='360.00 元' and text('#threshold')=='5.89 秒'
+            page.fill('#times','0')
+            assert text('#threshold')=='无使用量'
+            page.fill('#rate','0')
+            assert text('#total')=='检查输入'
+            click('#resetBudget')
+            assert text('#benefit')=='-176.67 元'
+            page.set_input_files('#file',dict(name='logs.json',mimeType='application/json',buffer=b'{}'))
+            page.wait_for_function("document.getElementById('digest').textContent.includes('无法读取')")
+            page.set_input_files('#file',dict(name='logs.json',mimeType='application/json',buffer=json.dumps(j).encode()))
+            page.wait_for_function("document.getElementById('digest').textContent.includes('真实需求 1 条')")
+            assert '离席' in text('#digest') and '遇到困难 0 次' in text('#digest')
+            check()
+            page.evaluate("window.scrollTo(0,0)")
+            page.screenshot(path=out/f'report-{w}.png')
+            page.locator('#cost').scroll_into_view_if_needed()
+            page.screenshot(path=out/f'budget-{w}.png')
             assert not errors and not network,(errors,network)
             print('Chrome offline flows passed',w,h, browser.version)
             page.close()
