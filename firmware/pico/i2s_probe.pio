@@ -4,13 +4,13 @@
 .side_set 2
 .wrap_target
     set x, 30          side 0
-left:
+slot_left:
     in pins, 1         side 1
-    jmp x-- left       side 0
+    jmp x-- slot_left       side 0
     in pins, 1         side 1
     set x, 30          side 2
-right:
+slot_right:
     in pins, 1         side 3
-    jmp x-- right      side 2
+    jmp x-- slot_right      side 2
     in pins, 1         side 3
 .wrap

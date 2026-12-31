@@ -42,6 +42,12 @@ static uint16_t open_audio(uint8_t port, tusb_desc_interface_t const *itf, uint1
     return span;
 }
 
+/* TinyUSB 0.18 otherwise ACKs unhandled standard SET_INTERFACE. */
+static bool reject_interface(uint8_t port) {
+    dcd_edpt_stall(port, 0);
+    dcd_edpt_stall(port, 0x80);
+    return true;
+}
 static bool control(uint8_t port, uint8_t stage, tusb_control_request_t const *r) {
     if (stage != CONTROL_STAGE_SETUP) return true;
     const bool stream = r->wIndex == DBX_AS;
@@ -55,7 +61,7 @@ static bool control(uint8_t port, uint8_t stage, tusb_control_request_t const *r
         if (stream) {
             discard();
             if (r->wValue && !activated) {
-                if (!endpoint || !usbd_edpt_iso_activate(port, endpoint)) return false;
+                if (!endpoint || !usbd_edpt_iso_activate(port, endpoint)) return reject_interface(port);
                 activated = true;
             }
             alt = (uint8_t)r->wValue;
@@ -66,9 +72,7 @@ static bool control(uint8_t port, uint8_t stage, tusb_control_request_t const *r
        nonexistent alternate settings explicitly, leaving the stream intact. */
     if ((r->bmRequestType & 0x60) == 0 &&
         (r->bRequest == TUSB_REQ_SET_INTERFACE || r->bRequest == TUSB_REQ_GET_INTERFACE)) {
-        dcd_edpt_stall(port, 0);
-        dcd_edpt_stall(port, 0x80);
-        return true;
+        return reject_interface(port);
     }
     return false;
 }
@@ -88,7 +92,7 @@ usbd_class_driver_t const *usbd_app_driver_get_cb(uint8_t *count) {
 }
 
 void dbx_uac_task(bool allow) {
-    if (!alt || !tud_mounted() || tud_suspended()) { discard(); return; }
+    if (!activated || !alt || !tud_mounted() || tud_suspended()) { discard(); return; }
     if (!allow) discard();
     /* RP2040's ISO close is a no-op. A packet already submitted belongs to
        the controller until completion/reset. Never overwrite it on alt 0. */

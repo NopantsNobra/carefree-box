@@ -9,7 +9,7 @@
 
 typedef struct { bool pending; uint8_t *data; uint16_t size; } transfer;
 static transfer ep[256];
-static bool stalled, opened[256];
+static bool failed_activation, stalled, opened[256];
 static unsigned allocations, activations;
 static uint8_t response[256];
 
@@ -40,6 +40,7 @@ bool dcd_edpt_iso_alloc(uint8_t p, uint8_t addr, uint16_t size) {
 }
 bool dcd_edpt_iso_activate(uint8_t p, const tusb_desc_endpoint_t *desc) {
     assert(!p && allocations==1 && desc->bEndpointAddress==0x83 && desc->wMaxPacketSize==96);
+    if (failed_activation) return false;
     ++activations;
     opened[0x83]=true;
     return true;
@@ -123,6 +124,12 @@ int main(void) {
     assert(setup(1,11,2,3,0)==-1);
     assert(setup(1,11,1,2,0)==-1);
     assert(setup(0xa1,0x81,0x100,2,2)==-1);
+    failed_activation=true;
+    assert(setup(1,11,1,3,0)==-1);
+    assert(setup(0x81,10,0,3,1)==1 && !response[0]);
+    dbx_uac_task(true);
+    assert(!ep[0x83].pending && !activations);
+    failed_activation=false;
     for(unsigned cycle=0;cycle<100;++cycle) {
         dbx_uac_task(true);
         assert(!ep[0x83].pending);
