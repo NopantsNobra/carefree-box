@@ -115,7 +115,8 @@ static void cdc_roundtrip(void) {
     assert(ep[0x82].size==4 && !memcmp(ep[0x82].data,"pong",4));
     finish(0x82,4);
 }
-int main(void) {
+int main(int argc, char **argv) {
+    (void)argc; (void)argv;
     assert(tud_init(0));
     enumerate();
     cdc_roundtrip();
@@ -130,6 +131,12 @@ int main(void) {
     dbx_uac_task(true);
     assert(!ep[0x83].pending && !activations);
     failed_activation=false;
+    FILE *signal=NULL, *silence=NULL;
+    if (argc==3) {
+        signal=fopen(argv[1],"wb");
+        silence=fopen(argv[2],"wb");
+        assert(signal && silence);
+    }
     for(unsigned cycle=0;cycle<100;++cycle) {
         dbx_uac_task(true);
         assert(!ep[0x83].pending);
@@ -143,11 +150,13 @@ int main(void) {
                 uint8_t *d=ep[0x83].data+2*j;
                 assert((d[0] | d[1]<<8)==(uint16_t)v);
             }
+            if(signal) assert(fwrite(ep[0x83].data,1,96,signal)==96);
             if(!frame) cdc_roundtrip();
             finish(0x83,96);
         }
         dbx_uac_task(false);
         assert(ep[0x83].size==96 && !memcmp(ep[0x83].data,(uint8_t[96]){0},96));
+        if(silence) assert(fwrite(ep[0x83].data,1,96,silence)==96);
         finish(0x83,96);
         dcd_event_bus_signal(0,DCD_EVENT_SUSPEND,false);
         tud_task();
@@ -168,6 +177,7 @@ int main(void) {
     dbx_uac_task(true);
     assert(!ep[0x83].pending);
     cdc_roundtrip();
+    if(signal) { assert(!fclose(signal)); assert(!fclose(silence)); }
     puts("TinyUSB + simulated DCD: CDC/UAC1, 100 alternate/suspend cycles, 1000 signal packets, silence, reset passed");
 #else
     puts("TinyUSB + simulated DCD: default CDC only, no audio endpoint passed");

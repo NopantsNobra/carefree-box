@@ -1,4 +1,8 @@
 {
+  "sd_low_margin_V_at_3V3_by_VOL_fraction": {
+    "0.1": 0.47,
+    "0.3": -0.19
+  },
   "evidence_level": "circuit_behavioral_simulation",
   "engine": "stdout ** ngspice-44.2 shared library",
   "scope": "SEN0526 switched rail only. Not IC ramp behavior, audio or hardware proof.",
@@ -73,6 +77,7 @@
     ]
   ],
   "unresolved": [
+    "SD low-level margin requires vendor clarification or redesign",
     "Main 3V3 G33 supervision may inhibit startup at low input",
     "Physical ramps, timing, faults, leakage and acoustic tests required"
   ]

@@ -58,11 +58,17 @@ def check():
     rise = {part:round(vit*1.015*1.025, 5) for part, vit in
             (("TPS3808G33", 3.07), ("TPS3808G30", 2.79))}
     assert rise['TPS3808G30'] < cases[-1]['min_on_V'] < rise['TPS3808G33']
-    return dict(evidence_level="circuit_behavioral_simulation", engine=sp.version,
+    # MSM261S4030H0R rev 1.7 lists two different VOL bounds without
+    # an unambiguous loading condition. Keep both, never select by optimism.
+    margins = {str(f):round(.8 - f*3.3, 3) for f in (.1, .3)}
+    assert margins["0.3"] < 0 < margins["0.1"]
+    return dict(sd_low_margin_V_at_3V3_by_VOL_fraction=margins,
+                evidence_level="circuit_behavioral_simulation", engine=sp.version,
                 scope="SEN0526 switched rail only. Not IC ramp behavior, audio or hardware proof.",
                 off_limit_mV_strict=100, cases=cases, max_release_budget_V=rise,
                 permitted_states_U_M_D_OK_Qr_Qf_VALID_PG=enabled,
-                unresolved=["Main 3V3 G33 supervision may inhibit startup at low input",
+                unresolved=["SD low-level margin requires vendor clarification or redesign",
+                            "Main 3V3 G33 supervision may inhibit startup at low input",
                             "Physical ramps, timing, faults, leakage and acoustic tests required"])
 
 

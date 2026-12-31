@@ -7,7 +7,7 @@
 - [离线交互原型](prototype/index.html) · [宿主程序](host_agent/README.md) · [Pico 固件](firmware/README.md)
 - **[电路仿真报告](hardware/simulation/README.md)** · **[PCB 前评审包](hardware/PRE_PCB.md)** · [台架验收单](hardware/BENCH_TESTS.md) · [证据门禁](hardware/gate.json)
 
-- **[个人 DIY 低返工 / 零采购路线](hardware/DIY_PREBUY.md)**
+- **[合成音频、麦克风电平及三维预装配](hardware/PREBUY_REVIEW.md)** · **[个人 DIY 低返工 / 零采购路线](hardware/DIY_PREBUY.md)**
 
 ## 验证入口
 
@@ -17,6 +17,9 @@ sh scripts/test_firmware.sh
 python scripts/virtual_bench.py # 真实 C 固件 + Python 宿主，需 cc
 python scripts/prebuy_models.py # 结构包络与音频时钟模型
 python scripts/simulate_bench.py # 需要 libngspice0
+python scripts/check_mic_path.py # SEN0526 与 AXC 候选，需 libngspice0
+python scripts/assembly.py --out /tmp/carefree-assembly # 需 cadquery==2.7.0
+sh scripts/test_usb.sh /path/to/pico-sdk/lib/tinyusb # SDK 2.1.1 的子模块
 python scripts/check_pcb_gate.py
 ```
 
