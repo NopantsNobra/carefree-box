@@ -17,6 +17,11 @@
     "mcu_stack_15_clash_mm3": 356.5,
     "plug_24_clash_mm3": 48.0
   },
+  "glb_span_m_before_rotation": [
+    0.148,
+    0.088,
+    0.058
+  ],
   "step_roundtrip_solids": 32,
   "envelope_mm": [
     148.0,

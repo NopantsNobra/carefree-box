@@ -2,6 +2,7 @@
 import argparse
 from itertools import combinations
 import json
+import struct
 from math import sin, cos, pi
 from pathlib import Path
 
@@ -91,6 +92,26 @@ def stress(p):
                 mcu_stack_15_clash_mm3=round(raised, 3), plug_24_clash_mm3=round(plug, 3))
 
 
+def export_preview(path, asm, parts):
+    # CadQuery 2.7 passes numeric coordinates straight through. glTF uses
+    # metres, so export separate scaled shapes. Keep STEP and checks in mm.
+    preview = cq.Assembly(name=asm.name)
+    for name, shape in parts.items():
+        preview.add(shape.scale(.001), name=name, color=asm.objects[name].color)
+    preview.export(str(path), tolerance=.00005)
+    data = path.read_bytes()
+    magic, version, length, size, kind = struct.unpack('<4sIII4s', data[:20])
+    assert (magic, version, length, kind) == (b'glTF', 2, len(data), b'JSON')
+    doc = json.loads(data[20:20+size])
+    assert len(doc['meshes']) == len(parts)
+    positions = [doc['accessors'][p['attributes']['POSITION']]
+                 for mesh in doc['meshes'] for p in mesh['primitives']]
+    span = [max(a['max'][i] for a in positions) - min(a['min'][i] for a in positions)
+            for i in range(3)]
+    assert [round(n*1000, 3) for n in span] == [W, BACK, H], span
+    return [round(n, 6) for n in span]
+
+
 def export(out):
     out.mkdir(parents=True, exist_ok=True)
     asm, parts = design()
@@ -103,7 +124,7 @@ def export(out):
                   clearance_mm=gaps(parts), rejected_substitutes=stress(parts))
     path = out/'carefree-box.step'
     asm.export(str(path))
-    asm.export(str(out/'carefree-box.glb'))
+    report['glb_span_m_before_rotation'] = export_preview(out/'carefree-box.glb', asm, parts)
     model = cq.importers.importStep(str(path))
     solids = model.solids().vals()
     assert len(solids) == len(parts) and all(s.isValid() for s in solids)

@@ -56,7 +56,7 @@ AXC 第 7.3.4 节的隔离条件为任一供电 **低于 100mV**。5/40ms 沿用
 | USB | 后方 20×12 通道，壁开口 22×14 | 24 宽的插头模型撞后壁。仅占位，未定 USB-C 连接器。台架 Pico 的 Micro-USB 不能直接充当成品 USB-C |
 | 麦克风 | 16×11×6 占位，顶孔通道单列，与导光件分离 | 6 高度、排针朝向和声孔中心未获实物确认。直排针可能超高 |
 
-在主机上使用 Python 3.12 运行下列命令。也可从 [CI](https://github.com/NopantsNobra/carefree-box/actions/runs/52890921645) 下载 carefree-box-assembly-study，STEP 可在 FreeCAD 中按名称隐藏壳体查看，GLB 用于快速预览。导光件均匀度、声学、手感和强度不在碰撞检查范围内。
+在主机上使用 Python 3.12 运行下列命令。也可从 [main 最新成功构建](https://github.com/NopantsNobra/carefree-box/actions/workflows/pre-pcb-checks.yml?query=branch%3Amain) 下载 carefree-box-assembly-study，STEP 可在 FreeCAD 中按名称隐藏壳体查看，GLB 用于快速预览。只使用 assembly.json 包含 glb_span_m_before_rotation 的产物，避免早期预览的毫米与米单位混淆。导光件均匀度、声学、手感和强度不在碰撞检查范围内。
 
 ```sh
 python -m pip install cadquery==2.7.0
