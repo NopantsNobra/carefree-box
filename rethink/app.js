@@ -187,6 +187,7 @@ function apply(c){
   rig.cfg={...c};save('cfg',rig.cfg);form();controls();render();return true;
 }
 for(const b of all('[data-profile]')) b.onclick=()=>{
+  if(mode()===b.dataset.profile)return;
   if(!apply({...rig.cfg,profile:b.dataset.profile}))$('trialStatus').textContent='请先结束本轮或等待回执。';
   b.blur();
 };
@@ -216,29 +217,44 @@ function table(root,labels,rows,empty){
   }
   root.append(t);
 }
+function medianOf(numbers) {
+  const times=numbers.slice().sort((a,b)=>a-b),i=times.length>>1;
+  return times.length?(times.length%2?times[i]:Math.round((times[i-1]+times[i])/2)):'—';
+}
 function journal(){
   const needs=[],stats=[];
   for(const a of keys){
     const list=archive.needs.filter(x=>x.action===a);
-    if(list.length) needs.push([actions[a],list.length,list.filter(x=>x.friction!=='现有方式够用').length,list.at(-1).friction]);
-    for(const p of Object.keys(profiles)){
-      const rows=archive.trials.filter(x=>x.action===a&&x.profile===p);
-      if(!rows.length)continue;
-      const times=rows.filter(x=>x.result!=='取消').map(x=>x.ms).sort((a,b)=>a-b),i=times.length>>1;
-      const median=times.length?(times.length%2?times[i]:Math.round((times[i-1]+times[i])/2)):'—';
+    if(list.length) {
+      const timed=list.map(x=>x.baselineMs).filter(Number.isFinite);
+      needs.push([actions[a],list.length,list.filter(x=>x.friction!=='现有方式够用').length,
+        medianOf(timed),list.at(-1).friction]);
+    }
+    const groups=new Map();
+    for(const t of archive.trials.filter(t=>t.action===a)){
+      const label=[profiles[t.profile],t.speed,
+        t.profile==='keys'&&Array.isArray(t.layout)?t.layout.map(x=>actions[x]).join(' / '):'',
+        t.profile==='dial'?'起点 '+actions[t.startAt]:''].filter(Boolean).join(' · ');
+      if(!groups.has(label))groups.set(label,[]);
+      groups.get(label).push(t);
+    }
+    for(const [label,rows] of groups){
+      const times=rows.filter(x=>x.result!=='取消').map(x=>x.ms);
       const tally=k=>rows.filter(x=>x.result===k).length;
-      stats.push([actions[a],profiles[p],median,rows.reduce((s,x)=>s+x.errors,0),
+      stats.push([actions[a],label,medianOf(times),rows.reduce((s,x)=>s+x.errors,0),
         [tally('success'),tally('partial'),times.length-tally('success')-tally('partial'),tally('取消')].join('/')]);
     }
   }
-  table($('needs'),['需求','次数','有困难','最近反馈'],needs,'还没有真实需求记录。');
-  table($('stats'),['任务','方式','毫秒','误选','成/部/异/撤'],stats,'试用台的自由练习不会进入计时表。');
+  table($('needs'),['需求','次数','有困难','原耗时中位数 / ms','最近反馈'],needs,'还没有真实需求记录。');
+  table($('stats'),['任务','方式与条件','毫秒','误选','成/部/异/撤'],stats,'试用台的自由练习不会进入计时表。');
   $('undo').disabled=!archive.needs.length;
 }
 $('record').onclick=()=>{
   const action=$('need').value;
-  archive.needs.push({date:new Date().toISOString(),action,method:$('method').value,friction:$('friction').value});
-  $('note').textContent='已记录「'+actions[action]+'」';history();journal();
+  const time=$('baseline');
+  if(!time.reportValidity())return;
+  archive.needs.push({date:new Date().toISOString(),action,baselineMs:time.value?Math.round(time.valueAsNumber*1000):null,method:$('method').value,friction:$('friction').value});
+  time.value='';$('note').textContent='已记录「'+actions[action]+'」';history();journal();
 };
 $('undo').onclick=()=>{archive.needs.pop();history();journal();$('note').textContent='已撤销上一条需求';};
 $('clear').onclick=()=>{

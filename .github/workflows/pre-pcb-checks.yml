@@ -49,6 +49,7 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y libngspice0
       - name: Simulate and preserve explicit counterexamples
         run: python scripts/simulate_bench.py --out "$RUNNER_TEMP/bench-sim.json"
+      - run: python rethink/preflight.py electrical "$RUNNER_TEMP"
       - name: Check switched mic rail and explicit failure cases
         run: python scripts/check_mic_path.py --out "$RUNNER_TEMP/mic-path.json"
       - uses: actions/upload-artifact@v4
@@ -57,6 +58,7 @@ jobs:
           path: |
             ${{ runner.temp }}/bench-sim.json
             ${{ runner.temp }}/mic-path.json
+            ${{ runner.temp }}/three-key-electrical.json
           if-no-files-found: error
   mechanical:
     runs-on: ubuntu-24.04
@@ -68,6 +70,7 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install cadquery==2.7.0
       - run: python scripts/assembly.py --out "$RUNNER_TEMP/assembly"
+      - run: python rethink/preflight.py mechanical "$RUNNER_TEMP/assembly"
       - uses: actions/upload-artifact@v4
         with:
           name: carefree-box-assembly-study

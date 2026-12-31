@@ -1,0 +1,20 @@
+{
+  "evidence": "software_simulation",
+  "scope": "Node browser model vs Python WindowsExecutor with fake OS; no hardware or target Windows",
+  "assertions": 1273,
+  "model_cases": 240,
+  "host_roundtrips": 40,
+  "statuses": {
+    "success": 22,
+    "partial": 8,
+    "failure": 10
+  },
+  "duplicates_suppressed": 40,
+  "host_scenarios": [
+    "normal",
+    "muted",
+    "no-display",
+    "changed-output",
+    "external-unmute"
+  ]
+}

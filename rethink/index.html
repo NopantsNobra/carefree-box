@@ -5,7 +5,7 @@
 <title>随盒 · 零采购试用台</title>
 <link rel="stylesheet" href="style.css"></head>
 <body><div class="wrap">
-<header><div class="brand"><b class="mark" aria-hidden="true">⏻</b><b>随盒</b><span>CAREFREE BOX</span></div>
+<header><div class="brand"><b class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v9M6 5a9 9 0 1 0 12 0"/></svg></b><b>随盒</b><span>CAREFREE BOX</span></div>
 <div class="stamp">纯模拟 · 不操作电脑或麦克风</div></header>
 <nav id="tabs" aria-label="工作区">
 <button data-tab="desk" aria-pressed="true">试用台</button><button data-tab="journal">使用记录</button>
@@ -41,10 +41,11 @@
 <h1>哪些动作真的常用？</h1><p>练习和真实需求分开保存。只有你主动记下的实际场景才计入需求。</p>
 <section class="panel"><h2>记下刚刚发生的一次需求</h2>
 <div class="formgrid"><label>实际动作<select id="need"></select></label><label>现在怎么做<select id="method"><option>键盘快捷键</option><option>鼠标或菜单</option><option>现有硬件</option><option>没有完成</option></select></label>
-<label>希望改善什么<select id="friction"><option>现有方式够用</option><option>步骤太多</option><option>想盲操</option><option>不确定是否生效</option><option>必须物理断开</option></select></label></div>
+<label>希望改善什么<select id="friction"><option>现有方式够用</option><option>步骤太多</option><option>想盲操</option><option>不确定是否生效</option><option>必须物理断开</option></select></label>
+<label>原操作秒数（可选）<input min="0.01" max="3600" step="any" id="baseline" type="number" placeholder="从决定操作到发出指令"></label></div>
 <div class="tools"><button class="accent" id="record">记录一次</button><button id="undo">撤销上一条需求</button></div><p id="note" role="status"></p>
 <div id="needs"></div></section>
-<section class="panel"><h2>计时试用结果</h2><p>只比较相同任务。表内时间为命中目标的中位数，部分完成、失败和取消单独计数。页面按键不能代表实体手感。</p><div id="stats"></div></section>
+<section class="panel"><h2>计时试用结果</h2><p>只比较相同任务。表内时间为命中目标的中位数，部分完成、失败和取消单独计数。试用按布局与传输条件分组。手记用的是实际场景，试用会提前告知目标，两者不可直接当作节省时间。</p><div id="stats"></div></section>
 <div class="tools"><button id="export">导出记录 JSON</button><button id="clear">清除本机记录</button></div>
 </div>
 <div id="bench" hidden>

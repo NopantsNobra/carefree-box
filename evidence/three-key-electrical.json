@@ -1,0 +1,29 @@
+{
+  "scope": "alternative only / procurement paused",
+  "engine": "stdout ** ngspice-44.2 shared library",
+  "pins": {
+    "away": {
+      "gp": 2,
+      "physical": 4
+    },
+    "meeting_request": {
+      "gp": 3,
+      "physical": 5
+    },
+    "restore": {
+      "gp": 4,
+      "physical": 6
+    }
+  },
+  "bad_cases_rejected": 5,
+  "runs": 64,
+  "worst_high_V": 3.0844,
+  "worst_low_V": 0.3543,
+  "three_key_pullup_peak_mA": 0.9558,
+  "assumed_current_remaining_mA": {
+    "keys": 39.04,
+    "plus_screen": 9.04,
+    "plus_screen_rgb": -278.96
+  },
+  "assumptions": "MCU + USB reserved 60mA, ceiling 100mA at input equivalent, reserve target 20mA. Not measured."
+}

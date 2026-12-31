@@ -59,7 +59,9 @@ def test(out):
             assert '假设断开' in text('#facts')
             switch('journal')
             assert '还没有' in text('#needs') and '三键直达' in text('#stats')
+            page.fill('#baseline','2.35')
             click('#record')
+            assert '2350' in text('#needs')
             with page.expect_download() as d:
                 click('#export')
             j=json.loads(d.value.path().read_text(encoding='utf-8'))
@@ -68,7 +70,7 @@ def test(out):
             page.reload()
             assert page.locator('#controls.keyboard').count()==1
             switch('journal')
-            assert '离席' in text('#needs')
+            assert '离席' in text('#needs') and '2350' in text('#needs')
             click('#undo')
             assert '还没有' in text('#needs')
             switch('bench')

@@ -1,0 +1,27 @@
+{
+  "scope": "alternative only / procurement paused",
+  "solids": 9,
+  "pairs": 36,
+  "collisions": 0,
+  "shell_mm": [
+    102,
+    76,
+    27
+  ],
+  "with_key_tops_mm": [
+    102,
+    76,
+    28
+  ],
+  "including_cable_space_mm": [
+    102,
+    96,
+    28
+  ],
+  "key_gap_mm": 5.0,
+  "rejected": [
+    "22mm key",
+    "25mm plug"
+  ],
+  "limits": "No switch SKU, cable bend, fasteners or pin-stack tolerance validated."
+}

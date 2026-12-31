@@ -34,6 +34,7 @@ const Lab = (() => {
   const dbx = {
     mute:['windows_audio',{action:'set_mute',muted:true,save_previous:true}],
     away:['windows_display',{action:'set_display_power',power:'off',mute:true,save_previous:true}],
+    audioOnly:['windows_audio',{action:'restore_audio'}],
     restore:['windows_display',{action:'restore_session',power:'on',restore_audio:true}],
     ...Object.fromEntries(['extend','clone','internal'].map(m=>[m,['windows_projection',{action:'set_projection',mode:m}]]))
   };
@@ -83,7 +84,8 @@ const Lab = (() => {
       if (!this.online) return this.say('offline','未连接 · 未执行');
       if (this.pending) return 'busy';
       const seq=++this.seq, boot=this.boot, limit=limits[this.cfg.speed];
-      const frame=own(dbx,action)?envelope(boot,seq,action,Math.max(0,Math.floor(now))):
+      const route=action==='restore' && this.pc.screen!=='已请求熄屏'?'audioOnly':action;
+      const frame=own(dbx,action)?envelope(boot,seq,route,Math.max(0,Math.floor(now))):
         {lab_only:true,action,request_id:'lab-'+boot+'-'+seq};
       const size=bytes(frame);
       if(size>limit.bytes) {
@@ -91,7 +93,7 @@ const Lab = (() => {
         return this.say('failure','帧长 '+size+' B 超过 '+limit.bytes+' B，未执行');
       }
       const timeout=fault==='timeout' || limit.latency>limit.budget;
-      this.pending={boot,seq,frame,action,fault,timeout,delay:timeout?limit.budget:limit.latency};
+      this.pending={boot,seq,frame,action,route,fault,timeout,delay:timeout?limit.budget:limit.latency};
       this.event(frame.lab_only?'本地演示':'提交',frame);
       this.say('pending','等待模拟主机 · '+size+' B');
       return this.pending;
@@ -156,7 +158,7 @@ const Lab = (() => {
       }
       this.confirmed=true;
       this.event('模拟返回',{id,status:r.status,result_source:'software_simulation'});
-      if(!frame.lab_only) this.event('设备回执',envelope(this.boot,token.seq,action,
+      if(!frame.lab_only) this.event('设备回执',envelope(this.boot,token.seq,token.route,
         frame.uptime_ms+token.delay,'device.result.applied',{status:r.status}));
       return this.say(r.status,r.msg+(fault==='duplicate'?' · 已去重':''));
     }
