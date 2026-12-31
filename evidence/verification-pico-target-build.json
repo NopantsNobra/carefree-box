@@ -1,75 +1,82 @@
 {
   "status": "pass",
   "evidence_level": "build_observed",
-  "scope": "Pico SDK 2.1.1 target cross-build safe and opt-in LED bench; safe UF2 uploaded; no physical flash, electrical or Windows device operation",
-  "commit": "478231deab868a25de449729bd1a9cd9720cbeeb",
-  "run_id": 52886667271,
-  "run_url": "https://github.com/NopantsNobra/carefree-box/actions/runs/52886667271",
+  "scope": "Pico SDK 2.1.1 safe CDC, isolated synthetic UAC1 and opt-in LED cross-builds. No hardware, Windows device or microphone proof.",
+  "commit": "2dbb9e33868d4231369ed6058e4ce3fda649968e",
+  "run_id": 52889128519,
+  "run_url": "https://github.com/NopantsNobra/carefree-box/actions/runs/52889128519",
   "jobs": [
     {
-      "id": 163728457770,
-      "name": "circuit-simulation",
-      "status": "completed",
-      "conclusion": "success",
-      "active": []
-    },
-    {
-      "id": 163728457979,
-      "name": "host (ubuntu-latest)",
-      "status": "completed",
-      "conclusion": "success",
-      "active": []
-    },
-    {
-      "id": 163728458006,
       "name": "virtual-bench",
+      "id": 163736557137,
       "status": "completed",
       "conclusion": "success",
-      "active": []
+      "detail": []
     },
     {
-      "id": 163728458082,
+      "name": "host (ubuntu-latest)",
+      "id": 163736557353,
+      "status": "completed",
+      "conclusion": "success",
+      "detail": []
+    },
+    {
       "name": "pico-build",
+      "id": 163736557428,
       "status": "completed",
       "conclusion": "success",
-      "active": []
+      "detail": []
     },
     {
-      "id": 163728458102,
-      "name": "portable-firmware",
-      "status": "completed",
-      "conclusion": "success",
-      "active": []
-    },
-    {
-      "id": 163728458179,
       "name": "host (windows-latest)",
+      "id": 163736557443,
       "status": "completed",
       "conclusion": "success",
-      "active": []
+      "detail": []
+    },
+    {
+      "name": "portable-firmware",
+      "id": 163736557477,
+      "status": "completed",
+      "conclusion": "success",
+      "detail": []
+    },
+    {
+      "name": "circuit-simulation",
+      "id": 163736557505,
+      "status": "completed",
+      "conclusion": "success",
+      "detail": []
     }
   ],
   "artifacts": [
     {
-      "id": 18298035197,
-      "name": "carefree-box-virtual-bench",
-      "size_in_bytes": 1584,
-      "digest": "sha256:8aad9b9c8055a08b5edf3e536f95167e23ee7987ee1efd58763e3e38972dc690",
-      "expires_at": "2027-03-31T02:29:37Z"
+      "id": 18298840970,
+      "name": "carefree-box-synthetic-uac1-uf2",
+      "size_in_bytes": 33337,
+      "digest": "sha256:c96cbdbf59fbf5f428622c0580e0fad5fc7c054787129dd10b1065af685bca03",
+      "expires_at": "2027-03-31T02:49:06Z"
     },
     {
-      "id": 18297378734,
+      "id": 18298651756,
       "name": "carefree-box-safe-bench-uf2",
       "size_in_bytes": 32065,
-      "digest": "sha256:00620d3dce3e1ed993ac097e601a90dfc1400b970fe41fb0b5e1d186da938708",
-      "expires_at": "2027-03-31T02:29:37Z"
+      "digest": "sha256:88c3558012917d9e98c15874f1e110f9a8c2854df84d446fa23b51bf7e59878c",
+      "expires_at": "2027-03-31T02:49:06Z"
     },
     {
-      "id": 18296982650,
+      "id": 18298117865,
+      "name": "carefree-box-virtual-bench",
+      "size_in_bytes": 1584,
+      "digest": "sha256:269978205aa2a4793ca55f49f690bc1c1eccba77f7bbfb10ffd71483364d672b",
+      "expires_at": "2027-03-31T02:49:06Z"
+    },
+    {
+      "id": 18297254752,
       "name": "carefree-box-circuit-simulation",
       "size_in_bytes": 4165,
-      "digest": "sha256:8f5759c6911aa4229c9879de49ff51f473e56d89462fb505fafe8ddd3756dfd3",
-      "expires_at": "2027-03-31T02:29:37Z"
+      "digest": "sha256:7ed3f25e8aef76fa78d406a1b134e47893a5251c698922da371553b1e8406108",
+      "expires_at": "2027-03-31T02:49:06Z"
     }
   ]
 }

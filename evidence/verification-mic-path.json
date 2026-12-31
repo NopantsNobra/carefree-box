@@ -1,0 +1,79 @@
+{
+  "evidence_level": "circuit_behavioral_simulation",
+  "engine": "stdout ** ngspice-44.2 shared library",
+  "scope": "SEN0526 switched rail only. Not IC ramp behavior, audio or hardware proof.",
+  "off_limit_mV_strict": 100,
+  "cases": [
+    {
+      "ohm": 1000,
+      "runs": 108,
+      "fails": 31,
+      "max_qod_5ms_mV": 3.423,
+      "max_loss_40ms_mV": 260.78,
+      "max_start_mA": 25.943,
+      "min_on_V": 3.13438,
+      "bleed_at_3V3_mA": 3.3,
+      "worst_case": {
+        "factor": 1.01,
+        "vin": 3.465,
+        "uF": 13,
+        "lost": true,
+        "uA": 100
+      }
+    },
+    {
+      "ohm": 680,
+      "runs": 108,
+      "fails": 5,
+      "max_qod_5ms_mV": 3.364,
+      "max_loss_40ms_mV": 107.14,
+      "max_start_mA": 27.586,
+      "min_on_V": 3.13415,
+      "bleed_at_3V3_mA": 4.853,
+      "worst_case": {
+        "factor": 1.01,
+        "vin": 3.465,
+        "uF": 13,
+        "lost": true,
+        "uA": 100
+      }
+    },
+    {
+      "ohm": 560,
+      "runs": 108,
+      "fails": 0,
+      "max_qod_5ms_mV": 3.326,
+      "max_loss_40ms_mV": 71.337,
+      "max_start_mA": 28.686,
+      "min_on_V": 3.134,
+      "bleed_at_3V3_mA": 5.893,
+      "worst_case": {
+        "factor": 1.01,
+        "vin": 3.465,
+        "uF": 13,
+        "lost": true,
+        "uA": 100
+      }
+    }
+  ],
+  "max_release_budget_V": {
+    "TPS3808G33": 3.19395,
+    "TPS3808G30": 2.90265
+  },
+  "permitted_states_U_M_D_OK_Qr_Qf_VALID_PG": [
+    [
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  ],
+  "unresolved": [
+    "Main 3V3 G33 supervision may inhibit startup at low input",
+    "Physical ramps, timing, faults, leakage and acoustic tests required"
+  ]
+}

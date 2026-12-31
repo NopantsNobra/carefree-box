@@ -1,0 +1,26 @@
+{
+  "scope": "Envelope study in mm, NOT production dimensions or tooling",
+  "cadquery": "2.7.0",
+  "checked_pairs": 496,
+  "clashes": 0,
+  "clearance_mm": {
+    "switch_adjacent": 6.0,
+    "led_adjacent": 4.838,
+    "switch_to_led": 4.0,
+    "switch_to_mcu": 4.0,
+    "switch_to_logic": 4.0,
+    "mic_to_light": 17.762
+  },
+  "rejected_substitutes": {
+    "led_14_gap_mm": 2.838,
+    "tool_24_gap_mm": 2.0,
+    "mcu_stack_15_clash_mm3": 356.5,
+    "plug_24_clash_mm3": 48.0
+  },
+  "step_roundtrip_solids": 32,
+  "envelope_mm": [
+    148.0,
+    88.0,
+    58.0
+  ]
+}
