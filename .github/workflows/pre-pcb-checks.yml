@@ -63,10 +63,23 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y gcc-arm-none-eabi libnewlib-arm-none-eabi libstdc++-arm-none-eabi-newlib cmake ninja-build
       - name: Fetch pinned Pico SDK
         run: git clone --branch 2.1.1 --depth 1 --recurse-submodules --shallow-submodules https://github.com/raspberrypi/pico-sdk.git "$RUNNER_TEMP/pico-sdk"
+      - name: Exercise TinyUSB CDC and synthetic UAC1 against a virtual device controller
+        run: sh scripts/test_usb.sh "$RUNNER_TEMP/pico-sdk/lib/tinyusb"
       - name: Build safe GPIO/CDC firmware (LED power and microphone disabled)
         run: |
           cmake -S firmware -B firmware/build -G Ninja -DPICO_SDK_PATH="$RUNNER_TEMP/pico-sdk" -DDBX_BENCH_LED_ENABLE=OFF
           cmake --build firmware/build
+      - name: Build isolated synthetic audio, with physical microphone and LED off
+        run: |
+          cmake -S firmware -B firmware/build-synth -G Ninja -DPICO_SDK_PATH="$RUNNER_TEMP/pico-sdk" -DDBX_UAC_SYNTH=ON
+          cmake --build firmware/build-synth
+          arm-none-eabi-size firmware/build-synth/carefree_box.elf
+          cp firmware/build-synth/carefree_box.uf2 "$RUNNER_TEMP/carefree_box_synth_only.uf2"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: carefree-box-synthetic-uac1-uf2
+          path: ${{ runner.temp }}/carefree_box_synth_only.uf2
+          if-no-files-found: error
       - name: Compile opt-in LED bench variant (not distributed)
         run: |
           cmake -S firmware -B firmware/build-led -G Ninja -DPICO_SDK_PATH="$RUNNER_TEMP/pico-sdk" -DDBX_BENCH_LED_ENABLE=ON

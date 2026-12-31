@@ -1,0 +1,16 @@
+; Assembly/timing probe only. No code claims an SM or drives GPIO18..20.
+; side-set bit 0 = SCK, bit 1 = WS. Shift left with 32-bit autopush.
+.program dbx_i2s_probe
+.side_set 2
+.wrap_target
+    set x, 30          side 0
+left:
+    in pins, 1         side 1
+    jmp x-- left       side 0
+    in pins, 1         side 1
+    set x, 30          side 2
+right:
+    in pins, 1         side 3
+    jmp x-- right      side 2
+    in pins, 1         side 3
+.wrap

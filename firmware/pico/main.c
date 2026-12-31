@@ -9,6 +9,9 @@
 #include "dbx_core.h"
 #include "dbx_wire.h"
 #include "ws2812.pio.h"
+#if DBX_UAC_SYNTH
+#include "dbx_uac.h"
+#endif
 #define SW1_UP 2u
 #define SW1_DOWN 3u
 #define SW1_MID 16u
@@ -145,6 +148,12 @@ int main(void){
                 dbx_task_state(&core,true,false);
             }else dbx_task_state(&core,false,true);
         }
-        light_tick(now);sleep_ms(1);
+        light_tick(now);
+#if DBX_UAC_SYNTH
+        dbx_uac_task(core.mic_ok);
+        sleep_us(100);
+#else
+        sleep_ms(1);
+#endif
     }
 }
