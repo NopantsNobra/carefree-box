@@ -24,9 +24,11 @@ def build(out):
         photo=subprocess.check_output(['convert',str(out/(c+'.png')),'-resize','1380x','-quality','90','jpg:-'])
         data[c]=dict(dim=v['envelope_mm'],glb=enc(mesh),photo='data:image/jpeg;base64,'+enc(photo))
     html=(root/'viewer.html').read_text().replace('/*DATA*/',json.dumps(data))
+    for marker,path in [('RIG',root.parent/'rethink/model.js'),('PANEL',root/'control.js'),('INTERACT',root/'interact.js')]:
+        html=html.replace('/*'+marker+'*/',path.read_text(encoding='utf-8'))
     (out/'forms.html').write_text(html,encoding='utf-8')
     with ZipFile(out/'models.zip','w',ZIP_DEFLATED,compresslevel=8) as z:
-        for c in 'ABC':
+        for c in 'FABC':
             for ext in ('.glb','.step','.png'):
                 z.write(out/(c+ext),c+ext)
         z.write(out/'checks.json','checks.json')

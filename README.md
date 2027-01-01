@@ -1,12 +1,14 @@
 # 随盒 · Carefree Box
 
+> **2027-01-01 选定 F 为主设计方向。** [外形、三维试用与结构验证](form/README.md)。下载 [外观构建](https://github.com/NopantsNobra/carefree-box/actions/workflows/form.yml) 的 carefree-form-study，打开 forms.html 并选择「试用 F」。A/B/C 仍可对比。当前只确认布局方向，继续零采购。
+
 > **2026-12-31 重新立项评估，全部硬件暂停采购。** 旧清单、设计决定和测试仅作对照。需求评估、交互试用、软硬件模拟和逐项采购必要性论证完成前，连首块主控也不买。进入 [零采购试用台](rethink/index.html)。
 
 **[独立评估、P0–P3、硬件对照及采购论证](rethink/README.md)** · [联合验证结果](evidence/verification-rethink.json)
 
 下载仓库后直接打开 `rethink/index.html`，也可从 [试用版构建](https://github.com/NopantsNobra/carefree-box/actions/workflows/zero-buy.yml) 下载试用台与带预算试算的离线评估报告。
 
-**[三种桌面外形与 3D 模型](form/README.md)** · [外观预览构建](https://github.com/NopantsNobra/carefree-box/actions/workflows/form.yml) · 仅供比较，不用于开孔或制板。
+**[F 主方案 · 拨杆、双键与旋钮](form/README.md)** · [外观预览构建](https://github.com/NopantsNobra/carefree-box/actions/workflows/form.yml) · 仅供比较，不用于开孔或制板。
 
 真实需求手记与练习分别统计。优先试已有键盘，盲操或物理断麦确有必要时再单独论证。任何模拟结果均不会自动批准采购。
 

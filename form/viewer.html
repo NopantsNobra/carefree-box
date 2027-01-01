@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>随盒 · 三种桌面形态</title>
+<title>随盒 F · 设计与试用</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f5f4ee;color:#1c302e;font:15px/1.6 system-ui,"PingFang SC","Microsoft Yahei",sans-serif}main{width:min(1190px,94%);margin:auto}
 header,.line,nav,.toolbar,.swatch{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
@@ -28,18 +28,58 @@ nav img{width:32%;border-radius:7px;display:block}nav small{display:block;font-w
 i{width:13px;height:13px;display:inline-block;border-radius:50%;background:var(--col);border:1px solid #c1c6bf}
 footer{margin:25px 0 30px;color:#57675f;font-size:13px;border-top:1px solid #c7cfc5;padding-top:16px}
 @media(max-width:840px){.grid{display:flex;flex-direction:column;gap:16px;align-items:stretch}nav{order:-1;margin:0 0 12px;gap:6px}nav button{font-size:13px;display:block;text-align:center;padding:4px}nav img{width:100%;margin-bottom:5px}nav small{display:none}header{padding:12px 0;margin-bottom:10px}.logo small{display:none}.toolbar button{font-size:13px;padding:6px 9px}main{display:flex;flex-direction:column}header{order:-2}dl{margin:13px 0}#hint{font-size:12px}}
+[hidden]{display:none!important}
+nav{grid-template-columns:repeat(4,1fr)}
+#try{font-weight:bold;background:#194c44;color:white;border-color:#194c44}
+#try.on{background:#ff9557;color:#2d2721;border-color:#ff9557}
+#status{background:#16302e;color:#effbf2;padding:12px 14px;border-radius:12px;margin:7px 0 12px;min-height:74px}
+#status b{color:#ffc198;font-size:17px;display:block}
+#status div{font-size:13px}
+.pair,.trio{display:grid;gap:6px;margin:6px 0;grid-template-columns:repeat(2,1fr)}
+.trio{grid-template-columns:repeat(3,1fr)}
+#consoleF button{padding:7px 3px;font-size:14px;touch-action:manipulation}
+#consoleF button.tangerine{background:#ff935b;color:#302318;border-color:#ff935b}
+#readout{font-size:14px;margin-top:11px}
+#readout div{display:flex;justify-content:space-between;align-items:center;gap:6px;border-bottom:1px solid #d8ded7;padding:4px 0}
+#readout span{color:#58716a}
+#readout b{font-weight:550}
+#faults{margin-top:10px;font-size:14px}
+#faults summary{cursor:pointer;color:#225c54}
+#faults .line{margin:10px 0}
+select{font:inherit;background:#fffef9;color:inherit;border:1px solid #c7cfc5;border-radius:6px;padding:6px}
+.fine{font-size:13px;color:#5e655d}
+#hits{position:absolute;inset:0;touch-action:none;user-select:none}
+#hits button{position:absolute;transform:translate(-50%,-50%);background:transparent;border:2px solid transparent;padding:0;touch-action:none;-webkit-touch-callout:none;user-select:none}
+#hits button:hover,#hits button:focus-visible{border-color:#ffbb87;background:#f8f6ea20}
+#hits [data-pos]{width:21%;height:13%;left:22%}
+#hits [data-pos=off]{top:29%}#hits [data-pos=arm]{top:42%}#hits [data-pos=cut]{top:55%}
+#hits [data-fn=white],#hits [data-fn=orange]{width:14%;height:18%;left:44%}
+#hits [data-fn=orange]{top:36.5%}#hits [data-fn=white]{top:55.5%}
+#hits [data-fn=dial]{width:27%;height:35%;left:70.8%;top:43.1%;border-radius:50%;cursor:ew-resize}
+#badge{position:absolute;bottom:5%;left:50%;transform:translateX(-50%);background:#162b29ed;color:#f5ead9;padding:6px 15px;border-radius:9px;white-space:nowrap;font-size:14px;pointer-events:none}
+@media(max-width:840px){nav button{font-size:12px}#try{font-size:14px;padding:6px 11px}#edition{display:none}#mode{font-size:11px;left:9px;top:7px;padding:4px 9px}#badge{font-size:12px;padding:4px 10px}#consoleF button{min-height:40px}}
 </style>
 <main>
-<header><b class="logo">随盒 <small>CAREFREE BOX &nbsp; / &nbsp; FORM STUDIES</small></b><small>外观研究　01　·　离线版</small></header>
+<header><b class="logo">随盒 <small>CAREFREE BOX &nbsp; / &nbsp; FORM STUDIES</small></b><div class="line"><small id="edition">F　/　01　·　离线原型</small><button id="try" aria-pressed="false">试用 F</button></div></header>
 <div class="grid">
 <section>
-<figure><img id="shot" alt="外观渲染"><canvas id="orbit" hidden aria-label="拖动三维模型以旋转视角"></canvas><span id="mode">材质效果</span></figure>
+<figure><img id="shot" alt="外观渲染"><canvas id="orbit" hidden aria-label="拖动三维模型以旋转视角"></canvas><span id="mode">材质效果</span><div id="hits" hidden>
+ <button data-pos="off" aria-label="上位禁止"></button>
+ <button data-pos="arm" aria-label="中位申请许可"></button>
+ <button data-pos="cut" aria-label="下位禁止"></button>
+ <button data-fn="orange" aria-label="切换会议静音"></button>
+ <button data-fn="white" aria-label="离席或恢复，长按静音"></button>
+ <button data-fn="dial" aria-label="旋钮，左右拖动、单击或长按"></button>
+</div>
+<div id="badge" hidden></div>
+</figure>
 <div class="toolbar" id="views">
 <button data-v="photo" class="on">效果图</button><button data-v="home">3D 旋转</button><button data-v="up">顶</button><button data-v="front">前</button><button data-v="back">后</button><button data-v="side">侧</button><button data-v="under">底</button>
 <button data-v="scale" aria-pressed="false">同尺度</button></div>
 <p id="hint">拖动看背面和底部，滚轮缩放。开启同尺度后切换款式，比较实际大小。</p>
 </section>
 <aside>
+<div id="overview">
 <small id="kicker"></small><h1 id="title"></h1>
 <p id="summary"></p>
 <dl><div><dt>宽 × 深 × 高</dt><dd class="num" id="size"></dd></div>
@@ -49,24 +89,42 @@ footer{margin:25px 0 30px;color:#57675f;font-size:13px;border-top:1px solid #c7c
 <div class="swatch" id="paints">试色
 <button data-p="auto" class="on">原色</button><button data-p="ivory"><i style="--col:#e6e2d7"></i>米白</button><button data-p="pine"><i style="--col:#234846"></i>松绿</button><button data-p="ink"><i style="--col:#393b41"></i>石墨</button></div>
 <p id="risk"><strong>纸样先试</strong><span id="test"></span></p>
+</div>
+<div id="consoleF" hidden>
+ <small>F　/　模拟电脑　·　不访问硬件</small>
+ <div id="status" role="status"></div>
+ <div class="trio"><button data-pos="off">上 · OFF</button><button data-pos="arm">中 · ARM</button><button data-pos="cut">下 · CUT</button></div>
+ <div class="pair"><button data-fn="orange" class="tangerine">会议静音</button><button data-fn="white">离席 / 恢复</button></div>
+ <div class="trio"><button data-fn="less">−</button><button data-fn="dial">按旋钮</button><button data-fn="more">＋</button></div>
+ <div class="pair"><button data-fn="sound">长按白键</button><button data-fn="cast">长按旋钮</button></div>
+ <div id="readout"></div>
+ <details id="faults"><summary>断线与故障模拟</summary>
+ <div class="line"><select id="fault" aria-label="选择故障"><option value="ok">无故障</option><option value="open">拨杆断线</option><option value="conflict">触点冲突</option><option value="heart">心跳丢失</option><option value="power">电源无效</option></select><label><input id="monitor" type="checkbox" checked>有外屏</label></div>
+ <div class="pair"><button id="link">断开电脑</button><button id="sync">读回状态</button></div></details>
+ <p class="fine">只有中位可申请模拟许可。两端均禁止。会议静音单独控制，物理断麦尚未验证。</p>
+</div>
 </aside>
 </div>
 <nav aria-label="选择外形">
+<button data-id="F"><img alt=""><span>F　混合款<small>132 × 80 × 54 mm 内</small></span></button>
 <button data-id="A"><img alt=""><span>A　五拨杆<small>148 × 88 × 58 mm</small></span></button>
 <button data-id="B"><img alt=""><span>B　三键<small>102 × 76 × 28.5 mm</small></span></button>
 <button data-id="C"><img alt=""><span>C　双键旋钮<small>102 × 76 × 38 mm</small></span></button>
 </nav>
 <footer>每款均以同一份 CAD 几何生成。效果图呈现材质意向，3D 视图使用简化光照。出线预留 20 mm，弯折需另留空间。外形研究未选定器件，不能直接加工。图标、光环和配色不代表实际状态或物理断麦。页面不访问硬件。</footer>
 </main>
+<script>/*RIG*/</script>
+<script>/*PANEL*/</script>
 <script>
 const data=/*DATA*/;
 const info={
+ F:['F   /   01    ·    主方案','一杆、双键和旋钮','左侧拨杆控制麦克风许可，中间橙键切换会议静音，白键负责离席与恢复。右侧旋钮调音量，按下控制播放，长按进入投影。','6° 斜面。38 mm 旋钮，外圈为装饰。机身高度按最高采样值向上取整。','两键净距 8 mm，旋钮到最近键帽约 17.7 mm。','先按「试用 F」。从橙键移到拨杆时，手指是否容易误碰？再试试长按旋钮选择投影。'],
  A:['05   /   SWITCHES','五拨杆 · 原型','保留老方案的机械感。正面五根拨杆各占一个位置，顶面留出独立光环。','五根前向拨杆，橙色标记第一位。中位向前伸出 22 mm。','中心距 26 mm，顶环外径约 52 mm。','放在键盘前缘以外，检查手腕会不会碰到拨杆。再从坐姿看，能否分清每一位。'],
  B:['03   /   KEYS','三键 · 直达','最适合作为盲操基准。三个动作排成一行，中间键有一条可以摸到的凸棱。','从左到右为离席、会议静音、恢复。左侧预留模块空间，短线仅为装饰。','18 mm 键帽，中心距 23 mm，净距 5 mm。','闭眼摸到中键，分别按两侧。试着记下误按次数，比较这一排键和手边的键盘。'],
  C:['02 + 01   /   DIAL','双键旋钮 · 调节','把连续调音量交给右手，左侧保留两个独立按键。与三键款共用相同底座，换上盖即可比较布局。','上键会议静音，下键离席。旋转调音量，按下播放或暂停。恢复入口待试。','旋钮直径 38 mm，旋钮与键帽最近约 5.7 mm。','捏住旋钮左侧快转，再按橙色键。若碰键或必须看着才能操作，记录方向，先改布局。']
 };
 const $=id=>document.getElementById(id), canvas=$('orbit'), gl=canvas.getContext('webgl2',{alpha:true,antialias:true});
-let choice='C',paint='auto',view='photo',az=-.42,el=.75,zoom=1,locked=false,drag,program,meshes={};
+let choice='F',paint='auto',view='photo',az=-.42,el=.75,zoom=1,locked=false,drag,program,meshes={};
 const angles={home:[-.42,.75],up:[0,Math.PI/2],front:[0,0],back:[Math.PI,0],side:[Math.PI/2,0],under:[0,-Math.PI/2]};
 function shader(type,src){
  const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);
@@ -79,7 +137,20 @@ function init(){
  layout(location=0) in vec3 p;layout(location=1) in vec3 n;
  uniform mat3 rot;uniform vec2 factor;uniform vec3 centre;
  out vec3 normal;out vec3 pos;
- void main(){pos=p;vec3 a=rot*(p-centre);gl_Position=vec4(a.xy*factor,-a.z*6.,1.);normal=rot*n;}`);
+ uniform float twist;
+ uniform vec3 axis;
+ uniform vec3 pivot;
+ vec3 spin(vec3 v){
+   float c=cos(twist);
+   return v*c+cross(axis,v)*sin(twist)+axis*dot(axis,v)*(1.-c);
+ }
+ void main(){
+   pos=spin(p-pivot)+pivot;
+   vec3 a=rot*(pos-centre);
+   gl_Position=vec4(a.xy*factor,-a.z*6.,1.);
+   normal=rot*spin(n);
+ }
+`);
  shader(gl.FRAGMENT_SHADER,`#version 300 es
  precision highp float;
  in vec3 normal;in vec3 pos;uniform vec3 base;uniform float metal;out vec4 outc;
@@ -107,7 +178,7 @@ function load(id){
  gl.enableVertexAttribArray(0);gl.enableVertexAttribArray(1);
  return {vao,buf,batches:doc.meshes[0].primitives.map(p=>{
    const a=doc.accessors[p.attributes.POSITION],i=doc.accessors[p.indices],mat=doc.materials[p.material],m=mat.pbrMetallicRoughness;
-   return [doc.bufferViews[a.bufferView].byteOffset,doc.bufferViews[i.bufferView].byteOffset,i.count,mat.name,m.baseColorFactor.slice(0,3),m.metallicFactor]})}
+   return [doc.bufferViews[a.bufferView].byteOffset,doc.bufferViews[i.bufferView].byteOffset,i.count,mat.name,m.baseColorFactor.slice(0,3),m.metallicFactor,p.extras?.control]})}
 }
 const palette={pine:[.017,.065,.061],ivory:[.792,.762,.68],ink:[.04,.044,.052]};
 function draw(){
@@ -120,11 +191,16 @@ function draw(){
  gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
  const u=s=>gl.getUniformLocation(program,s),a=Math.cos(az),b=Math.sin(az),c=Math.cos(el),d=Math.sin(el);
  gl.uniformMatrix3fv(u('rot'),false,[a,-b*d,b*c,0,c,d,-b,-a*d,a*c]);
- const z=zoom*2/(locked||choice==='A'?.225:.174);
+ const z=zoom*2/(trying ? .168 : (locked||choice==='A') ? .225 : choice==='F' ? .202 : .174);
  gl.uniform2f(u('factor'),z,z*w/h);
- gl.uniform3f(u('centre'),0,choice==='A'?.029:choice==='C'?.019:.014,choice==='A'?.011:0);
- for(const [at,offset,count,name,col,metal] of m.batches){
+ gl.uniform3f(u('centre'),0,choice==='F' ? .022 : choice==='A' ? .029 : choice==='C' ? .019 : .014,choice==='A'?.011:0);
+ for(const [at,offset,count,name,col,metal,part] of m.batches){
+   const lever=part==='lever';
+   gl.uniform3fv(u('axis'),lever?[1,0,0]:[0,.9945219,.1045285]);
+   gl.uniform3fv(u('pivot'),lever?[-.045,.03497261,.00052264]:[.035,.030,0]);
+   gl.uniform1f(u('twist'),trying?(lever?angle():part==='dial'?-panel.rotation:0)*Math.PI/180:0);
    let tone=col;
+   if(part==='print'&&paint==='ivory'&&name!=='orange')tone=palette.ink;
    if(paint!=='auto'&&(name==='teal'||name==='shell'))tone=palette[paint];
    gl.vertexAttribPointer(0,3,gl.FLOAT,false,24,at);
    gl.vertexAttribPointer(1,3,gl.FLOAT,false,24,at+12);
@@ -149,13 +225,13 @@ function show(next,reset=true){
 }
 function choose(id){
  choice=id;
- const row=info[id],dim=data[id].dim;
+ const row=info[id],dim=data[id].dim.map(Math.ceil);
  ['kicker','title','summary','layout','gaps','test'].forEach((k,i)=>$(k).textContent=row[i]);
  $('size').textContent=dim.join(' × ')+' mm';$('depth').textContent=(dim[1]+20)+' mm';
  $('shot').src=data[id].photo;$('shot').alt=row[1];mark('id',id);show(view,false)
 }
 for(const b of document.querySelectorAll('[data-id]')){
- b.querySelector('img').src=data[b.dataset.id].photo;b.onclick=()=>choose(b.dataset.id)
+ b.querySelector('img').src=data[b.dataset.id].photo;b.onclick=()=>{if(trying)toggleTest(false);choose(b.dataset.id)}
 }
 for(const b of document.querySelectorAll('[data-v]'))b.onclick=()=>{
  const v=b.dataset.v;
@@ -168,20 +244,21 @@ for(const b of document.querySelectorAll('[data-p]'))b.onclick=()=>{
 if(gl){
  init();
  const f=document.querySelector('figure');f.style.touchAction='none';
- f.onpointerdown=e=>{if(e.button!==0)return;drag=[e.clientX,e.clientY,az,el];f.setPointerCapture(e.pointerId)};
+ f.onpointerdown=e=>{if(trying||e.button!==0)return;drag=[e.clientX,e.clientY,az,el];f.setPointerCapture(e.pointerId)};
  f.onpointermove=e=>{
-   if(!drag)return;
+   if(trying||!drag)return;
    const [x,y,a,b]=drag;
    if(view==='photo'&&Math.hypot(x-e.clientX,y-e.clientY)<4)return;
    az=a+(x-e.clientX)*.012;el=Math.max(-1.57,Math.min(1.57,b+(e.clientY-y)*.012));show('home',false)
  };
  f.onlostpointercapture=f.onpointercancel=f.onpointerup=()=>{drag=null};
- f.onwheel=e=>{if(view==='photo')return;e.preventDefault();zoom=Math.min(2.8,Math.max(.68,zoom*Math.exp(-e.deltaY*.001)));draw()};
+ f.onwheel=e=>{if(trying||view==='photo')return;e.preventDefault();zoom=Math.min(2.8,Math.max(.68,zoom*Math.exp(-e.deltaY*.001)));draw()};
  window.onresize=draw
 }else{
  $('views').hidden=true;$('views').style.display=$('paints').style.display='none';
  $('hint').textContent='当前浏览器未开启 WebGL 2，可切换三张效果图。请在支持 WebGL 2 的浏览器中打开，或用模型包里的 GLB。'
 }
+/*INTERACT*/
 choose(choice)
 </script>
 </html>

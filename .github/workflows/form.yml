@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - 'form/**'
+      - 'rethink/model.js'
       - '.github/workflows/form.yml'
 permissions:
   contents: read
@@ -18,11 +19,12 @@ jobs:
           python-version: '3.12'
       - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends blender imagemagick fonts-open-sans fonts-noto-cjk
       - run: python -m pip install cadquery==2.7.0 playwright
+      - run: node form/test_control.js
       - name: Check exterior solids and re-import STEP
         run: python form/model.py "$RUNNER_TEMP/forms"
       - name: Make lightweight previews and GLBs
         run: |
-          for model in A B C; do
+          for model in F A B C; do
             blender -b --python-exit-code 1 -P form/studio.py -- "$RUNNER_TEMP/forms" "$model" 800 8
           done
           python form/pack.py "$RUNNER_TEMP/forms"
@@ -38,4 +40,5 @@ jobs:
             ${{ runner.temp }}/forms/checks.json
             ${{ runner.temp }}/forms/orbit*.png
             ${{ runner.temp }}/forms/photo*.png
+            ${{ runner.temp }}/forms/test*.png
           retention-days: 14

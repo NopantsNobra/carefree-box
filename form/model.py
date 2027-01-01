@@ -12,7 +12,7 @@ COLORS = dict(shell='e6e2d7', frost='f7f5ed', teal='234846', dark='263334',
               rim='dfded4', lens='98ffdd', dim='566061', silver='bac4c4')
 LIMIT = (150,90,60)
 TARGET = dict(A=(148,88,58), B=(102,76,28.5), C=(102,76,38))
-PORT = {'A':-31,'B':-34.5,'C':-34.5}
+PORT = {'A':-31,'B':-34.5,'C':-34.5,'F':12}
 
 def block(x,y,z,w,d,h,r=0,edge=0):
     p=cq.Workplane('XY').box(w,d,h,centered=(True,True,False))
@@ -31,6 +31,94 @@ def disk(x,y,z,r,h,edge=0):
 def face(shape,x,y,z):
     return shape.rotate((0,0,0),(1,0,0),90).translate((x,y,z))
 
+# F dimensions are provisional millimetres. Coordinates below refer to the deck,
+# not the floor projection. Only the lid slopes. The rear port stays horizontal.
+F_TILT=6
+F_HEIGHT=30
+F_SWITCH=-45
+F_DIAL=35
+F_KEY=-10
+
+def deck(s):
+    return s.rotate((0,0,0),(1,0,0),F_TILT).translate((0,0,F_HEIGHT))
+
+def sloping_shell():
+    def trim(w,d,r,z,offset):
+        blank=block(0,0,z,w,d,46,r)
+        return blank.cut(deck(block(0,0,offset,200,160,60)))
+    outer=trim(132,80,10,4.7,0)
+    edges=[e for e in outer.Edges() if e.BoundingBox().zmin>20 or e.BoundingBox().zmax<5]
+    return outer.fillet(1.75,edges).cut(trim(128,76,8,3,-2.4))
+
+def hybrid(cover,add):
+    # One lever on the left. Spindle is separate from the fixed socket.
+    x=F_SWITCH
+    cover=cover.cut(deck(disk(x,0,-5,4,7)))
+    def top(name,part,mat):
+        add(name,deck(part),mat)
+    top('seal',disk(x,0,0,9,.9,.3).cut(disk(x,0,-1,3,4)),'seam')
+    top('bezel',disk(x,0,.9,7.8,2.4,.38).cut(disk(x,0,0,3.4,5)),'aluminium')
+    top('socket',disk(x,0,3.3,6,1.7,.36).cut(disk(x,0,2,3.3,5)),'dark')
+    top('stem',disk(x,0,3.5,2,10,.18),'silver')
+    top('toggle',disk(x,0,13.5,3.7,9.5,1.25),'frost')
+    for i,y in enumerate([-13,13]):
+        cover=cover.cut(deck(block(F_KEY,y,-5,20,20,8,4)))
+        top('well%d'%i,block(F_KEY,y,-3,19.9,19.9,1.65,3.96,.16),'seam')
+        top('key%d'%i,block(F_KEY,y,-1.35,18,18,5.35,3.25,1.35),'orange' if i else 'frost')
+    top('ridge',block(F_KEY,7.2,4,5.5,1,.5,.49,.22),'orange')
+    cover=cover.cut(deck(disk(F_DIAL,0,-5,4.2,8)))
+    top('dial_base',disk(F_DIAL,0,0,22,1.2,.44),'seam')
+    top('passive_trim',disk(F_DIAL,0,1.2,21.2,.4,.15).cut(disk(F_DIAL,0,1,20.25,1)),'rim')
+    top('dial_neck',disk(F_DIAL,0,1.2,16,.8,.2),'orange')
+    top('grip',fluted(F_DIAL,2),'aluminium')
+    top('crown',disk(F_DIAL,0,12.4,18.61,1.6,.58),'rim')
+    return cover
+
+def fluted(x,z):
+    outline=[]
+    for i in range(96):
+        for a,rad in [(0,19),(.46,19),(.72,18.62)]:
+            angle=math.tau*(i+a)/96
+            outline.append((x+math.cos(angle)*rad,math.sin(angle)*rad))
+    grip=cq.Workplane('XY').polyline(outline).close().extrude(10.4).val()
+    return grip.translate((0,0,z))
+
+def check_hybrid(S,clashes):
+    # Only body envelopes; contacts, harness, mounting posts are not included.
+    proxies={'board':block(12,10.5,5,21,51,13),
+             'switch':deck(block(F_SWITCH,0,-23,18,24,20.5)),
+             'encoder':deck(block(F_DIAL,0,-20,20,20,17.5)),
+             'lower':deck(block(F_KEY,-13,-19.5,18,18,16.5)),
+             'upper':deck(block(F_KEY,13,-19.5,18,18,16.5))}
+    for k,a in proxies.items():
+        for n,b in S.items():
+            assert not clashes(a,b),(k,n)
+    for k,n in combinations(proxies,2):
+        assert not clashes(proxies[k],proxies[n]),(k,n)
+    # Mechanical observations along the requested throw, not position sensing.
+    pivot=deck(cq.Vertex.makeVertex(F_SWITCH,0,5)).Center().toTuple()
+    end=tuple(x+d for x,d in zip(pivot,(1,0,0)))
+    heights=[]
+    for angle in range(-24,25,3):
+        for name in ('stem','toggle'):
+            moving=S[name].rotate(pivot,end,angle)
+            if name=='toggle':
+                heights.append(moving.BoundingBox().zmax)
+            for k,t in S.items():
+                if k not in ('stem','toggle'):
+                    assert not clashes(moving,t),(name,angle,k)
+    assert max(heights)<54
+    # A larger controller would hit the two key bodies. Confirm the detector.
+    oversized=block(12,10.5,5,30,51,13)
+    assert clashes(oversized,proxies['upper'])
+    return dict(tilt_deg=F_TILT, lever_samples=len(heights),
+                highest_sample_mm=round(max(heights),2),
+                interior_proxies=len(proxies), rejected_board_width_mm=30,
+                board_to_key_body_mm=round(proxies['board'].distance(proxies['upper']),2),
+                key_gap_mm=round(S['key0'].distance(S['key1']),2),
+                dial_to_key_mm=round(min(S['grip'].distance(S[k]) for k in ('key0','key1')),2))
+
+
 def case(code):
     parts={}
     def add(name,shape,mat):
@@ -38,16 +126,17 @@ def case(code):
         parts[name]=(shape,mat)
     classic=code=='A'
     w,d,h=(148,66,58) if classic else (102,76,24)
+    if code=='F': w,d,h=132,80,30
     rear=d/2
     r=7 if classic else 10
-    base='dark' if code!='C' else 'seam'
-    body='teal' if code=='C' else 'shell'
+    base='dark' if code not in 'CF' else 'seam'
+    body='teal' if code in 'CF' else 'shell'
     px=PORT[code]
     for i,(a,b) in enumerate([(-1,-1),(-1,1),(1,-1),(1,1)]):
         add('foot%d'%i, disk(a*(w/2-11),b*(rear-10),0,4.5,1,.32),'pad')
     add('bottom',block(0,0,1,w-1,d-1,3,r-.5,.7),base)
     add('joint',block(0,0,4,w-2,d-2,.7,r-1),'seam')
-    cover=block(0,0,4.7,w,d,h-4.7,r,1.85).cut(block(0,0,3,w-4,d-4,h-5.2,r-2))
+    cover=sloping_shell() if code=='F' else block(0,0,4.7,w,d,h-4.7,r,1.85).cut(block(0,0,3,w-4,d-4,h-5.2,r-2))
     aperture=face(block(0,0,0,21,13.5,5,2.3),px,rear+1,11.5)
     cover=cover.cut(aperture)
     # Opening and inset represent tool access, not a USB connector footprint.
@@ -56,7 +145,9 @@ def case(code):
     add('port_trim',insert,base)
     add('port_shadow',face(block(0,0,0,9.95,4.15,.4,2),px,rear-2.6,11.5),'seam')
     add('tongue',face(block(0,0,0,7.6,.9,1.25,.44,.15),px,rear-1.35,11.5),'dim')
-    if classic:
+    if code=='F':
+        cover=hybrid(cover,add)
+    elif classic:
         panel=face(block(0,0,0,132,39,.85,4,.32),0,-33,30)
         for i,x in enumerate([-52,-26,0,26,52]):
             hole=face(disk(0,0,0,3.9,7),x,-29,30)
@@ -93,13 +184,7 @@ def case(code):
             add('dial_base',disk(23,0,24,21.6,1.2,.42),'seam')
             add('dial_neck',disk(23,0,25.2,16,.8,.2),'orange')
             # Straight flutes, nominal major diameter 38.
-            outline=[]
-            for i in range(96):
-                for a,rad in [(0,19),(.46,19),(.72,18.62)]:
-                    angle=math.tau*(i+a)/96
-                    outline.append((23+math.cos(angle)*rad,math.sin(angle)*rad))
-            flutes=cq.Workplane('XY').polyline(outline).close().extrude(10.4).val()
-            add('grip',flutes.translate((0,0,26)),'aluminium')
+            add('grip',fluted(23,26),'aluminium')
             add('crown',disk(23,0,36.4,18.61,1.6,.58),'rim')
     add('cover',cover,body)
     return parts
@@ -111,10 +196,17 @@ def measure(code,parts):
                 min(getattr(b,axis+'min') for b in boxes.values()),3) for axis in 'xyz']
     assert all(a<=b for a,b in zip(span,LIMIT)),span
     # Tactile ridge included in the key height.
-    assert span==list(TARGET[code]),span
+    if code=='F':
+        assert span[:2]==[132,80] and 53<=span[2]<54,span
+    else:
+        assert span==list(TARGET[code]),span
+    def bbox(s):
+        if s not in boxes:
+            boxes[s]=s.BoundingBox()
+        return boxes[s]
     def clashes(a,b):
-        u=boxes.get(a) or a.BoundingBox()
-        v=boxes.get(b) or b.BoundingBox()
+        u=bbox(a)
+        v=bbox(b)
         for axis in 'xyz':
             if (getattr(u,axis+'max')<=getattr(v,axis+'min')+1e-6 or
                 getattr(v,axis+'max')<=getattr(u,axis+'min')+1e-6):
@@ -123,10 +215,12 @@ def measure(code,parts):
     for (k,a),(n,b) in combinations(shapes.items(),2):
         assert not clashes(a,b),(code,k,n)
     # 20 mm behind the rear face, only for a straight exit.
-    plug=block(PORT[code],(33 if code=='A' else 38)+10,5.5,19,20,12)
+    plug=block(PORT[code],(33 if code=='A' else 40 if code=='F' else 38)+10,5.5,19,20,12)
     assert not any(clashes(plug,s) for s in shapes.values())
     checks={}
-    if code!='A':
+    if code=='F':
+        checks=check_hybrid(shapes,clashes)
+    elif code!='A':
         module=block(-34.5,8.5,5,21,51,13)
         assert not any(clashes(module,s) for s in shapes.values())
         # A possible push switch body, centred, excludes pins and the harness.
@@ -167,5 +261,5 @@ def export(folder,code):
 if __name__=='__main__':
     out=Path(sys.argv[1])
     out.mkdir(exist_ok=True,parents=True)
-    data={c:export(out,c) for c in 'ABC'}
+    data={c:export(out,c) for c in 'FABC'}
     (out/'checks.json').write_text(json.dumps(data,indent=2)+'\n')

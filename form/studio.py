@@ -111,9 +111,9 @@ def ink(points,m='dark',r=.36):
     # Printed stripes lie on the surface, even for thick graphics.
     o.scale.z=.012
     o.location.z=points[0][2]*.01*(1-o.scale.z)
-def sym(x,y,kind):
+def sym(x,y,kind,height=28):
     def line(pts):
-        ink([(x+u,y+v+.6,28.015) for u,v in pts],'seam',.39)
+        ink([(x+u,y+v+.6,height+.015) for u,v in pts],'seam',.39)
     if kind=='away':
         line([(1,-3.9),(-4,-3.9),(-4,3.9),(1,3.9)])
         line([(-1.4,0),(4,0)])
@@ -142,6 +142,37 @@ if code=='A':
         ink([(6+cos(a)*r,sin(a)*r,58.015) for r in [18.5,20]],'dim',.23)
     for x in [4.4,7.6]:
         ink([(x,-2.6,58.02),(x,2.6,58.02)],'frost',.85)
+elif code=='F':
+    # Printed marks lie in the sloping face plane, just above the relevant part.
+    from mathutils import Matrix
+    brand(-34,30,0.025,'frost')
+    label('F    /    01',8,30,.025,3.05,'frost')
+    label('PRIVACY',-45,-26,.024,3,'frost')
+    label('OFF',-59,10,.024,2.65,'frost')
+    label('CUT',-59,-10,.024,2.65,'frost')
+    label('ARM',-59,0,.024,2.6,'frost')
+    for y in [-10,0,10]:
+        ink([(-35,y,.024),(-32 if y==0 else -33,y,.024)],'orange' if y==0 else 'rim',.4)
+    ink([(-26,-23,.024),(-26,22,.024)],'dim',.18)
+    sym(-10,-13,'away',4)
+    sym(-10,13,'mic',4)
+    ink([(35,11,14.02),(35,16.5,14.02)],'orange',.8)
+    for i in range(21):
+        a=radians(-40+i*13)
+        ink([(35+cos(a)*r,sin(a)*r,.022) for r in (24,26.3 if i%5==0 else 25.15)],'frost',.18)
+    label('MEDIA   /   CAST',35,-28,.025,2.8,'frost')
+    bpy.context.view_layer.update()
+    deck=Matrix.Translation((0,0,.30)) @ Matrix.Rotation(radians(6),4,'X')
+    for o in scene.objects:
+        if o.type in ('CURVE','FONT'):
+            if o.type=='CURVE':
+                p=o.data.splines[0].points[0].co
+                if p.z>.1: o.name='pointer'
+                elif p.z>.03: o.name='markkey1' if p.y>0 else 'markkey0'
+                else: o.name='printing'
+            else:
+                o.name='printing'
+            o.matrix_world=deck @ o.matrix_world
 else:
     m='dark' if code=='B' else 'frost'
     brand(-22,27,24.025,m)
@@ -177,7 +208,16 @@ def write_mesh():
         mesh=o.data
         mesh.calc_loop_triangles()
         material=mesh.materials[0].name
-        points,idx,lookup=by_material.setdefault(material,([],[],{}))
+        # Keep movable controls separate without changing the neutral GLB geometry.
+        group=''
+        if code=='F':
+            name=o.name.split('.')[0]
+            if name in ('stem','toggle'):group='lever'
+            elif name in ('grip','crown','pointer'):group='dial'
+            elif name in ('key0','markkey0'):group='white'
+            elif name in ('key1','markkey1','ridge'):group='orange'
+            elif name=='printing':group='print'
+        points,idx,lookup=by_material.setdefault((material,group),([],[],{}))
         if bpy.app.version < (4,1,0):
             mesh.calc_normals_split()
             normals=None
@@ -198,7 +238,7 @@ def write_mesh():
     doc=dict(asset=dict(version='2.0',generator='Carefree Box / Form'),
              scene=0,scenes=[dict(nodes=[0])],nodes=[dict(mesh=0,name='Carefree '+code)],
              meshes=[dict(primitives=[])],materials=[],bufferViews=[],accessors=[])
-    for mat,(verts,idx,_) in by_material.items():
+    for (mat,group),(verts,idx,_) in by_material.items():
         if not idx:continue
         mid=len(doc['materials'])
         doc['materials'].append(dict(name=mat,pbrMetallicRoughness=dict(
@@ -216,7 +256,7 @@ def write_mesh():
              dict(bufferView=view,componentType=5126,count=len(verts),type='VEC3',min=list(map(min,xyz)),max=list(map(max,xyz))),
              dict(bufferView=view,byteOffset=12,componentType=5126,count=len(verts),type='VEC3'),
              dict(bufferView=view+1,componentType=5125,count=len(idx),type='SCALAR')])
-        doc['meshes'][0]['primitives'].append(dict(attributes=dict(POSITION=ai,NORMAL=ai+1),indices=ai+2,material=mid))
+        doc['meshes'][0]['primitives'].append(dict(attributes=dict(POSITION=ai,NORMAL=ai+1),indices=ai+2,material=mid,extras=dict(control=group)))
     doc['buffers']=[dict(byteLength=len(chunks))]
     txt=json.dumps(doc,separators=(',',':')).encode()
     txt+=b' '*((-len(txt))%4)
@@ -226,7 +266,7 @@ write_mesh()
 
 bpy.ops.mesh.primitive_plane_add(size=200,location=(0,0,-.0001))
 bpy.context.object.data.materials.append(paint('backdrop','b1b3ab'))
-target=Vector((0,-.05 if code=='A' else 0,.24 if code=='A' else .116))
+target=Vector((0,-.05 if code=='A' else 0,.24 if code=='A' else .165 if code=='F' else .116))
 def point(o,p):
     o.location=p
     o.rotation_euler=(target-o.location).to_track_quat('-Z','Y').to_euler()
@@ -243,8 +283,8 @@ light((-.6,3,2.2),2,83,(1,.98,.95))
 cam=obj('Camera',bpy.data.cameras.new('Ortho'))
 scene.camera=cam
 cam.data.type='ORTHO'
-cam.data.ortho_scale=2.15 if code=='A' else 1.68
-direction=Vector((-.4 if code=='C' else .48,-1,.79 if code=='A' else .98))
+cam.data.ortho_scale=2.15 if code=='A' else 1.91 if code=='F' else 1.68
+direction=Vector((-.40 if code in 'CF' else .48,-1,.79 if code=='A' else .98))
 point(cam,target+direction*4)
 scene.render.filepath=str(folder/(code+'.png'))
 bpy.ops.render.render(write_still=True)
