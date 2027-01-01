@@ -69,8 +69,11 @@ def solid(name,m,pts,tri):
     bm=bmesh.new()
     bm.from_mesh(mesh)
     bmesh.ops.remove_doubles(bm,verts=list(bm.verts),dist=.0000008)
+    bm.normal_update()
+    face_normal=Vector((0,-sin(radians(6)),cos(radians(6))))
     for f in bm.faces:
-        f.smooth=True
+        # Preserve the planar deck around holes instead of blending into bevels.
+        f.smooth=not (code=='F' and name=='cover' and f.normal.dot(face_normal)>.999999)
     for e in bm.edges:
         e.smooth=e.calc_face_angle(1)<.55
     bm.to_mesh(mesh)

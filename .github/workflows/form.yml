@@ -22,6 +22,7 @@ jobs:
       - run: node form/test_control.js
       - name: Check exterior solids and re-import STEP
         run: python form/model.py "$RUNNER_TEMP/forms"
+      - run: python form/clearance.py "$RUNNER_TEMP/forms"
       - name: Make lightweight previews and GLBs
         run: |
           for model in F A B C; do

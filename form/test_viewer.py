@@ -27,6 +27,11 @@ with sync_playwright() as api:
             controls='#hits ' if graphics else '#consoleF '
             if graphics:
                 assert page.evaluate("['lever','dial'].every(name=>meshes.F.batches.some(b=>b[6]===name))")
+                # Hit the three printed legends themselves, not just DOM button centres.
+                b=page.locator('#orbit').bounding_box()
+                for pos,cy in [('off',.397),('arm',.471),('cut',.545)]:
+                    page.mouse.click(b['x']+b['width']*(.5-59/168),b['y']+b['height']*cy)
+                    assert page.evaluate('panel.pos')==pos
             page.click(controls+'[data-pos=arm]')
             page.wait_for_function("document.querySelector('#readout').innerText.includes('模拟许可')")
             page.click(controls+'[data-fn=orange]')

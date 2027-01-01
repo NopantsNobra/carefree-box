@@ -32,6 +32,8 @@ def build(out):
             for ext in ('.glb','.step','.png'):
                 z.write(out/(c+ext),c+ext)
         z.write(out/'checks.json','checks.json')
+        for filename in ('F-clearance.json','F-spacer-study.step'):
+            z.write(out/filename,filename)
         if (root/'README.md').exists():
             z.write(root/'README.md','README.md')
 
